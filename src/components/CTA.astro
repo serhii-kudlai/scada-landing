@@ -1,5 +1,6 @@
 ---
 import type { Messages } from '../i18n/types';
+import Icon from './Icon.astro';
 
 interface Props {
   m: Messages;
@@ -12,31 +13,41 @@ const c = m.cta;
 const contactApiUrl = import.meta.env.PUBLIC_CONTACT_API || '/api/contact/send/';
 
 const inputClass =
-  'w-full rounded border border-line bg-bg px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-ink';
+  'w-full rounded-xl border border-line bg-bg/70 px-4 py-3 text-[15px] text-ink outline-none transition-all duration-300 placeholder:text-muted/60 focus:border-accent focus:bg-paper focus:shadow-[0_0_0_4px_var(--c-glow)]';
 const labelClass = 'mb-1.5 block text-sm font-semibold text-ink';
 ---
 
-<section id="contact" class="scroll-mt-16 py-20 lg:py-28">
+<section id="contact" class="relative overflow-hidden py-24 lg:py-32">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_30%_50%,#000_20%,transparent_75%)]"></div>
+    <div class="orb start-0 top-1/4 h-[30rem] w-[30rem] bg-[var(--c-glow)]"></div>
+    <div class="orb bottom-0 end-0 h-[26rem] w-[26rem] bg-[var(--c-glow-2)] [animation-delay:-9s]"></div>
+  </div>
   <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-    <div class="lg:col-span-5">
-      <p class="kicker mb-4">{c.kicker}</p>
-      <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">{c.h2}</h2>
-      <p class="mt-5 text-lg leading-relaxed text-muted">{c.intro}</p>
+    <div class="lg:col-span-5" data-reveal>
+      <p class="kicker kicker-dot mb-5">{c.kicker}</p>
+      <h2 class="text-balance text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">{c.h2}</h2>
+      <p class="mt-6 text-lg leading-relaxed text-muted">{c.intro}</p>
 
-      <ul class="mt-10 border-t border-line">
+      <ul class="mt-10 space-y-3" data-stagger="100">
         {
           c.benefits.map((item) => (
-            <li class="border-b border-line py-5">
-              <div class="font-bold text-ink">{item.title}</div>
-              <div class="mt-1 text-[15px] leading-relaxed text-muted">{item.desc}</div>
+            <li class="card flex gap-4 p-5" data-reveal>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[image:var(--grad)] text-white">
+                <Icon name="check" class="h-4 w-4" />
+              </span>
+              <span>
+                <span class="block font-bold text-ink">{item.title}</span>
+                <span class="mt-1 block text-[15px] leading-relaxed text-muted">{item.desc}</span>
+              </span>
             </li>
           ))
         }
       </ul>
     </div>
 
-    <div class="card-strip rounded border border-line bg-paper p-6 sm:p-8 lg:col-span-7">
-      <h3 class="mb-6 text-xl font-bold text-ink">{c.formTitle}</h3>
+    <div class="card grad-border glass self-start rounded-[1.75rem] p-6 shadow-[var(--shadow-lift)] sm:p-10 lg:col-span-7" data-reveal="scale" style="--d:120ms">
+      <h3 class="mb-8 text-2xl font-extrabold text-ink">{c.formTitle}</h3>
       <form
         id="contact-form"
         class="space-y-5"
@@ -76,12 +87,13 @@ const labelClass = 'mb-1.5 block text-sm font-semibold text-ink';
           type="submit"
           id="contact-submit"
           data-default-label={c.submit}
-          class="inline-flex h-12 w-full items-center justify-center rounded bg-ink px-6 text-[15px] font-semibold text-bg transition-opacity hover:opacity-85 disabled:opacity-60"
+          class="btn btn-primary h-13 w-full text-base disabled:opacity-60"
         >
           <span class="submit-label">{c.submit}</span>
+          <Icon name="arrow" class="arrow h-4 w-4" />
         </button>
 
-        <div id="form-status" class="hidden rounded border px-4 py-3 text-sm" role="status"></div>
+        <div id="form-status" class="hidden rounded-xl border px-4 py-3 text-sm" role="status"></div>
 
         <p class="text-xs text-muted">{c.consent}</p>
       </form>
@@ -90,53 +102,57 @@ const labelClass = 'mb-1.5 block text-sm font-semibold text-ink';
 </section>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const statusEl = document.getElementById('form-status')!;
+function initContactForm() {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const statusEl = document.getElementById('form-status');
+    if (!form || !statusEl) return;
 
-  const showStatus = (msg: string, ok: boolean) => {
-    statusEl.textContent = msg;
-    statusEl.className = `rounded border px-4 py-3 text-sm ${ok ? 'border-ok text-ok' : 'border-alarm text-alarm'}`;
-  };
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-
-    const btn = document.getElementById('contact-submit') as HTMLButtonElement;
-    const label = btn.querySelector('.submit-label');
-    const d = form.dataset;
-
-    btn.disabled = true;
-    if (label) label.textContent = d.sending || '…';
-    statusEl.classList.add('hidden');
-
-    const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim();
-    const data = {
-      name: field('name'),
-      company: field('company'),
-      email: field('email'),
-      phone: field('phone'),
-      message: field('message'),
+    const showStatus = (msg: string, ok: boolean) => {
+      statusEl.textContent = msg;
+      statusEl.className = `rounded-xl border px-4 py-3 text-sm ${ok ? 'border-ok text-ok' : 'border-alarm text-alarm'}`;
     };
 
-    try {
-      const res = await fetch(d.api || '/api/contact/send/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (res.ok) {
-        form.reset();
-        showStatus(d.success || '', true);
-      } else {
-        const json = await res.json().catch(() => ({}));
-        showStatus((json as { error?: string }).error || d.error || '', false);
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const btn = document.getElementById('contact-submit') as HTMLButtonElement;
+      const label = btn.querySelector('.submit-label');
+      const d = form.dataset;
+
+      btn.disabled = true;
+      if (label) label.textContent = d.sending || '…';
+      statusEl.classList.add('hidden');
+
+      const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim();
+      const data = {
+        name: field('name'),
+        company: field('company'),
+        email: field('email'),
+        phone: field('phone'),
+        message: field('message'),
+      };
+
+      try {
+        const res = await fetch(d.api || '/api/contact/send/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (res.ok) {
+          form.reset();
+          showStatus(d.success || '', true);
+        } else {
+          const json = await res.json().catch(() => ({}));
+          showStatus((json as { error?: string }).error || d.error || '', false);
+        }
+      } catch {
+        showStatus(d.errorNetwork || '', false);
+      } finally {
+        btn.disabled = false;
+        if (label) label.textContent = btn.dataset.defaultLabel || '';
       }
-    } catch {
-      showStatus(d.errorNetwork || '', false);
-    } finally {
-      btn.disabled = false;
-      if (label) label.textContent = btn.dataset.defaultLabel || '';
-    }
-  });
+    });
+}
+document.addEventListener('astro:page-load', initContactForm);
 </script>

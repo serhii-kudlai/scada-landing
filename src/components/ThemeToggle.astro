@@ -10,7 +10,7 @@ const { m } = Astro.props;
 
 <button
   type="button"
-  class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-line bg-paper text-ink transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-accent"
+  class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-paper/60 text-ink transition-all duration-300 hover:rotate-12 hover:border-line-strong focus-visible:outline-2 focus-visible:outline-accent"
   aria-label={m.header.themeToggle}
   title={m.header.themeToggle}
   data-theme-toggle
@@ -31,10 +31,18 @@ const { m } = Astro.props;
     document.addEventListener('click', function (e) {
       var btn = e.target && e.target.closest && e.target.closest('[data-theme-toggle]');
       if (!btn) return;
-      var on = document.documentElement.classList.toggle('dark');
-      try {
-        localStorage.setItem('theme', on ? 'dark' : 'light');
-      } catch (err) {}
+      var root = document.documentElement;
+      var flip = function () {
+        var on = root.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme', on ? 'dark' : 'light');
+        } catch (err) {}
+      };
+      if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.startViewTransition(flip);
+      } else {
+        flip();
+      }
     });
   })();
 </script>

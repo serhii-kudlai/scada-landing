@@ -12,15 +12,16 @@ const { m, lang } = Astro.props;
 const s = m.screens;
 ---
 
-<section id="interface" class="scroll-mt-16 border-b border-line bg-sunken py-20 lg:py-28">
+<section id="interface" class="relative overflow-hidden border-y border-line bg-sunken/50 py-24 lg:py-32">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <SectionHead kicker={s.kicker} title={s.h2} intro={s.intro} />
 
-    <div class="grid gap-6 lg:grid-cols-12" data-screens>
+    <div class="grid gap-8 lg:grid-cols-12" data-screens>
       <div
-        class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:col-span-4 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0"
+        class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:col-span-4 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0"
         role="tablist"
         aria-label={s.h2}
+        data-reveal
       >
         {
           s.items.map((item, i) => (
@@ -32,78 +33,120 @@ const s = m.screens;
               aria-selected={i === 0 ? 'true' : 'false'}
               tabindex={i === 0 ? 0 : -1}
               data-screen-tab={item.id}
-              class="group shrink-0 rounded border border-line bg-paper px-4 py-3 text-start transition-colors aria-selected:border-ink lg:rounded-none lg:border-x-0 lg:border-t-0 lg:bg-transparent lg:px-0 lg:py-5 lg:aria-selected:border-line"
+              class="group relative shrink-0 overflow-hidden rounded-full border border-line bg-paper px-4 py-2.5 text-start transition-all duration-300 aria-selected:border-transparent aria-selected:bg-ink lg:rounded-2xl lg:border-transparent lg:bg-transparent lg:px-5 lg:py-4 lg:hover:bg-paper/70 lg:aria-selected:border-line lg:aria-selected:bg-paper lg:aria-selected:shadow-[var(--shadow-card)]"
             >
               <span class="flex items-baseline gap-3">
-                <span class="font-mono text-xs text-muted group-aria-selected:text-accent">{String(i + 1).padStart(2, '0')}</span>
-                <span class="whitespace-nowrap text-[15px] font-bold text-muted group-aria-selected:text-ink lg:whitespace-normal lg:text-lg">
+                <span class="font-mono text-xs text-muted group-aria-selected:text-bg lg:group-aria-selected:text-accent">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="whitespace-nowrap text-[15px] font-bold text-muted transition-colors group-aria-selected:text-bg lg:whitespace-normal lg:text-lg lg:group-aria-selected:text-ink">
                   {item.title}
                 </span>
               </span>
-              <span class="mt-2 hidden ps-8 text-sm leading-relaxed text-muted lg:group-aria-selected:block">
-                {item.description}
+              <span class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out lg:group-aria-selected:grid-rows-[1fr]">
+                <span class="hidden overflow-hidden ps-8 text-sm leading-relaxed text-muted lg:block">
+                  <span class="block pt-2">{item.description}</span>
+                </span>
               </span>
+              <span
+                class="absolute inset-x-5 bottom-0 hidden h-0.5 origin-left scale-x-0 bg-[image:var(--grad)] transition-transform duration-[4800ms] ease-linear lg:block group-aria-selected:scale-x-100 rtl:origin-right"
+                aria-hidden="true"></span>
             </button>
           ))
         }
       </div>
 
-      <div class="lg:col-span-8">
-        {
-          s.items.map((item, i) => {
-            const src = screenSrc(item.id, lang);
-            return (
-              <figure
-                role="tabpanel"
-                id={`screen-panel-${item.id}`}
-                aria-labelledby={`screen-tab-${item.id}`}
-                data-screen-panel={item.id}
-                class:list={['overflow-hidden rounded border border-line bg-paper', i !== 0 && 'hidden']}
-              >
-                <a href={src.light} target="_blank" rel="noopener" class="shot-light" aria-label={s.open}>
-                  <img src={src.light} alt={item.title} width="1600" height="1000" class="block w-full" loading="lazy" />
-                </a>
-                <a href={src.dark} target="_blank" rel="noopener" class="shot-dark" aria-label={s.open}>
-                  <img src={src.dark} alt={item.title} width="1600" height="1000" class="block w-full" loading="lazy" />
-                </a>
-                <figcaption class="border-t border-line px-4 py-3 text-sm leading-relaxed text-muted lg:hidden">
-                  {item.description}
-                </figcaption>
-              </figure>
-            );
-          })
-        }
-        <p class="mt-3 font-mono text-xs text-muted">{s.note}</p>
+      <div class="lg:col-span-8" data-reveal="scale" style="--d:120ms">
+        <div class="card relative overflow-hidden rounded-2xl p-0 shadow-[var(--shadow-lift)]">
+          <div class="flex items-center gap-1.5 border-b border-line bg-sunken/80 px-4 py-3" aria-hidden="true">
+            <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+          </div>
+          <div class="relative">
+            {
+              s.items.map((item, i) => {
+                const src = screenSrc(item.id, lang);
+                return (
+                  <figure
+                    role="tabpanel"
+                    id={`screen-panel-${item.id}`}
+                    aria-labelledby={`screen-tab-${item.id}`}
+                    data-screen-panel={item.id}
+                    data-active={i === 0 ? 'true' : 'false'}
+                    class="screen-panel bg-paper"
+                  >
+                    <a href={src.light} target="_blank" rel="noopener" class="shot-light" aria-label={s.open}>
+                      <img src={src.light} alt={item.title} width="1600" height="1000" class="block w-full" loading="lazy" />
+                    </a>
+                    <a href={src.dark} target="_blank" rel="noopener" class="shot-dark" aria-label={s.open}>
+                      <img src={src.dark} alt={item.title} width="1600" height="1000" class="block w-full" loading="lazy" />
+                    </a>
+                    <figcaption class="border-t border-line px-4 py-3 text-sm leading-relaxed text-muted lg:hidden">
+                      {item.description}
+                    </figcaption>
+                  </figure>
+                );
+              })
+            }
+          </div>
+        </div>
+        <p class="mt-4 font-mono text-xs text-muted">{s.note}</p>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  const root = document.querySelector<HTMLElement>('[data-screens]');
-  if (root) {
+  /** Tabs with crossfade; auto-advance every few seconds until the visitor picks a screen. */
+  function initScreens() {
+    const root = document.querySelector<HTMLElement>('[data-screens]');
+    if (!root) return;
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-screen-tab]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-screen-panel]'));
+    let current = 0;
+    let timer: number | undefined;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const select = (idx: number, focus = false) => {
+      current = idx;
       tabs.forEach((tab, i) => {
         const on = i === idx;
         tab.setAttribute('aria-selected', String(on));
         tab.tabIndex = on ? 0 : -1;
-        panels[i]?.classList.toggle('hidden', !on);
+        panels[i]?.setAttribute('data-active', String(on));
       });
       if (focus) tabs[idx]?.focus();
-      tabs[idx]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const list = tabs[idx]?.parentElement;
+      if (list && list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: tabs[idx]!.offsetLeft - 16, behavior: 'smooth' });
+      }
+    };
+
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      if (reduced) return;
+      stop();
+      timer = window.setInterval(() => select((current + 1) % tabs.length), 5000);
     };
 
     tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('click', () => {
+        stop();
+        select(i);
+      });
       tab.addEventListener('keydown', (e) => {
         const next = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
         if (next === undefined) return;
         e.preventDefault();
+        stop();
         select((i + next + tabs.length) % tabs.length, true);
       });
     });
+
+    // Auto-advance only while the section is on screen.
+    new IntersectionObserver(([entry]) => (entry?.isIntersecting ? start() : stop()), { threshold: 0.3 }).observe(root);
+    document.addEventListener('astro:before-swap', stop, { once: true });
   }
+  document.addEventListener('astro:page-load', initScreens);
 </script>

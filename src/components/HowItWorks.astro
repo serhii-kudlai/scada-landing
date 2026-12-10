@@ -1,5 +1,6 @@
 ---
 import type { Messages } from '../i18n/types';
+import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
 
 interface Props {
@@ -8,55 +9,61 @@ interface Props {
 
 const { m } = Astro.props;
 const h = m.how;
-
-const columns = [
-  { title: h.colUsual, steps: h.usualSteps, result: h.usualResult, ours: false },
-  { title: h.colOurs, steps: h.oursSteps, result: h.oursResult, ours: true },
-];
 ---
 
-<section id="how" class="scroll-mt-16 border-b border-line py-20 lg:py-28">
+<section id="how" class="relative py-24 lg:py-32">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <SectionHead kicker={h.kicker} title={h.h2} intro={h.intro} />
+    <SectionHead kicker={h.kicker} title={h.h2} intro={h.intro} center />
 
-    <div class="grid gap-px overflow-hidden rounded border border-line bg-line lg:grid-cols-2">
-      {
-        columns.map((col) => (
-          <div class:list={['flex flex-col p-6 sm:p-8', col.ours ? 'bg-paper' : 'bg-sunken']}>
-            <p class:list={['font-mono text-xs uppercase tracking-[0.16em]', col.ours ? 'text-accent' : 'text-muted']}>
-              {col.title}
-            </p>
-            <ol class="mb-8 mt-6 space-y-4">
-              {col.steps.map((step, i) => (
-                <li class="flex gap-4">
-                  <span
-                    class:list={[
-                      'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs',
-                      col.ours ? 'border-accent text-accent' : 'border-line-strong text-muted',
-                    ]}
-                  >
-                    {i + 1}
-                  </span>
-                  <span class:list={['pt-0.5 text-[15px] leading-relaxed', col.ours ? 'text-ink' : 'text-muted']}>{step}</span>
-                </li>
-              ))}
-            </ol>
-            <p
-              class:list={[
-                'mt-auto border-t pt-5 text-base font-bold',
-                col.ours ? 'border-line text-ink' : 'border-line-strong text-muted',
-              ]}
-            >
-              {col.result}
-            </p>
-          </div>
-        ))
-      }
+    <div class="grid gap-6 lg:grid-cols-2">
+      <!-- Usual way -->
+      <div class="card flex flex-col bg-sunken/60 p-7 shadow-none sm:p-9" data-reveal>
+        <p class="kicker">{h.colUsual}</p>
+        <ol class="relative mt-8 space-y-6" data-stagger="110">
+          {
+            h.usualSteps.map((step) => (
+              <li class="flex gap-4" data-reveal>
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-muted">
+                  <Icon name="x" class="h-4 w-4" />
+                </span>
+                <span class="pt-1 text-[15px] leading-relaxed text-muted">{step}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-auto pt-10 text-lg font-bold text-muted line-through decoration-alarm/60 decoration-2">{h.usualResult}</p>
+      </div>
+
+      <!-- OBJECTSCADA -->
+      <div class="card grad-border spotlight flex flex-col p-7 shadow-[var(--shadow-lift)] sm:p-9" data-reveal style="--d:120ms">
+        <p class="kicker kicker-dot text-accent">{h.colOurs}</p>
+        <ol class="relative mt-8 space-y-6" data-reveal>
+          <span class="draw-line-y absolute start-4 top-4 bottom-4 w-px bg-[image:var(--grad)]" aria-hidden="true"></span>
+          {
+            h.oursSteps.map((step, i) => (
+              <li class="relative flex gap-4">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[image:var(--grad)] font-mono text-xs font-bold text-white shadow-[0_0_20px_var(--c-glow)]">
+                  {i + 1}
+                </span>
+                <span class="pt-1 text-[15px] font-medium leading-relaxed text-ink">{step}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-auto pt-10 text-lg font-extrabold">
+          <span class="text-gradient">{h.oursResult}</span>
+        </p>
+      </div>
     </div>
 
-    <aside class="card-strip mt-8 grid gap-4 rounded border border-line bg-paper p-6 sm:p-8 lg:grid-cols-12 lg:items-start">
-      <h3 class="text-xl font-extrabold leading-tight text-ink lg:col-span-4">{h.safetyTitle}</h3>
-      <p class="text-[15px] leading-relaxed text-muted lg:col-span-8">{h.safetyBody}</p>
+    <aside class="card mt-6 grid items-center gap-5 p-7 sm:grid-cols-[auto_1fr] sm:p-9" data-reveal>
+      <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-ok/10 text-ok">
+        <Icon name="shield" class="h-7 w-7" />
+      </span>
+      <div>
+        <h3 class="text-xl font-extrabold text-ink">{h.safetyTitle}</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-muted">{h.safetyBody}</p>
+      </div>
     </aside>
   </div>
 </section>

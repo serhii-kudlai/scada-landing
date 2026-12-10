@@ -1,6 +1,8 @@
 ---
 import type { Locale, Messages } from '../i18n/types';
 import { anchorHref, screenSrc } from '../i18n/utils';
+import { getBlogItems } from '../lib/blog';
+import Icon from './Icon.astro';
 
 interface Props {
   lang: Locale;
@@ -10,60 +12,92 @@ interface Props {
 const { lang, m } = Astro.props;
 const h = m.hero;
 const shot = screenSrc('shema', lang);
+const latest = (await getBlogItems(lang)).find((i) => i.entry.data.category === 'update');
 ---
 
-<section id="hero" class="border-b border-line pt-28 sm:pt-32">
+<section id="hero" class="relative overflow-hidden pb-10 pt-32 sm:pt-40">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="bg-grid absolute inset-0"></div>
+    <div class="orb -top-40 start-[10%] h-[32rem] w-[32rem] bg-[var(--c-glow)]"></div>
+    <div class="orb top-20 end-[5%] h-[28rem] w-[28rem] bg-[var(--c-glow-2)] [animation-delay:-6s]"></div>
+  </div>
+
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-7">
-        <p class="kicker mb-5">{h.kicker}</p>
-        <h1 class="text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
-          {h.h1}
-        </h1>
-      </div>
-      <div class="lg:col-span-5">
-        <p class="text-lg leading-relaxed text-muted">{h.sub}</p>
-        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+    <div class="mx-auto max-w-4xl text-center">
+      {
+        latest && (
+          <div class="enter">
           <a
-            href={anchorHref(lang, '#contact')}
-            class="inline-flex h-12 items-center justify-center rounded bg-ink px-6 text-[15px] font-semibold text-bg transition-opacity hover:opacity-85"
+            href={latest.href}
+            class="group mb-8 inline-flex max-w-full items-center gap-3 rounded-full border border-line bg-paper/70 py-1.5 pe-4 ps-1.5 text-sm text-muted shadow-[var(--shadow-card)] backdrop-blur transition-colors hover:border-line-strong hover:text-ink"
           >
-            {h.ctaDemo}
+            <span class="rounded-full bg-[image:var(--grad)] px-2.5 py-0.5 text-xs font-bold text-white">{h.badgeNew}</span>
+            <span class="truncate" lang={latest.fallback ? 'en' : undefined}>{latest.entry.data.title}</span>
+            <Icon name="arrow" class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
           </a>
-          <a
-            href={anchorHref(lang, '#interface')}
-            class="inline-flex h-12 items-center justify-center rounded border border-line-strong px-6 text-[15px] font-semibold text-ink transition-colors hover:bg-paper"
-          >
-            {h.ctaScreens}
-          </a>
-        </div>
+          </div>
+        )
+      }
+
+      <p class="kicker kicker-dot enter mb-6 justify-center" style="--d:60ms">{h.kicker}</p>
+
+      <h1
+        class="text-balance bg-gradient-to-b from-ink via-ink to-ink/55 bg-clip-text pb-2 text-4xl font-extrabold leading-[1.04] tracking-[-0.035em] text-transparent sm:text-6xl lg:text-[4.5rem] enter"
+        style="--d:120ms"
+      >
+        {h.h1}
+      </h1>
+
+      <p class="enter mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted sm:text-xl" style="--d:200ms">
+        {h.sub}
+      </p>
+
+      <div class="enter mt-10 flex flex-col justify-center gap-3 sm:flex-row" style="--d:280ms">
+        <a href={anchorHref(lang, '#contact')} class="btn btn-primary h-13 px-7 text-base">
+          {h.ctaDemo}
+          <Icon name="arrow" class="arrow h-4 w-4" />
+        </a>
+        <a href={anchorHref(lang, '#interface')} class="btn btn-ghost h-13 px-7 text-base">{h.ctaScreens}</a>
       </div>
     </div>
 
-    <figure class="mt-14 overflow-hidden rounded border border-line bg-paper">
-      <figcaption class="flex items-center justify-between gap-4 border-b border-line px-4 py-2.5">
-        <span class="font-mono text-xs text-muted">{h.shotCaption}</span>
-        <span class="inline-flex items-center gap-2 font-mono text-xs text-muted">
-          <span class="h-2 w-2 rounded-full bg-ok" aria-hidden="true"></span>
-          {h.shotStatus}
-        </span>
-      </figcaption>
-      <img src={shot.light} alt={h.shotAlt} width="1600" height="1000" class="shot-light block w-full" loading="eager" />
-      <img src={shot.dark} alt={h.shotAlt} width="1600" height="1000" class="shot-dark w-full" loading="lazy" />
-    </figure>
+    <div class="tilt-wrap enter enter-scale relative mx-auto mt-16 max-w-6xl sm:mt-20" style="--d:360ms">
+      <div class="absolute -inset-x-10 -inset-y-6 -z-10 rounded-[3rem] bg-[image:var(--grad)] opacity-25 blur-3xl" aria-hidden="true"></div>
+      <figure class="tilt card overflow-hidden rounded-2xl p-0 shadow-[var(--shadow-lift)]" data-tilt>
+        <figcaption class="flex items-center gap-4 border-b border-line bg-sunken/80 px-4 py-3">
+          <span class="flex gap-1.5" aria-hidden="true">
+            <span class="h-2.5 w-2.5 rounded-full bg-alarm/70"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-warn/70"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-ok/70"></span>
+          </span>
+          <span class="mx-auto truncate rounded-full border border-line bg-paper px-4 py-1 font-mono text-xs text-muted">
+            {h.shotCaption}
+          </span>
+          <span class="hidden items-center gap-2 font-mono text-xs text-muted sm:inline-flex">
+            <span class="live-dot" aria-hidden="true"></span>
+            {h.shotStatus}
+          </span>
+        </figcaption>
+        <img src={shot.light} alt={h.shotAlt} width="1600" height="1000" class="shot-light block w-full" loading="eager" fetchpriority="high" />
+        <img src={shot.dark} alt={h.shotAlt} width="1600" height="1000" class="shot-dark w-full" loading="eager" />
+      </figure>
 
-    <dl class="grid grid-cols-2 border-x border-line lg:grid-cols-4">
+      <div class="float glass absolute -start-6 top-1/3 hidden rounded-2xl border border-line px-4 py-3 shadow-[var(--shadow-lift)] lg:block" aria-hidden="true">
+        <p class="kicker">{h.facts[0]?.label}</p>
+        <p class="mt-1 text-lg font-extrabold text-ink">{h.facts[0]?.value}</p>
+      </div>
+      <div class="float float-delay glass absolute -end-6 bottom-1/4 hidden rounded-2xl border border-line px-4 py-3 shadow-[var(--shadow-lift)] lg:block" aria-hidden="true">
+        <p class="kicker">{h.facts[3]?.label}</p>
+        <p class="mt-1 text-lg font-extrabold text-ink">{h.facts[3]?.value}</p>
+      </div>
+    </div>
+
+    <dl class="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-y-8 lg:grid-cols-4" data-stagger="90">
       {
-        h.facts.map((fact, i) => (
-          <div
-            class:list={[
-              'border-b border-line px-4 py-6 sm:px-6',
-              i % 2 === 0 && 'border-e',
-              i === 1 && 'lg:border-e',
-            ]}
-          >
-            <dt class="kicker mb-2">{fact.label}</dt>
-            <dd class="text-xl font-bold text-ink sm:text-2xl">{fact.value}</dd>
+        h.facts.map((fact) => (
+          <div class="px-4 text-center" data-reveal>
+            <dd class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{fact.value}</dd>
+            <dt class="kicker mt-2 justify-center">{fact.label}</dt>
           </div>
         ))
       }

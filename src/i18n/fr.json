@@ -54,7 +54,8 @@
         "label": "Installation",
         "value": "Sur site, hors ligne"
       }
-    ]
+    ],
+    "badgeNew": "Nouveau"
   },
   "features": {
     "kicker": "Fonctions",

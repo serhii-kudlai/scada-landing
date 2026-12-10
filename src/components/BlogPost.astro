@@ -24,9 +24,13 @@ const minutes = readingMinutes(entry.body);
 <Layout lang={lang} title={`${data.title} — OBJECTSCADA`} description={data.description} ogType="article" ogImage={cover?.light}>
   <Header lang={lang} m={m} section="blog" />
   <main>
-    <article class="border-b border-line pb-20 pt-28 sm:pt-32 lg:pb-28">
-      <div class="mx-auto max-w-3xl px-4 sm:px-6">
-        <a href={blogHref(lang)} class="font-mono text-xs text-muted hover:text-ink">
+    <article class="relative overflow-hidden pb-24 pt-36 sm:pt-44 lg:pb-32">
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[36rem]" aria-hidden="true">
+        <div class="bg-grid absolute inset-0"></div>
+        <div class="orb -top-40 start-1/3 h-[26rem] w-[26rem] bg-[var(--c-glow)]"></div>
+      </div>
+      <div class="mx-auto max-w-3xl px-4 sm:px-6" data-reveal>
+        <a href={blogHref(lang)} class="inline-flex items-center gap-2 rounded-full border border-line bg-paper/70 px-4 py-1.5 font-mono text-xs text-muted transition-colors hover:text-ink">
           <span class="inline-block rtl:rotate-180" aria-hidden="true">←</span>
           {b.back}
         </a>
@@ -37,14 +41,14 @@ const minutes = readingMinutes(entry.body);
           <span aria-hidden="true">·</span>
           <span>{minutes} {b.minRead}</span>
         </div>
-        <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-[2.6rem]">{data.title}</h1>
+        <h1 class="mt-4 text-balance text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-5xl">{data.title}</h1>
         <p class="mt-5 text-lg leading-relaxed text-muted">{data.description}</p>
       </div>
 
       {
         cover && (
-          <figure class="mx-auto mt-10 max-w-5xl px-4 sm:px-6">
-            <div class="overflow-hidden rounded border border-line bg-paper">
+          <figure class="mx-auto mt-12 max-w-5xl px-4 sm:px-6" data-reveal="scale">
+            <div class="card overflow-hidden rounded-2xl p-0 shadow-[var(--shadow-lift)]">
               <img src={cover.light} alt="" width="1600" height="1000" class="shot-light block w-full" loading="eager" />
               <img src={cover.dark} alt="" width="1600" height="1000" class="shot-dark w-full" loading="lazy" />
             </div>
@@ -57,12 +61,12 @@ const minutes = readingMinutes(entry.body);
       </div>
 
       <div class="mx-auto mt-14 max-w-3xl px-4 sm:px-6">
-        <aside class="card-strip rounded border border-line bg-paper p-6 sm:p-8">
+        <aside class="card grad-border p-7 sm:p-9" data-reveal>
           <p class="text-xl font-extrabold text-ink">{b.ctaTitle}</p>
           <p class="mt-2 text-[15px] leading-relaxed text-muted">{b.ctaBody}</p>
           <a
             href={anchorHref(lang, '#contact')}
-            class="mt-6 inline-flex h-11 items-center justify-center rounded bg-ink px-5 text-sm font-semibold text-bg transition-opacity hover:opacity-85"
+            class="btn btn-primary mt-6"
           >
             {m.header.requestDemo}
           </a>

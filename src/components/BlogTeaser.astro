@@ -16,19 +16,20 @@ const items = (await getBlogItems(lang)).slice(0, 3);
 
 {
   items.length > 0 && (
-    <section id="blog" class="scroll-mt-16 border-b border-line bg-sunken py-20 lg:py-28">
+    <section id="blog" class="border-y border-line bg-sunken/50 py-24 lg:py-32">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHead kicker={m.blog.kicker} title={m.blog.latestH2} intro={m.blog.intro} />
-        <div class="grid gap-px overflow-hidden rounded border border-line bg-line md:grid-cols-3">
+        <div class="grid gap-5 md:grid-cols-3" data-stagger="110">
           {items.map((item) => (
             <BlogCard item={item} lang={lang} m={m} />
           ))}
         </div>
         <a
           href={blogHref(lang)}
-          class="mt-8 inline-flex h-11 items-center justify-center rounded border border-line-strong px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper"
+          class="btn btn-ghost mt-10"
         >
-          {m.blog.allPosts}&nbsp;<span class="inline-block rtl:rotate-180" aria-hidden="true">→</span>
+          {m.blog.allPosts}
+          <span class="arrow inline-block" aria-hidden="true">→</span>
         </a>
       </div>
     </section>

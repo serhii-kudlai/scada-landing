@@ -54,7 +54,8 @@
         "label": "Installation",
         "value": "Vor Ort, offline"
       }
-    ]
+    ],
+    "badgeNew": "Neu"
   },
   "features": {
     "kicker": "Funktionen",

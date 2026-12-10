@@ -1,52 +1,77 @@
 @import 'tailwindcss';
 @config '../../tailwind.config.mjs';
 
-/* Same palette as the OBJECTSCADA app: cream/ink login look + gray dark theme. */
+/* ------------------------------------------------------------------ */
+/*  Tokens                                                             */
+/* ------------------------------------------------------------------ */
+
 :root {
-  --c-bg: #f4f2ec;
+  --c-bg: #f6f7fb;
   --c-paper: #ffffff;
-  --c-sunken: #ebe8df;
-  --c-ink: #0b0d12;
-  --c-muted: #5b6473;
-  --c-line: #d6d2c7;
-  --c-line-strong: #b9b4a7;
-  --c-accent: #616dd4;
+  --c-sunken: #eef0f7;
+  --c-ink: #0b0d17;
+  --c-muted: #5a6275;
+  --c-line: #e2e5ef;
+  --c-line-strong: #cbd0df;
+  --c-accent: #5b5bd6;
+  --c-accent-2: #0891b2;
   --c-accent-ink: #ffffff;
-  --c-ok: #158c32;
-  --c-warn: #b68521;
-  --c-alarm: #b5271e;
+  --c-ok: #16a34a;
+  --c-warn: #d97706;
+  --c-alarm: #dc2626;
+  --c-glow: rgba(91, 91, 214, 0.22);
+  --c-glow-2: rgba(8, 145, 178, 0.16);
+  --c-glass: rgba(255, 255, 255, 0.72);
+  --c-grid: rgba(15, 23, 42, 0.06);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+  --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.04), 0 24px 48px -16px rgba(40, 40, 120, 0.22);
+  --grad: linear-gradient(120deg, var(--c-accent) 0%, var(--c-accent-2) 100%);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
 html.dark {
-  --c-bg: #1c1c1c;
-  --c-paper: #262626;
-  --c-sunken: #212121;
-  --c-ink: #ececec;
-  --c-muted: #a0a0a0;
-  --c-line: #3a3a3c;
-  --c-line-strong: #545456;
-  --c-accent: #9a9aff;
-  --c-accent-ink: #0b0d12;
-  --c-ok: #66bb6a;
-  --c-warn: #ffa726;
-  --c-alarm: #ef5350;
+  --c-bg: #07080d;
+  --c-paper: #0e1019;
+  --c-sunken: #0a0c14;
+  --c-ink: #eef0f8;
+  --c-muted: #8d95aa;
+  --c-line: #1b1f2e;
+  --c-line-strong: #2a3046;
+  --c-accent: #8b8cff;
+  --c-accent-2: #22d3ee;
+  --c-accent-ink: #07080d;
+  --c-ok: #4ade80;
+  --c-warn: #fbbf24;
+  --c-alarm: #f87171;
+  --c-glow: rgba(124, 125, 255, 0.28);
+  --c-glow-2: rgba(34, 211, 238, 0.18);
+  --c-glass: rgba(12, 14, 22, 0.66);
+  --c-grid: rgba(255, 255, 255, 0.045);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 30px 60px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(139, 140, 255, 0.12);
   color-scheme: dark;
 }
 
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   background: var(--c-bg);
   color: var(--c-ink);
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
 }
 
 ::selection {
@@ -54,13 +79,38 @@ body {
   color: var(--c-accent-ink);
 }
 
-/* Mono label used for section kickers and indices — same as the app's "01 · LOGIN". */
+/* Themed screenshots: light image by default, dark image under html.dark.
+   Unlayered on purpose: must win over display utilities such as `block`. */
+.shot-dark {
+  display: none !important;
+}
+html.dark .shot-light {
+  display: none !important;
+}
+html.dark .shot-dark {
+  display: block !important;
+}
+
+/* Component classes sit in a layer so Tailwind utilities can override them. */
+@layer components {
+/* Section label: mono, small caps, with a gradient dot. */
 .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--c-muted);
+}
+.kicker-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--grad);
+  box-shadow: 0 0 12px var(--c-glow);
 }
 
 /* Letter-spacing breaks the joining of Arabic letters. */
@@ -69,32 +119,402 @@ body {
   letter-spacing: 0;
 }
 
-/* Short accent bar on top of a card, as on the app's login card. */
-.card-strip {
-  position: relative;
+.text-gradient {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.card-strip::before {
+
+
+/* ------------------------------------------------------------------ */
+/*  Surfaces                                                           */
+/* ------------------------------------------------------------------ */
+
+.card {
+  position: relative;
+  border: 1px solid var(--c-line);
+  background: var(--c-paper);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out),
+    border-color 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--c-line-strong);
+}
+
+/* Cursor spotlight: the script sets --mx / --my on pointer move. */
+.spotlight {
+  overflow: hidden;
+  isolation: isolate;
+}
+.spotlight::after {
   content: '';
   position: absolute;
-  top: -1px;
-  inset-inline-start: -1px;
-  width: 48px;
-  height: 3px;
-  background: var(--c-accent);
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--c-glow), transparent 60%);
+  transition: opacity 0.4s ease;
+}
+.spotlight:hover::after {
+  opacity: 1;
 }
 
-/* Themed screenshots: light image by default, dark image under html.dark. */
-.shot-dark {
-  display: none;
+/* Gradient hairline border. */
+.grad-border {
+  position: relative;
+  isolation: isolate;
 }
-html.dark .shot-light {
-  display: none;
-}
-html.dark .shot-dark {
-  display: block;
+.grad-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, var(--c-accent), transparent 40%, transparent 60%, var(--c-accent-2));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* Blog post body (rendered Markdown). */
+.glass {
+  background: var(--c-glass);
+  backdrop-filter: saturate(160%) blur(16px);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+}
+
+/* Background grid with a radial fade. */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--c-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+
+/* Soft glowing orbs. */
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: orb-drift 18s ease-in-out infinite alternate;
+}
+@keyframes orb-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -4%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-5%, 5%, 0) scale(0.96);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Buttons                                                            */
+/* ------------------------------------------------------------------ */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-sm {
+  height: 2.5rem;
+  padding: 0 1.1rem;
+  font-size: 0.875rem;
+}
+.btn-primary {
+  overflow: hidden;
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 8px 24px -8px var(--c-glow), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px -10px var(--c-glow), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+}
+/* Light sweep across the primary button. */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: sweep 4.5s ease-in-out infinite;
+}
+@keyframes sweep {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+.btn-ghost {
+  color: var(--c-ink);
+  border: 1px solid var(--c-line-strong);
+  background: color-mix(in srgb, var(--c-paper) 60%, transparent);
+}
+.btn-ghost:hover {
+  border-color: var(--c-ink);
+  transform: translateY(-2px);
+}
+.btn .arrow {
+  transition: transform 0.3s var(--ease-out);
+}
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+[dir='rtl'] .btn .arrow {
+  transform: scaleX(-1);
+}
+[dir='rtl'] .btn:hover .arrow {
+  transform: scaleX(-1) translateX(3px);
+}
+
+}
+
+/* ------------------------------------------------------------------ */
+/*  Motion                                                             */
+/* ------------------------------------------------------------------ */
+
+/* Scroll reveal: hidden only when JS runs (html.js), shown once in view. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out),
+    filter 0.9s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.js [data-reveal='scale'] {
+  transform: scale(0.96) translate3d(0, 20px, 0);
+}
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Above-the-fold entrance: pure CSS, so it never depends on JS. */
+.enter {
+  animation: enter 1s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+.enter-scale {
+  animation-name: enter-scale;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    filter: blur(6px);
+  }
+}
+@keyframes enter-scale {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0) scale(0.96);
+  }
+}
+
+/* Hero screenshot tilts back and flattens while scrolling. */
+.tilt-wrap {
+  perspective: 1800px;
+}
+.tilt {
+  transform: rotateX(var(--tilt, 14deg)) scale(var(--tilt-scale, 0.94));
+  transform-origin: 50% 0%;
+  will-change: transform;
+  transition: transform 0.12s linear;
+}
+
+/* Infinite marquee. */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pulsing live dot. */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--c-ok);
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c-ok);
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Floating chips around the hero screenshot. */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+.float-delay {
+  animation-delay: -3s;
+}
+@keyframes float {
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+/* A line that draws itself when its section is revealed. */
+.draw-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.4s var(--ease-out) 0.2s;
+}
+[dir='rtl'] .draw-line {
+  transform-origin: right center;
+}
+.is-in .draw-line,
+.draw-line.is-in {
+  transform: scaleX(1);
+}
+.draw-line-y {
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition: transform 1.4s var(--ease-out) 0.2s;
+}
+.is-in .draw-line-y {
+  transform: scaleY(1);
+}
+
+/* Screen tabs crossfade. */
+.screen-panel {
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+.screen-panel[data-active='false'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
+}
+
+/* Header bar: transparent over the hero, glass once the page scrolls. */
+.header-bar {
+  transition:
+    background-color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out),
+    max-width 0.6s var(--ease-out);
+}
+#header[data-scrolled] .header-bar {
+  background: var(--c-glass);
+  backdrop-filter: saturate(160%) blur(16px);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  border-color: var(--c-line);
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 1024px) {
+  #header[data-scrolled] .header-bar {
+    max-width: 68rem;
+  }
+}
+
+/* Scroll progress bar under the header. */
+#scroll-progress {
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+[dir='rtl'] #scroll-progress {
+  transform-origin: right;
+}
+
+/* Page transitions (Astro View Transitions). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .tilt {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Blog post body (rendered Markdown)                                 */
+/* ------------------------------------------------------------------ */
 .post-body {
   font-size: 1.0625rem;
   line-height: 1.75;
@@ -149,7 +569,7 @@ html.dark .shot-dark {
   font-size: 0.88em;
   background: var(--c-sunken);
   border: 1px solid var(--c-line);
-  border-radius: 3px;
+  border-radius: 6px;
   padding: 0.05em 0.35em;
 }
 .post-body blockquote {

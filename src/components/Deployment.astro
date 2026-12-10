@@ -1,5 +1,6 @@
 ---
 import type { Messages } from '../i18n/types';
+import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
 
 interface Props {
@@ -9,51 +10,70 @@ interface Props {
 const { m } = Astro.props;
 const d = m.deployment;
 const c = m.comparison;
+const stepIcons = ['handshake', 'server', 'rocket', 'chart'] as const;
 ---
 
-<section id="deployment" class="scroll-mt-16 border-b border-line bg-sunken py-20 lg:py-28">
+<section id="deployment" class="border-y border-line bg-sunken/50 py-24 lg:py-32">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <SectionHead kicker={d.kicker} title={d.h2} intro={d.intro} />
 
-    <ol class="grid gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-      {
-        d.steps.map((step, i) => (
-          <li class="flex flex-col bg-paper p-6">
-            <span class="kicker">
-              {d.stepLabel} {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 class="mt-4 text-lg font-bold text-ink">{step.title}</h3>
-            <p class="mt-2 text-[15px] leading-relaxed text-muted">{step.description}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="relative" data-reveal>
+      <span class="draw-line absolute inset-x-[12.5%] top-7 hidden h-px bg-[image:var(--grad)] lg:block" aria-hidden="true"></span>
+      <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" data-stagger="150">
+        {
+          d.steps.map((step, i) => (
+            <li class="relative flex flex-col items-start lg:items-center lg:text-center" data-reveal>
+              <span class="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-paper text-accent shadow-[var(--shadow-card)]">
+                <Icon name={stepIcons[i] ?? 'sparkle'} class="h-6 w-6" />
+              </span>
+              <span class="kicker mt-5">
+                {d.stepLabel} {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-2 text-lg font-bold text-ink">{step.title}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-muted">{step.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
 
-    <div id="advantages" class="mt-20 scroll-mt-20">
+    <div id="advantages" class="mt-28 scroll-mt-28">
       <SectionHead kicker={c.kicker} title={c.h2} intro={c.intro} />
-      <div class="overflow-x-auto rounded border border-line bg-paper">
-        <table class="w-full min-w-[40rem] border-collapse text-start text-[15px]">
-          <thead>
-            <tr class="border-b border-line">
-              <th scope="col" class="kicker w-1/5 px-5 py-4 text-start font-normal"></th>
-              <th scope="col" class="kicker w-2/5 px-5 py-4 text-start font-normal">{c.colClassic}</th>
-              <th scope="col" class="w-2/5 px-5 py-4 text-start font-mono text-xs uppercase tracking-[0.16em] text-accent">
-                {c.colOurs}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              c.rows.map((row) => (
-                <tr class="border-b border-line last:border-b-0">
-                  <th scope="row" class="px-5 py-4 text-start align-top font-bold text-ink">{row.aspect}</th>
-                  <td class="px-5 py-4 align-top leading-relaxed text-muted">{row.classic}</td>
-                  <td class="px-5 py-4 align-top leading-relaxed text-ink">{row.ours}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
+      <div class="card overflow-hidden p-0" data-reveal>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[44rem] border-collapse text-start text-[15px]">
+            <thead>
+              <tr class="border-b border-line">
+                <th scope="col" class="w-1/5 px-6 py-5 text-start font-normal"></th>
+                <th scope="col" class="kicker w-2/5 px-6 py-5 text-start font-normal">{c.colClassic}</th>
+                <th scope="col" class="w-2/5 bg-accent/[0.06] px-6 py-5 text-start">
+                  <span class="kicker kicker-dot text-accent">{c.colOurs}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                c.rows.map((row) => (
+                  <tr class="group border-b border-line transition-colors last:border-b-0 hover:bg-sunken/50">
+                    <th scope="row" class="px-6 py-5 text-start align-top font-bold text-ink">{row.aspect}</th>
+                    <td class="px-6 py-5 align-top leading-relaxed text-muted">
+                      <span class="flex gap-3">
+                        <Icon name="x" class="mt-0.5 h-4 w-4 shrink-0 text-muted/60" />
+                        {row.classic}
+                      </span>
+                    </td>
+                    <td class="bg-accent/[0.06] px-6 py-5 align-top leading-relaxed text-ink">
+                      <span class="flex gap-3">
+                        <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-ok" />
+                        {row.ours}
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>

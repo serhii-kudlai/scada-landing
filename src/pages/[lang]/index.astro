@@ -9,6 +9,7 @@ import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
 import HowItWorks from '../../components/HowItWorks.astro';
 import Integrations from '../../components/Integrations.astro';
+import Marquee from '../../components/Marquee.astro';
 import Partners from '../../components/Partners.astro';
 import ProjectScreens from '../../components/ProjectScreens.astro';
 import ar from '../../i18n/ar.json';
@@ -56,6 +57,7 @@ const locale = lang as Locale;
   <Header lang={locale} m={m} />
   <main>
     <Hero lang={locale} m={m} />
+    <Marquee m={m} />
     <HowItWorks m={m} />
     <Features m={m} />
     <ProjectScreens m={m} lang={locale} />

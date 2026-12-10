@@ -1,5 +1,6 @@
 ---
 import type { Messages } from '../i18n/types';
+import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
 
 interface Props {
@@ -8,21 +9,29 @@ interface Props {
 
 const { m } = Astro.props;
 const a = m.audience;
+const icons = ['network', 'cog', 'factory', 'drop'] as const;
 ---
 
-<section id="audience" class="scroll-mt-16 border-b border-line bg-sunken py-20 lg:py-28">
+<section id="audience" class="py-24 lg:py-32">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <SectionHead kicker={a.kicker} title={a.h2} intro={a.intro} />
+    <SectionHead kicker={a.kicker} title={a.h2} intro={a.intro} center />
 
-    <div class="grid gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger="90">
       {
-        a.items.map((item) => (
-          <article class="flex flex-col bg-paper p-6">
-            <h3 class="text-lg font-bold leading-snug text-ink">{item.title}</h3>
-            <p class="kicker mt-5">{a.painLabel}</p>
+        a.items.map((item, i) => (
+          <article class="card card-hover spotlight group flex flex-col p-6" data-reveal>
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sunken text-accent transition-all duration-500 group-hover:scale-110 group-hover:bg-[image:var(--grad)] group-hover:text-white">
+              <Icon name={icons[i] ?? 'sparkle'} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-6 text-lg font-bold leading-snug text-ink">{item.title}</h3>
+            <p class="kicker mt-6">{a.painLabel}</p>
             <p class="mt-2 text-[15px] leading-relaxed text-muted">{item.pain}</p>
-            <p class="kicker mt-5">{a.getsLabel}</p>
-            <p class="mt-2 text-[15px] leading-relaxed text-ink">{item.gets}</p>
+            <div class="mt-auto pt-6">
+              <div class="rounded-2xl border border-line bg-sunken/60 p-4">
+                <p class="kicker kicker-dot">{a.getsLabel}</p>
+                <p class="mt-2 text-[15px] font-medium leading-relaxed text-ink">{item.gets}</p>
+              </div>
+            </div>
           </article>
         ))
       }

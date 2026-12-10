@@ -17,6 +17,7 @@ export default {
         line: 'var(--c-line)',
         'line-strong': 'var(--c-line-strong)',
         accent: 'var(--c-accent)',
+        'accent-2': 'var(--c-accent-2)',
         'accent-ink': 'var(--c-accent-ink)',
         ok: 'var(--c-ok)',
         warn: 'var(--c-warn)',
@@ -27,7 +28,7 @@ export default {
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       borderRadius: {
-        DEFAULT: '4px',
+        DEFAULT: '10px',
       },
     },
   },

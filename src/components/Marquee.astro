@@ -1,0 +1,39 @@
+---
+import type { Messages } from '../i18n/types';
+
+interface Props {
+  m: Messages;
+}
+
+const { m } = Astro.props;
+const names = [
+  ...m.protocols.items.map((p) => p.name),
+  'TIA Portal',
+  'PROFINET',
+  'STEP 7',
+  'Docker',
+  'PostgreSQL',
+  'TimescaleDB',
+  'WebSocket',
+];
+---
+
+<section class="border-y border-line py-8" aria-label={m.protocols.kicker}>
+  <p class="kicker mb-6 w-full justify-center">{m.protocols.kicker}</p>
+  <div class="marquee overflow-hidden" dir="ltr">
+    <div class="marquee-track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="flex shrink-0 items-center" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {names.map((name) => (
+              <li class="flex items-center gap-10 px-5 text-xl font-bold tracking-tight text-muted/80 transition-colors hover:text-ink sm:text-2xl">
+                {name}
+                <span class="h-1.5 w-1.5 rounded-full bg-[image:var(--grad)]" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>

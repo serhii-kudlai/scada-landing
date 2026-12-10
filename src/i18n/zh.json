@@ -54,7 +54,8 @@
         "label": "安装",
         "value": "本地部署，离线"
       }
-    ]
+    ],
+    "badgeNew": "新"
   },
   "features": {
     "kicker": "功能",

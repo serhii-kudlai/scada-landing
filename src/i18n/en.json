@@ -54,7 +54,8 @@
         "label": "Installation",
         "value": "On-premise, offline"
       }
-    ]
+    ],
+    "badgeNew": "New"
   },
   "features": {
     "kicker": "Features",

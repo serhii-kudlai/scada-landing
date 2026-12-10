@@ -33,7 +33,7 @@ const current = entries.find((e) => e.code === lang) ?? entries[0]!;
   <span id={labelId} class="sr-only">{m.lang.label}</span>
   <button
     type="button"
-    class="lang-dd-trigger inline-flex h-9 items-center gap-1 rounded border border-line bg-paper px-2.5 font-mono text-[11px] font-medium leading-none text-ink transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-accent [&[aria-expanded='true']_svg]:rotate-180"
+    class="lang-dd-trigger inline-flex h-9 items-center gap-1 rounded-full border border-line bg-paper/60 px-3 font-mono text-[11px] font-medium leading-none text-ink transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-accent [&[aria-expanded='true']_svg]:rotate-180"
     aria-expanded="false"
     aria-haspopup="true"
     aria-controls={listId}
@@ -63,7 +63,7 @@ const current = entries.find((e) => e.code === lang) ?? entries[0]!;
     aria-label={m.lang.label}
   >
     <div
-      class="w-full overflow-hidden rounded border border-line bg-paper py-0.5 shadow-lg"
+      class="w-full overflow-hidden rounded-xl border border-line bg-paper py-1 shadow-xl"
     >
       <ul class="flex w-full flex-col gap-px px-px">
         {
@@ -76,7 +76,7 @@ const current = entries.find((e) => e.code === lang) ?? entries[0]!;
                   href={href}
                   hreflang={code}
                   class:list={[
-                    'flex w-full items-center justify-center rounded-sm px-1.5 py-1.5 font-mono text-[11px] leading-none transition-colors',
+                    'flex w-full items-center justify-center rounded-lg px-1.5 py-1.5 font-mono text-[11px] leading-none transition-colors',
                     active
                       ? 'bg-ink text-bg'
                       : 'text-ink hover:bg-sunken',

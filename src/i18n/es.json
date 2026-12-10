@@ -54,7 +54,8 @@
         "label": "Instalación",
         "value": "Local, sin internet"
       }
-    ]
+    ],
+    "badgeNew": "Nuevo"
   },
   "features": {
     "kicker": "Funciones",
