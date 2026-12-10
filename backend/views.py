@@ -11,6 +11,18 @@ import base as settings
 
 logger = logging.getLogger(__name__)
 
+# «How did you hear about us?» — keys sent by the landing form.
+SOURCE_LABELS = {
+    'linkedin': 'LinkedIn',
+    'youtube': 'YouTube',
+    'search': 'Поисковик',
+    'community': 'Инженерный форум или сообщество',
+    'event': 'Выставка или мероприятие',
+    'referral': 'Рекомендация коллеги',
+    'blog': 'Блог на сайте',
+    'other': 'Другое',
+}
+
 
 def health():
     return _json({'status': 'ok'})
@@ -28,6 +40,8 @@ def contact_send():
     email = str(data.get('email', '')).strip()
     phone = str(data.get('phone', '')).strip()
     message = str(data.get('message', '')).strip()
+    source_key = str(data.get('source', '')).strip()[:100]
+    source = SOURCE_LABELS.get(source_key, source_key)
 
     if not name or not email:
         return _json({'error': 'Имя и email обязательны для заполнения.'}, 400)
@@ -43,7 +57,8 @@ def contact_send():
         f'Имя:       {name}\n'
         f'Компания:  {company or "не указана"}\n'
         f'Email:     {email}\n'
-        f'Телефон:   {phone or "не указан"}\n\n'
+        f'Телефон:   {phone or "не указан"}\n'
+        f'Источник:  {source or "не указан"}\n\n'
         'Описание задачи:\n'
         f'{message or "не указано"}\n'
     )

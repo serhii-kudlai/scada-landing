@@ -2,6 +2,7 @@
 import type { Locale, Messages } from '../i18n/types';
 import { blogHref } from '../i18n/utils';
 import { getBlogItems } from '../lib/blog';
+import { blogAlternates } from '../lib/seo';
 import Layout from '../layouts/Layout.astro';
 import BlogCard from './BlogCard.astro';
 import CTA from './CTA.astro';
@@ -23,7 +24,7 @@ const filters = [
 ] as const;
 ---
 
-<Layout lang={lang} title={`${b.h2} — OBJECTSCADA`} description={b.intro} rss={lang === 'en' || undefined}>
+<Layout lang={lang} title={`${b.h2} — OBJECTSCADA`} description={b.intro} rss={lang === 'en' || undefined} alternates={blogAlternates()}>
   <Header lang={lang} m={m} section="blog" />
   <main>
     <section class="relative overflow-hidden pb-24 pt-36 sm:pt-44 lg:pb-32">
@@ -75,7 +76,7 @@ const filters = [
         }
       </div>
     </section>
-    <CTA m={m} />
+    <CTA m={m} lang={lang} />
   </main>
   <Footer lang={lang} m={m} />
 </Layout>

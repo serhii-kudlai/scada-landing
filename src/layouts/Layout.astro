@@ -1,7 +1,12 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+// Fonts are bundled and served from this site (no requests to Google Fonts).
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/noto-sans-arabic';
 import '../styles/global.css';
 import { localeHtmlLang, type Locale } from '../i18n/types';
+import type { Alternate } from '../lib/seo';
 
 interface Props {
   title?: string;
@@ -11,6 +16,12 @@ interface Props {
   ogImage?: string;
   /** Advertise the English blog RSS feed. */
   rss?: boolean;
+  /** Language versions of this page (hreflang). */
+  alternates?: Alternate[];
+  /** Canonical path when it differs from the current URL (e.g. an untranslated page). */
+  canonical?: string;
+  /** schema.org structured data for this page. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -20,11 +31,19 @@ const {
   ogType = 'website',
   ogImage,
   rss = false,
+  alternates = [],
+  canonical,
+  jsonLd,
 } = Astro.props;
 
 const htmlLang = localeHtmlLang[lang];
 const htmlDir = lang === 'ar' ? 'rtl' : 'ltr';
 const base = import.meta.env.BASE_URL;
+
+const abs = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
+const canonicalUrl = abs(canonical ?? Astro.url.pathname);
+const ogImageUrl = abs(ogImage ?? `${base}screens/shema_en_light.png`);
+const xDefault = alternates.find((a) => a.lang === 'en');
 ---
 
 <!doctype html>
@@ -35,16 +54,19 @@ const base = import.meta.env.BASE_URL;
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((a) => <link rel="alternate" hreflang={localeHtmlLang[a.lang]} href={abs(a.href)} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={abs(xDefault.href)} />}
+    <meta property="og:site_name" content="OBJECTSCADA" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:image" content={ogImage ?? `${base}screens/shema_en_light.png`} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={htmlLang.replace('-', '_')} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href={`${base}sitemap.xml`} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {rss && <link rel="alternate" type="application/rss+xml" title="OBJECTSCADA Blog" href={`${base}blog/rss.xml`} />}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <title>{title}</title>
     <ClientRouter fallback="swap" />
     <script is:inline>
@@ -64,7 +86,7 @@ const base = import.meta.env.BASE_URL;
       })();
     </script>
   </head>
-  <body class:list={['font-sans antialiased', htmlDir === 'rtl' && '[font-family:"Noto_Sans_Arabic",Manrope,sans-serif]']}>
+  <body class="font-sans antialiased">
     <slot />
     <script>
       import { initMotion } from '../lib/motion';

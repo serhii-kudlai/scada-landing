@@ -328,6 +328,41 @@
       }
     ]
   },
+  "faq": {
+    "kicker": "FAQ",
+    "h2": "Ce que les ingénieurs demandent d'abord",
+    "intro": "Des réponses courtes aux questions posées avant un pilote. La vôtre n'y est pas ? Posez-la dans le formulaire de demande.",
+    "items": [
+      {
+        "q": "La logique de commande ne doit-elle pas rester dans l'automate ?",
+        "a": "La logique de sécurité, oui, et elle y reste : verrouillages, arrêts d'urgence et protections ne passent jamais au niveau SCADA. Dans le navigateur, vous modifiez la logique de procédé qui change réellement : ordre des étapes, temporisations, paramètres de recette et conditions de transition. Pour Siemens S7-1200 et S7-1500, les mêmes programmes peuvent être générés en code automate et exécutés dans le contrôleur."
+      },
+      {
+        "q": "Que se passe-t-il si le serveur SCADA tombe ?",
+        "a": "Cela dépend de l'endroit où tourne la logique. En mode d'exécution automate, le contrôleur exécute lui-même les programmes. Quand le serveur pilote les programmes, le contrôleur conserve la couche équipements avec ses verrouillages et la surveillance des retours, et pour chaque étape vous choisissez s'il maintient les états des équipements de l'étape ou arrête le programme en sécurité jusqu'au retour du serveur. Sur S7-300/400, chaque sortie passe dans un état configuré en cas de perte de liaison avec le SCADA."
+      },
+      {
+        "q": "Faut-il internet ou un service cloud ?",
+        "a": "Non. OBJECTSCADA fonctionne sur votre propre serveur dans le réseau de l'usine. L'installateur fonctionne hors ligne et les mises à jour peuvent s'installer depuis un fichier, avec sauvegarde et retour arrière automatiques."
+      },
+      {
+        "q": "Quels automates et protocoles sont pris en charge ?",
+        "a": "Siemens S7-300, S7-400, S7-1200 et S7-1500, Modbus TCP (Modbus RTU via passerelle), OPC UA, MQTT et EtherNet/IP pour Allen-Bradley ControlLogix, CompactLogix et Micro800. Les équipements existants se raccordent sans modifier le programme automate."
+      },
+      {
+        "q": "Quel serveur faut-il ?",
+        "a": "Minimum : 4 cœurs, 8 Go de RAM et un SSD de 20 Go. Recommandé : 8 cœurs ou plus, 16 Go de RAM et un SSD de 100 Go ou plus pour l'historique des tendances. Linux (Ubuntu 22.04+) ou Windows Server 2019+. Les opérateurs travaillent dans tout navigateur récent : Chrome, Firefox, Edge ou Safari."
+      },
+      {
+        "q": "Un opérateur peut-il casser le procédé par erreur ?",
+        "a": "Les rôles définissent, par section, qui peut seulement consulter, qui peut conduire et qui peut modifier la logique. Chaque action est journalisée — qui a changé quoi, quand et depuis quelle adresse —, toute modification est donc traçable."
+      },
+      {
+        "q": "Comment l'essayer ?",
+        "a": "Envoyez une demande : nous vous donnons accès à un système de test avec un projet de démonstration, vérifions la compatibilité avec vos équipements et convenons d'un pilote sur une ligne ou une zone."
+      }
+    ]
+  },
   "cta": {
     "kicker": "Contact",
     "h2": "Parlons de votre projet",
@@ -352,14 +387,16 @@
       "company": "Société",
       "email": "E-mail",
       "phone": "Téléphone",
-      "message": "Décrivez votre besoin"
+      "message": "Décrivez votre besoin",
+      "source": "Comment nous avez-vous connus ?"
     },
     "placeholders": {
       "name": "Jean Dupont",
       "company": "Nom de la société",
       "email": "nom@societe.fr",
       "phone": "+33 6 00 00 00 00",
-      "message": "Équipements, protocoles, nombre de lignes ou de sites…"
+      "message": "Équipements, protocoles, nombre de lignes ou de sites…",
+      "source": "Choisissez une option"
     },
     "required": "*",
     "submit": "Envoyer la demande",
@@ -367,7 +404,17 @@
     "success": "Demande envoyée. Nous vous recontacterons rapidement.",
     "errorSend": "Impossible d'envoyer la demande. Veuillez réessayer plus tard.",
     "errorNetwork": "Pas de connexion au serveur. Veuillez réessayer plus tard.",
-    "consent": "En envoyant ce formulaire, vous acceptez le traitement de vos données personnelles."
+    "consent": "En envoyant ce formulaire, vous acceptez le traitement de vos données personnelles.",
+    "sourceOptions": {
+      "linkedin": "LinkedIn",
+      "youtube": "YouTube",
+      "search": "Moteur de recherche",
+      "community": "Forum ou communauté d'ingénieurs",
+      "event": "Salon ou événement",
+      "referral": "Recommandation d'un collègue",
+      "blog": "Notre blog",
+      "other": "Autre"
+    }
   },
   "blog": {
     "kicker": "Blog",
@@ -421,6 +468,10 @@
           "href": "#partners"
         },
         {
+          "label": "FAQ",
+          "href": "#faq"
+        },
+        {
           "label": "Blog",
           "href": "blog"
         }
@@ -455,5 +506,11 @@
     "copyright": "Tous droits réservés.",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation"
+  },
+  "legal": {
+    "updated": "Dernière mise à jour",
+    "operator": "Exploitant du site",
+    "enOnly": "Ce document est disponible en anglais.",
+    "contact": "Contact"
   }
 }

@@ -1,0 +1,51 @@
+---
+import type { Messages } from '../i18n/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  m: Messages;
+}
+
+const { m } = Astro.props;
+const f = m.faq;
+
+/** FAQPage structured data: lets search engines show the answers directly. */
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: f.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<section id="faq" class="py-24 lg:py-32">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-28">
+        <SectionHead kicker={f.kicker} title={f.h2} intro={f.intro} stacked />
+      </div>
+    </div>
+
+    <div class="space-y-3 lg:col-span-8" data-stagger="70">
+      {
+        f.items.map((item, i) => (
+          <details class="faq card group overflow-hidden p-0 open:shadow-[var(--shadow-lift)]" data-reveal open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-start text-lg font-bold text-ink transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <span class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-all duration-500 group-open:rotate-45 group-open:border-transparent group-open:bg-[image:var(--grad)] group-open:text-white">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </summary>
+            <p class="px-6 pb-6 text-[15px] leading-relaxed text-muted">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</section>

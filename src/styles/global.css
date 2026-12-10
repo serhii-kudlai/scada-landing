@@ -74,6 +74,11 @@ body {
   transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
 }
 
+/* Arabic pages: Noto Sans Arabic for Arabic script, Manrope for Latin. Unlayered so it beats `font-sans`. */
+html[lang='ar'] body {
+  font-family: 'Noto Sans Arabic Variable', 'Manrope Variable', system-ui, sans-serif;
+}
+
 ::selection {
   background: var(--c-accent);
   color: var(--c-accent-ink);
@@ -98,7 +103,7 @@ html.dark .shot-dark {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -456,6 +461,23 @@ html.js [data-reveal].is-in {
   pointer-events: none;
 }
 
+/* FAQ: smooth open/close where the browser supports animating <details>. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details.faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.5s var(--ease-out),
+      content-visibility 0.5s allow-discrete;
+  }
+  details.faq[open]::details-content {
+    block-size: auto;
+  }
+}
+
 /* Header bar: transparent over the hero, glass once the page scrolls. */
 .header-bar {
   transition:
@@ -565,7 +587,7 @@ html.js [data-reveal].is-in {
   font-weight: 700;
 }
 .post-body code {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-size: 0.88em;
   background: var(--c-sunken);
   border: 1px solid var(--c-line);

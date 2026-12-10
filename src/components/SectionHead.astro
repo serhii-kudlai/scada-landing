@@ -4,13 +4,21 @@ interface Props {
   title: string;
   intro?: string;
   center?: boolean;
+  /** Title and intro in one column (for narrow side columns). */
+  stacked?: boolean;
 }
 
-const { kicker, title, intro, center = false } = Astro.props;
+const { kicker, title, intro, center = false, stacked = false } = Astro.props;
 ---
 
 {
-  center ? (
+  stacked ? (
+    <div class="mb-4" data-reveal>
+      <p class="kicker kicker-dot mb-5">{kicker}</p>
+      <h2 class="text-balance text-3xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-[2.5rem]">{title}</h2>
+      {intro && <p class="mt-5 text-pretty text-base leading-relaxed text-muted lg:text-lg">{intro}</p>}
+    </div>
+  ) : center ? (
     <div class="mx-auto mb-14 max-w-3xl text-center lg:mb-16" data-reveal>
       <p class="kicker kicker-dot mb-5 justify-center">{kicker}</p>
       <h2 class="text-balance text-3xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-[2.75rem]">{title}</h2>

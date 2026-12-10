@@ -328,6 +328,41 @@
       }
     ]
   },
+  "faq": {
+    "kicker": "Preguntas frecuentes",
+    "h2": "Lo primero que preguntan los ingenieros",
+    "intro": "Respuestas breves a lo que suele surgir antes de un piloto. Si su pregunta no está, hágala en el formulario de solicitud.",
+    "items": [
+      {
+        "q": "¿La lógica de control no debería estar en el PLC?",
+        "a": "La lógica de seguridad sí, y allí se queda: enclavamientos, paradas de emergencia y protecciones nunca pasan a la capa SCADA. En el navegador se edita la lógica de proceso que realmente cambia: orden de pasos, tiempos, parámetros de receta y condiciones de transición. Para Siemens S7-1200 y S7-1500 los mismos programas pueden generarse como código PLC y ejecutarse en el controlador."
+      },
+      {
+        "q": "¿Qué pasa si el servidor SCADA se cae?",
+        "a": "Depende de dónde se ejecute la lógica. En modo de ejecución en PLC, el propio controlador ejecuta los programas. Cuando los programas los lleva el servidor, el controlador mantiene la capa de dispositivos con sus enclavamientos y supervisión de realimentación, y para cada paso usted decide si el controlador mantiene los estados de los dispositivos del paso o detiene el programa de forma segura hasta que vuelva el servidor. En S7-300/400 cada salida pasa a un estado configurado si se pierde la conexión con el SCADA."
+      },
+      {
+        "q": "¿Necesita internet o un servicio en la nube?",
+        "a": "No. OBJECTSCADA funciona en su propio servidor dentro de la red de la planta. El instalador funciona sin conexión y las actualizaciones pueden instalarse desde un archivo, con copia de seguridad y reversión automáticas."
+      },
+      {
+        "q": "¿Qué controladores y protocolos se admiten?",
+        "a": "Siemens S7-300, S7-400, S7-1200 y S7-1500, Modbus TCP (Modbus RTU mediante pasarela), OPC UA, MQTT y EtherNet/IP para Allen-Bradley ControlLogix, CompactLogix y Micro800. Los equipos existentes se conectan sin cambiar el programa del PLC."
+      },
+      {
+        "q": "¿Qué servidor necesitamos?",
+        "a": "Mínimo: 4 núcleos, 8 GB de RAM y un SSD de 20 GB. Recomendado: 8+ núcleos, 16 GB de RAM y SSD de 100 GB o más para el historial de tendencias. Linux (Ubuntu 22.04+) o Windows Server 2019+. Los operadores trabajan en cualquier navegador moderno: Chrome, Firefox, Edge o Safari."
+      },
+      {
+        "q": "¿Puede un operador estropear el proceso por accidente?",
+        "a": "Los roles definen, por sección, quién solo puede ver, quién puede operar y quién puede cambiar la lógica. Cada acción queda registrada —quién cambió qué, cuándo y desde qué dirección—, así que cualquier cambio es trazable."
+      },
+      {
+        "q": "¿Cómo podemos probarlo?",
+        "a": "Envíe una solicitud: le damos acceso a un sistema de prueba con un proyecto de demostración, comprobamos la compatibilidad con sus equipos y acordamos un piloto en una línea o área."
+      }
+    ]
+  },
   "cta": {
     "kicker": "Contacto",
     "h2": "Hablemos de su proyecto",
@@ -352,14 +387,16 @@
       "company": "Empresa",
       "email": "Email",
       "phone": "Teléfono",
-      "message": "Describa la tarea"
+      "message": "Describa la tarea",
+      "source": "¿Cómo nos conoció?"
     },
     "placeholders": {
       "name": "Juan García",
       "company": "Nombre de la empresa",
       "email": "nombre@empresa.es",
       "phone": "+34 600 000 000",
-      "message": "Equipos, protocolos, número de líneas o plantas…"
+      "message": "Equipos, protocolos, número de líneas o plantas…",
+      "source": "Elija una opción"
     },
     "required": "*",
     "submit": "Enviar solicitud",
@@ -367,7 +404,17 @@
     "success": "Solicitud enviada. Nos pondremos en contacto con usted en breve.",
     "errorSend": "No se pudo enviar la solicitud. Inténtelo de nuevo más tarde.",
     "errorNetwork": "Sin conexión con el servidor. Inténtelo de nuevo más tarde.",
-    "consent": "Al enviar el formulario acepta el tratamiento de sus datos personales."
+    "consent": "Al enviar el formulario acepta el tratamiento de sus datos personales.",
+    "sourceOptions": {
+      "linkedin": "LinkedIn",
+      "youtube": "YouTube",
+      "search": "Buscador",
+      "community": "Foro o comunidad de ingenieros",
+      "event": "Feria o evento",
+      "referral": "Recomendación de un colega",
+      "blog": "Nuestro blog",
+      "other": "Otro"
+    }
   },
   "blog": {
     "kicker": "Blog",
@@ -421,6 +468,10 @@
           "href": "#partners"
         },
         {
+          "label": "Preguntas frecuentes",
+          "href": "#faq"
+        },
+        {
           "label": "Blog",
           "href": "blog"
         }
@@ -455,5 +506,11 @@
     "copyright": "Todos los derechos reservados.",
     "privacy": "Política de privacidad",
     "terms": "Condiciones de uso"
+  },
+  "legal": {
+    "updated": "Última actualización",
+    "operator": "Operador del sitio",
+    "enOnly": "Este documento está disponible en inglés.",
+    "contact": "Contacto"
   }
 }

@@ -3,6 +3,7 @@ import Audience from '../../components/Audience.astro';
 import BlogTeaser from '../../components/BlogTeaser.astro';
 import CTA from '../../components/CTA.astro';
 import Deployment from '../../components/Deployment.astro';
+import FAQ from '../../components/FAQ.astro';
 import Features from '../../components/Features.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
@@ -21,6 +22,7 @@ import ru from '../../i18n/ru.json';
 import uk from '../../i18n/uk.json';
 import zh from '../../i18n/zh.json';
 import Layout from '../../layouts/Layout.astro';
+import { homeAlternates, productJsonLd } from '../../lib/seo';
 
 export function getStaticPaths() {
   return [
@@ -53,7 +55,7 @@ const m = bundles[lang];
 const locale = lang as Locale;
 ---
 
-<Layout lang={locale} title={m.meta.title} description={m.meta.description}>
+<Layout lang={locale} title={m.meta.title} description={m.meta.description} alternates={homeAlternates()} jsonLd={productJsonLd(m.meta.description)}>
   <Header lang={locale} m={m} />
   <main>
     <Hero lang={locale} m={m} />
@@ -66,7 +68,8 @@ const locale = lang as Locale;
     <Deployment m={m} />
     <Partners lang={locale} m={m} />
     <BlogTeaser lang={locale} m={m} />
-    <CTA m={m} />
+    <FAQ m={m} />
+    <CTA m={m} lang={locale} />
   </main>
   <Footer lang={locale} m={m} />
 </Layout>

@@ -1,12 +1,14 @@
 ---
-import type { Messages } from '../i18n/types';
+import type { Locale, Messages } from '../i18n/types';
+import { legalHref } from '../i18n/utils';
 import Icon from './Icon.astro';
 
 interface Props {
   m: Messages;
+  lang: Locale;
 }
 
-const { m } = Astro.props;
+const { m, lang } = Astro.props;
 const c = m.cta;
 /** Set PUBLIC_CONTACT_API env var to enable form submission from static hosts (e.g. GitHub Pages).
  *  When empty the form falls back to the nginx-proxied /api/contact/send/ (Docker). */
@@ -79,6 +81,18 @@ const labelClass = 'mb-1.5 block text-sm font-semibold text-ink';
           </div>
         </div>
         <div>
+          <label for="source" class={labelClass}>{c.fields.source}</label>
+          <div class="relative">
+            <select id="source" name="source" class:list={[inputClass, 'appearance-none pe-10']}>
+              <option value="" selected>{c.placeholders.source}</option>
+              {Object.entries(c.sourceOptions).map(([value, label]) => <option value={value}>{label}</option>)}
+            </select>
+            <svg class="pointer-events-none absolute end-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M6 8l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+        </div>
+        <div>
           <label for="message" class={labelClass}>{c.fields.message}</label>
           <textarea id="message" name="message" rows="4" placeholder={c.placeholders.message} class:list={[inputClass, 'resize-none']}></textarea>
         </div>
@@ -95,7 +109,10 @@ const labelClass = 'mb-1.5 block text-sm font-semibold text-ink';
 
         <div id="form-status" class="hidden rounded-xl border px-4 py-3 text-sm" role="status"></div>
 
-        <p class="text-xs text-muted">{c.consent}</p>
+        <p class="text-xs text-muted">
+          {c.consent}{' '}
+          <a href={legalHref(lang, 'privacy')} class="underline underline-offset-2 hover:text-ink">{m.footer.privacy}</a>
+        </p>
       </form>
     </div>
   </div>
@@ -131,6 +148,7 @@ function initContactForm() {
         email: field('email'),
         phone: field('phone'),
         message: field('message'),
+      source: field('source'),
       };
 
       try {

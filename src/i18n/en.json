@@ -328,6 +328,41 @@
       }
     ]
   },
+  "faq": {
+    "kicker": "FAQ",
+    "h2": "Questions engineers ask first",
+    "intro": "Short answers to what usually comes up before a pilot. If yours is not here, ask it in the request form.",
+    "items": [
+      {
+        "q": "Shouldn't control logic live in the PLC?",
+        "a": "Safety logic — yes, and it stays there: interlocks, emergency stops and protections are never moved to the SCADA layer. What you edit in the browser is the process logic people actually change: step order, timings, recipe parameters and transition conditions. For Siemens S7-1200 and S7-1500 the same programs can be generated as PLC code and run in the controller."
+      },
+      {
+        "q": "What happens if the SCADA server goes down?",
+        "a": "It depends on where the logic runs. In PLC run mode the programs execute in the controller itself. When the server runs the programs, the controller keeps the device layer with its interlocks and feedback monitoring, and for each step you decide whether the controller holds the step's device states or stops the program safely until the server returns. On S7-300/400 every output can be driven to a configured state when the connection to SCADA is lost."
+      },
+      {
+        "q": "Does it need the internet or a cloud service?",
+        "a": "No. OBJECTSCADA runs on your own server inside the plant network. The installer works offline, and updates can be installed from a file, with automatic backup and rollback."
+      },
+      {
+        "q": "Which controllers and protocols are supported?",
+        "a": "Siemens S7-300, S7-400, S7-1200 and S7-1500, Modbus TCP (Modbus RTU through a gateway), OPC UA, MQTT and EtherNet/IP for Allen-Bradley ControlLogix, CompactLogix and Micro800. Existing equipment is connected without changing the PLC program."
+      },
+      {
+        "q": "What server do we need?",
+        "a": "Minimum: 4 CPU cores, 8 GB RAM and a 20 GB SSD. Recommended: 8+ cores, 16 GB RAM and 100 GB+ SSD for trend history. Linux (Ubuntu 22.04+) or Windows Server 2019+. Operators work in any modern browser: Chrome, Firefox, Edge or Safari."
+      },
+      {
+        "q": "Can an operator accidentally break the process?",
+        "a": "Roles define, per section, who may only watch, who may operate and who may change logic. Every action is logged — who changed what, when and from which address — so any change can be traced."
+      },
+      {
+        "q": "How can we try it?",
+        "a": "Leave a request: we give you access to a test system with a demo project, check compatibility with your equipment and agree on a pilot on one line or area."
+      }
+    ]
+  },
   "cta": {
     "kicker": "Contact",
     "h2": "Let's discuss your project",
@@ -352,14 +387,16 @@
       "company": "Company",
       "email": "Email",
       "phone": "Phone",
-      "message": "Describe the task"
+      "message": "Describe the task",
+      "source": "How did you hear about us?"
     },
     "placeholders": {
       "name": "John Smith",
       "company": "Company name",
       "email": "name@company.com",
       "phone": "+1 555 000 0000",
-      "message": "Equipment, protocols, number of lines or sites…"
+      "message": "Equipment, protocols, number of lines or sites…",
+      "source": "Choose an option"
     },
     "required": "*",
     "submit": "Send request",
@@ -367,7 +404,17 @@
     "success": "Request sent. We will contact you shortly.",
     "errorSend": "Could not send the request. Please try again later.",
     "errorNetwork": "No connection to the server. Please try again later.",
-    "consent": "By sending the form you agree to the processing of your personal data."
+    "consent": "By sending the form you agree to the processing of your personal data.",
+    "sourceOptions": {
+      "linkedin": "LinkedIn",
+      "youtube": "YouTube",
+      "search": "Search engine",
+      "community": "Engineering forum or community",
+      "event": "Exhibition or event",
+      "referral": "Recommendation from a colleague",
+      "blog": "Our blog",
+      "other": "Other"
+    }
   },
   "blog": {
     "kicker": "Blog",
@@ -421,6 +468,10 @@
           "href": "#partners"
         },
         {
+          "label": "FAQ",
+          "href": "#faq"
+        },
+        {
           "label": "Blog",
           "href": "blog"
         }
@@ -455,5 +506,11 @@
     "copyright": "All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use"
+  },
+  "legal": {
+    "updated": "Last updated",
+    "operator": "Site operator",
+    "enOnly": "This document is available in English.",
+    "contact": "Contact"
   }
 }

@@ -1,0 +1,13 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { bundles, type BundleLang } from '../../i18n/bundles';
+import { locales } from '../../i18n/types';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as BundleLang;
+---
+
+<LegalPage lang={lang} m={bundles[lang]} doc="terms" />

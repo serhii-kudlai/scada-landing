@@ -48,3 +48,10 @@ export function blogHref(lang: Locale): string {
 export function blogPostHref(lang: Locale, slug: string): string {
   return withBase(lang === 'en' ? `/blog/${slug}/` : `/${lang}/blog/${slug}/`);
 }
+
+export type LegalDoc = 'privacy' | 'terms';
+
+/** Privacy Policy / Terms of Use for the language route: `/privacy/`, `/ru/terms/`, … */
+export function legalHref(lang: Locale, doc: LegalDoc): string {
+  return withBase(lang === 'en' ? `/${doc}/` : `/${lang}/${doc}/`);
+}

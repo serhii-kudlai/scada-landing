@@ -2,7 +2,8 @@
 import { render } from 'astro:content';
 import type { Locale, Messages } from '../i18n/types';
 import { anchorHref, blogHref, screenSrc } from '../i18n/utils';
-import { formatDate, readingMinutes, type BlogEntry } from '../lib/blog';
+import { formatDate, readingMinutes, splitId, type BlogEntry } from '../lib/blog';
+import { postAlternates } from '../lib/seo';
 import Layout from '../layouts/Layout.astro';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
@@ -19,9 +20,20 @@ const { data } = entry;
 const { Content } = await render(entry);
 const cover = data.cover ? screenSrc(data.cover, lang) : null;
 const minutes = readingMinutes(entry.body);
+const alternates = await postAlternates(splitId(entry.id).slug);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.description,
+  datePublished: data.date.toISOString().slice(0, 10),
+  inLanguage: lang,
+  author: { '@type': 'Organization', name: 'OBJECTSCADA' },
+  publisher: { '@type': 'Organization', name: 'OBJECTSCADA' },
+};
 ---
 
-<Layout lang={lang} title={`${data.title} — OBJECTSCADA`} description={data.description} ogType="article" ogImage={cover?.light}>
+<Layout lang={lang} title={`${data.title} — OBJECTSCADA`} description={data.description} ogType="article" ogImage={cover?.light} alternates={alternates} jsonLd={jsonLd}>
   <Header lang={lang} m={m} section="blog" />
   <main>
     <article class="relative overflow-hidden pb-24 pt-36 sm:pt-44 lg:pb-32">

@@ -328,6 +328,41 @@
       }
     ]
   },
+  "faq": {
+    "kicker": "FAQ",
+    "h2": "Was Ingenieure zuerst fragen",
+    "intro": "Kurze Antworten auf das, was vor einem Pilotprojekt meist gefragt wird. Ihre Frage fehlt? Stellen Sie sie im Anfrageformular.",
+    "items": [
+      {
+        "q": "Gehört Steuerungslogik nicht in die SPS?",
+        "a": "Sicherheitslogik – ja, und dort bleibt sie: Verriegelungen, Not-Halt und Schutzfunktionen wandern nie in die SCADA-Ebene. Im Browser ändern Sie die Prozesslogik, die tatsächlich geändert wird: Schrittfolge, Zeiten, Rezeptparameter und Weiterschaltbedingungen. Für Siemens S7-1200 und S7-1500 lassen sich dieselben Programme als SPS-Code erzeugen und im Controller ausführen."
+      },
+      {
+        "q": "Was passiert, wenn der SCADA-Server ausfällt?",
+        "a": "Das hängt davon ab, wo die Logik läuft. Im SPS-Betrieb führt der Controller die Programme selbst aus. Führt der Server die Programme, behält der Controller die Geräteebene mit Verriegelungen und Rückmeldeüberwachung, und Sie legen pro Schritt fest, ob der Controller die Gerätezustände des Schritts hält oder das Programm bis zur Rückkehr des Servers sicher stoppt. Bei S7-300/400 wird jeder Ausgang bei Verbindungsverlust zum SCADA in einen konfigurierten Zustand gebracht."
+      },
+      {
+        "q": "Braucht es Internet oder einen Cloud-Dienst?",
+        "a": "Nein. OBJECTSCADA läuft auf Ihrem eigenen Server im Werksnetz. Der Installer arbeitet offline, Updates lassen sich auch aus einer Datei installieren – mit automatischer Sicherung und Rollback."
+      },
+      {
+        "q": "Welche Steuerungen und Protokolle werden unterstützt?",
+        "a": "Siemens S7-300, S7-400, S7-1200 und S7-1500, Modbus TCP (Modbus RTU über Gateway), OPC UA, MQTT und EtherNet/IP für Allen-Bradley ControlLogix, CompactLogix und Micro800. Bestehende Anlagen werden ohne Änderung des SPS-Programms angebunden."
+      },
+      {
+        "q": "Welchen Server brauchen wir?",
+        "a": "Minimum: 4 CPU-Kerne, 8 GB RAM und 20 GB SSD. Empfohlen: 8+ Kerne, 16 GB RAM und 100 GB+ SSD für die Trendhistorie. Linux (Ubuntu 22.04+) oder Windows Server 2019+. Bediener arbeiten in jedem modernen Browser: Chrome, Firefox, Edge oder Safari."
+      },
+      {
+        "q": "Kann ein Bediener versehentlich den Prozess stören?",
+        "a": "Rollen legen pro Bereich fest, wer nur beobachten, wer bedienen und wer Logik ändern darf. Jede Aktion wird protokolliert – wer was wann und von welcher Adresse geändert hat –, sodass jede Änderung nachvollziehbar ist."
+      },
+      {
+        "q": "Wie können wir es testen?",
+        "a": "Senden Sie eine Anfrage: Wir geben Ihnen Zugang zu einem Testsystem mit Demoprojekt, prüfen die Kompatibilität mit Ihren Anlagen und vereinbaren einen Pilot an einer Linie oder in einem Bereich."
+      }
+    ]
+  },
   "cta": {
     "kicker": "Kontakt",
     "h2": "Sprechen wir über Ihr Projekt",
@@ -352,14 +387,16 @@
       "company": "Firma",
       "email": "E-Mail",
       "phone": "Telefon",
-      "message": "Beschreiben Sie die Aufgabe"
+      "message": "Beschreiben Sie die Aufgabe",
+      "source": "Wie haben Sie von uns erfahren?"
     },
     "placeholders": {
       "name": "Max Mustermann",
       "company": "Firmenname",
       "email": "name@firma.de",
       "phone": "+49 30 1234567",
-      "message": "Anlagen, Protokolle, Anzahl der Linien oder Standorte…"
+      "message": "Anlagen, Protokolle, Anzahl der Linien oder Standorte…",
+      "source": "Bitte auswählen"
     },
     "required": "*",
     "submit": "Anfrage senden",
@@ -367,7 +404,17 @@
     "success": "Anfrage gesendet. Wir melden uns in Kürze.",
     "errorSend": "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
     "errorNetwork": "Keine Verbindung zum Server. Bitte versuchen Sie es später erneut.",
-    "consent": "Mit dem Absenden des Formulars stimmen Sie der Verarbeitung Ihrer personenbezogenen Daten zu."
+    "consent": "Mit dem Absenden des Formulars stimmen Sie der Verarbeitung Ihrer personenbezogenen Daten zu.",
+    "sourceOptions": {
+      "linkedin": "LinkedIn",
+      "youtube": "YouTube",
+      "search": "Suchmaschine",
+      "community": "Fachforum oder Community",
+      "event": "Messe oder Veranstaltung",
+      "referral": "Empfehlung eines Kollegen",
+      "blog": "Unser Blog",
+      "other": "Sonstiges"
+    }
   },
   "blog": {
     "kicker": "Blog",
@@ -421,6 +468,10 @@
           "href": "#partners"
         },
         {
+          "label": "FAQ",
+          "href": "#faq"
+        },
+        {
           "label": "Blog",
           "href": "blog"
         }
@@ -455,5 +506,11 @@
     "copyright": "Alle Rechte vorbehalten.",
     "privacy": "Datenschutzerklärung",
     "terms": "Nutzungsbedingungen"
+  },
+  "legal": {
+    "updated": "Zuletzt aktualisiert",
+    "operator": "Betreiber der Website",
+    "enOnly": "Dieses Dokument ist auf Englisch verfügbar.",
+    "contact": "Kontakt"
   }
 }
