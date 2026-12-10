@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "OBJECTSCADA — 用于工业过程监控的 Web SCADA 系统",
-    "description": "OBJECTSCADA 是一套 Web SCADA 系统：在浏览器中实现工艺流程画面、报警、趋势、配方和批次管理。支持 Siemens S7、Modbus TCP、OPC UA、MQTT 和 EtherNet/IP。本地部署，无需联网即可运行。"
+    "title": "OBJECTSCADA — 无代码 Web SCADA：工艺逻辑靠配置，而非编程",
+    "description": "在浏览器中配置顺控、配方和报警的 Web SCADA，流程画面、趋势和事件日志开箱即用。支持 Siemens S7、Modbus TCP、OPC UA、MQTT、EtherNet/IP。本地部署，离线运行。"
   },
   "header": {
     "nav": {
@@ -9,6 +9,8 @@
       "interface": "界面",
       "protocols": "协议",
       "deployment": "部署",
+      "partners": "合作伙伴",
+      "blog": "博客",
       "contacts": "联系我们"
     },
     "requestDemo": "申请演示",
@@ -27,19 +29,31 @@
     "label": "语言"
   },
   "hero": {
-    "kicker": "Web SCADA · 工业控制",
-    "h1": "在任意浏览器中监控您的生产过程",
-    "sub": "OBJECTSCADA 连接您的 PLC，在实时组态画面上展示全厂状态，并将报警、趋势、配方和批次集中在一个系统中。系统运行在您自己的服务器上，无需互联网。",
+    "kicker": "无代码 Web SCADA",
+    "h1": "工艺逻辑靠配置、而非编程的 SCADA",
+    "sub": "顺控、配方、报警和转换条件都是在浏览器中设置的对象，流程画面、趋势、事件日志和操作员控件随之生成。工厂自己就能修改逻辑——无需 PLC 程序员，也无需重画 HMI 画面。",
     "ctaDemo": "申请演示",
     "ctaScreens": "查看界面",
     "shotCaption": "巴氏杀菌机 · 工艺流程画面",
     "shotStatus": "在线",
     "shotAlt": "OBJECTSCADA 巴氏杀菌生产线工艺流程画面",
     "facts": [
-      { "label": "操作员站", "value": "任意浏览器" },
-      { "label": "PLC 驱动", "value": "5 种协议" },
-      { "label": "界面", "value": "11 种语言" },
-      { "label": "安装", "value": "本地部署，离线" }
+      {
+        "label": "操作员站",
+        "value": "任意浏览器"
+      },
+      {
+        "label": "PLC 驱动",
+        "value": "5 种协议"
+      },
+      {
+        "label": "界面",
+        "value": "11 种语言"
+      },
+      {
+        "label": "安装",
+        "value": "本地部署，离线"
+      }
     ]
   },
   "features": {
@@ -61,19 +75,19 @@
       },
       {
         "title": "顺控、配方、批次",
-        "description": "带转移条件的步序程序、带变量的配方，以及在生产线间流转并保留完整工序记录的批次。"
+        "description": "带转换条件、启动联锁和报警回差的步序程序。报警期间步骤可以冻结，解除后从停止处继续。带变量的配方，批次保留完整的阶段历史。"
       },
       {
-        "title": "趋势与历史数据",
-        "description": "所有信号均被归档。在同一图表上对比参数，放大查看某一班次，保存传感器分组并导出到 Excel。"
+        "title": "每个信号都有趋势",
+        "description": "每个信号从第一天起自动归档，无需事先配置。在同一图表中比较参数，回看昨晚的批次，以时间轴查看步骤和阀门状态，导出到 Excel。"
       },
       {
         "title": "从 SCADA 到 PLC 代码",
         "description": "根据已配置的项目生成 Siemens SCL 程序和 TIA Portal 变量表，无需重复录入相同数据。"
       },
       {
-        "title": "几分钟完成项目",
-        "description": "配置向导一次性创建 PLC、设备、区域、程序和画面。自定义设备类型可作为模板重复使用。"
+        "title": "描述一次，随处复用",
+        "description": "设备以对象建模。自定义设备类成为模板，画面元素组可按名称掩码重新绑定到其他设备，项目可导入到现有项目中。"
       },
       {
         "title": "专为生产现场设计",
@@ -84,6 +98,29 @@
         "description": "按模块分配权限的角色。记录每一项操作员操作：谁、在何时、从哪个地址修改了什么。"
       }
     ]
+  },
+  "how": {
+    "kicker": "工作方式",
+    "h2": "工艺上的小改动不该花一周时间",
+    "intro": "加一个保持步、交换两个阀门、修改一个配方参数。在传统项目中，每一项都要请集成商来做。在 OBJECTSCADA 中，只需在浏览器里修改。",
+    "colUsual": "通常做法",
+    "usualSteps": [
+      "联系集成商，等待工程师到场",
+      "打开 PLC 项目，修改代码并下载",
+      "重画 HMI 画面和报警文本",
+      "在运行中的产线上测试，文档依旧过时"
+    ],
+    "usualResult": "数天甚至数周。下次还得找同一位工程师。",
+    "colOurs": "在 OBJECTSCADA 中",
+    "oursSteps": [
+      "在浏览器中打开程序",
+      "插入一步并设置其转换条件",
+      "保存——画面、日志、趋势和报警随之更新",
+      "修改被记录在案，角色决定谁有权修改"
+    ],
+    "oursResult": "几分钟，由运行工艺的人自己完成。",
+    "safetyTitle": "安全功能留在 PLC 中",
+    "safetyBody": "联锁、急停和保护功能仍由控制器执行。转移到 SCADA 层的是真正需要经常修改的逻辑：步骤顺序、时间、配方参数和转换条件。需要时，同样的逻辑可以导出到 Siemens PLC 并在其中运行。"
   },
   "screens": {
     "kicker": "界面",
@@ -126,6 +163,35 @@
         "id": "logs",
         "title": "操作日志",
         "description": "操作员操作的审计记录：登录、启动与停止、设定值修改以及项目编辑。"
+      }
+    ]
+  },
+  "audience": {
+    "kicker": "适用对象",
+    "h2": "为运营真实工厂的小团队打造",
+    "intro": "不是为拥有数千个定制画面和脚本开发团队的系统，而是为只有两名工程师的工厂和每年做十个项目的集成商。",
+    "painLabel": "痛点",
+    "getsLabel": "您将获得",
+    "items": [
+      {
+        "title": "系统集成商",
+        "pain": "每个项目都要重画同样的画面、重写同样的逻辑；按客户计费的许可蚕食利润。",
+        "gets": "设备类和画面元素组可在项目间复用，Siemens 代码由 SCADA 项目生成。"
+      },
+      {
+        "title": "设备制造商（OEM）",
+        "pain": "每台设备都需要 HMI，客户还希望能从办公室访问。",
+        "gets": "设备以对象描述一次即可复制；任何浏览器都能作为操作站。"
+      },
+      {
+        "title": "没有自动化部门的工厂",
+        "pain": "食品、饲料、锅炉房：每次修改配方或顺控都要找承包商。",
+        "gets": "在界面中修改配方和顺控，配有角色权限和完整的操作日志。"
+      },
+      {
+        "title": "供水与供热企业",
+        "pain": "改造紧迫、预算有限，资助方还要求透明。",
+        "gets": "在单个站点快速启用，浏览器访问，每个操作员动作都有记录。"
       }
     ]
   },
@@ -191,6 +257,32 @@
       }
     ]
   },
+  "partners": {
+    "kicker": "合作伙伴计划",
+    "h2": "面向系统集成商",
+    "intro": "我们正在全球范围内寻找自动化公司——厌倦了在每个项目中重复搭建同样的 HMI。",
+    "benefits": [
+      {
+        "title": "测试台免费许可",
+        "desc": "在您的测试台上使用 OBJECTSCADA 并培训工程师，完全免费。"
+      },
+      {
+        "title": "合作伙伴折扣",
+        "desc": "您交付给客户的每个项目许可都享受合作伙伴价格。"
+      },
+      {
+        "title": "在本网站列出",
+        "desc": "认证集成商会在此列出，并接收所在地区的需求。"
+      },
+      {
+        "title": "与开发者直接沟通",
+        "desc": "项目需要的功能可直接与产品开发者讨论。"
+      }
+    ],
+    "askKicker": "我们的请求",
+    "ask": "在一个真实项目中试用 OBJECTSCADA，并坦诚告诉我们还缺什么。",
+    "cta": "成为合作伙伴"
+  },
   "comparison": {
     "kicker": "对比",
     "h2": "与传统 SCADA 的区别",
@@ -198,6 +290,16 @@
     "colClassic": "传统 SCADA",
     "colOurs": "OBJECTSCADA",
     "rows": [
+      {
+        "aspect": "修改工艺逻辑",
+        "classic": "PLC 代码和 HMI 画面由集成商修改。",
+        "ours": "在浏览器中修改步骤、条件和配方；角色和操作日志控制谁能改什么。"
+      },
+      {
+        "aspect": "趋势",
+        "classic": "必须事先为每个标签配置归档，否则需要时没有数据。",
+        "ours": "每个信号从第一天起归档；打开图表、选择标签即可。"
+      },
       {
         "aspect": "操作员站",
         "classic": "每台工作站都需安装客户端并单独授权。",
@@ -236,7 +338,7 @@
       },
       {
         "title": "试点项目",
-        "desc": "从一条生产线或一个区域开始，再扩展到全厂。"
+        "desc": "我们正在挑选食品、供水和供热企业，以优惠条件开展试点项目，以发布案例研究作为交换。"
       },
       {
         "title": "技术咨询",
@@ -266,6 +368,24 @@
     "errorNetwork": "无法连接服务器，请稍后重试。",
     "consent": "提交表单即表示您同意我们处理您的个人数据。"
   },
+  "blog": {
+    "kicker": "博客",
+    "h2": "文章与更新",
+    "latestH2": "最新文章与更新",
+    "intro": "版本说明、操作指南和真实项目笔记，来自 OBJECTSCADA 开发团队。",
+    "filterAll": "全部",
+    "categories": {
+      "update": "更新",
+      "article": "文章"
+    },
+    "enOnly": "EN",
+    "minRead": "分钟阅读",
+    "allPosts": "全部文章",
+    "back": "全部文章",
+    "empty": "暂无文章。",
+    "ctaTitle": "想在您的工艺上看看效果吗？",
+    "ctaBody": "留下需求，我们将按您的场景演示 OBJECTSCADA。"
+  },
   "footer": {
     "tagline": "用于工业过程监视、控制和自动化的 Web SCADA 系统。",
     "columns": {
@@ -275,20 +395,60 @@
     },
     "links": {
       "product": [
-        { "label": "功能", "href": "#features" },
-        { "label": "界面", "href": "#interface" },
-        { "label": "协议", "href": "#protocols" },
-        { "label": "部署", "href": "#deployment" },
-        { "label": "对比", "href": "#advantages" }
+        {
+          "label": "功能",
+          "href": "#features"
+        },
+        {
+          "label": "界面",
+          "href": "#interface"
+        },
+        {
+          "label": "协议",
+          "href": "#protocols"
+        },
+        {
+          "label": "部署",
+          "href": "#deployment"
+        },
+        {
+          "label": "对比",
+          "href": "#advantages"
+        },
+        {
+          "label": "合作伙伴",
+          "href": "#partners"
+        },
+        {
+          "label": "博客",
+          "href": "blog"
+        }
       ],
       "docs": [
-        { "label": "用户手册", "href": "#", "id": "user-manual" },
-        { "label": "API 参考", "href": "#", "id": "api-reference" }
+        {
+          "label": "用户手册",
+          "href": "#",
+          "id": "user-manual"
+        },
+        {
+          "label": "API 参考",
+          "href": "#",
+          "id": "api-reference"
+        }
       ],
       "contact": [
-        { "label": "申请演示", "href": "#contact" },
-        { "label": "技术支持", "href": "#contact" },
-        { "label": "合作伙伴", "href": "#contact" }
+        {
+          "label": "申请演示",
+          "href": "#contact"
+        },
+        {
+          "label": "技术支持",
+          "href": "#contact"
+        },
+        {
+          "label": "合作伙伴",
+          "href": "#contact"
+        }
       ]
     },
     "copyright": "版权所有。",

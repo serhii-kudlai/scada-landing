@@ -1,7 +1,7 @@
-﻿{
+{
   "meta": {
-    "title": "OBJECTSCADA — SCADA web pour la supervision et le pilotage des procédés industriels",
-    "description": "OBJECTSCADA est un système SCADA web : synoptiques, alarmes, courbes de tendance, recettes et lots dans le navigateur. Se connecte à Siemens S7, Modbus TCP, OPC UA, MQTT et EtherNet/IP. S'installe sur site et fonctionne hors ligne."
+    "title": "OBJECTSCADA — SCADA web sans code : la logique du procédé se configure, elle ne se programme pas",
+    "description": "SCADA web où séquences, recettes et alarmes se configurent dans le navigateur, avec synoptiques, tendances et journaux d'événements inclus. Siemens S7, Modbus TCP, OPC UA, MQTT, EtherNet/IP. Sur site, hors ligne."
   },
   "header": {
     "nav": {
@@ -9,6 +9,8 @@
       "interface": "Interface",
       "protocols": "Protocoles",
       "deployment": "Déploiement",
+      "partners": "Partenaires",
+      "blog": "Blog",
       "contacts": "Contact"
     },
     "requestDemo": "Demander une démo",
@@ -27,19 +29,31 @@
     "label": "Langue"
   },
   "hero": {
-    "kicker": "SCADA web · Contrôle industriel",
-    "h1": "Supervisez et pilotez votre procédé depuis n'importe quel navigateur",
-    "sub": "OBJECTSCADA se connecte à vos automates, affiche l'usine sur des synoptiques en temps réel et réunit alarmes, courbes de tendance, recettes et lots dans un seul système. Il tourne sur votre propre serveur, sans internet.",
+    "kicker": "SCADA web sans code",
+    "h1": "Un SCADA où la logique du procédé se configure, au lieu de se programmer",
+    "sub": "Séquences, recettes, alarmes et conditions de transition sont des objets que l'on paramètre dans le navigateur. Synoptiques, tendances, journaux d'événements et commandes opérateur viennent avec. L'usine modifie sa propre logique, sans programmeur automate et sans redessiner les écrans HMI.",
     "ctaDemo": "Demander une démo",
     "ctaScreens": "Voir l'interface",
     "shotCaption": "Pasteurisateur · synoptique",
     "shotStatus": "En ligne",
     "shotAlt": "Synoptique OBJECTSCADA d'une ligne de pasteurisation",
     "facts": [
-      { "label": "Poste opérateur", "value": "Tout navigateur" },
-      { "label": "Drivers automates", "value": "5 protocoles" },
-      { "label": "Interface", "value": "11 langues" },
-      { "label": "Installation", "value": "Sur site, hors ligne" }
+      {
+        "label": "Poste opérateur",
+        "value": "Tout navigateur"
+      },
+      {
+        "label": "Drivers automates",
+        "value": "5 protocoles"
+      },
+      {
+        "label": "Interface",
+        "value": "11 langues"
+      },
+      {
+        "label": "Installation",
+        "value": "Sur site, hors ligne"
+      }
     ]
   },
   "features": {
@@ -61,19 +75,19 @@
       },
       {
         "title": "Séquences, recettes, lots",
-        "description": "Programmes pas à pas avec conditions de transition, recettes avec variables et lots qui progressent sur les lignes de production avec un historique complet des étapes."
+        "description": "Programmes par étapes avec conditions de transition, verrouillage de démarrage et hystérésis d'alarme. Une étape peut se figer pendant une alarme et reprendre là où elle s'était arrêtée. Recettes avec variables, lots avec historique complet des étapes."
       },
       {
-        "title": "Courbes de tendance et historique",
-        "description": "Chaque signal est archivé. Comparez des paramètres sur un même graphique, zoomez sur une période de poste, enregistrez des groupes de capteurs et exportez vers Excel."
+        "title": "Tendances pour chaque signal",
+        "description": "Chaque signal est archivé dès le premier jour, rien à configurer à l'avance. Comparez des paramètres sur un graphique, revenez au lot de la nuit dernière, voyez étapes et états de vannes sur une frise, exportez vers Excel."
       },
       {
         "title": "Du SCADA au code automate",
         "description": "Générez un programme Siemens SCL et des tables de variables TIA Portal à partir du projet configuré, sans saisir deux fois les mêmes données."
       },
       {
-        "title": "Un projet en quelques minutes",
-        "description": "Un assistant crée automates, équipements, zones, programmes et synoptiques en une seule passe. Vos classes d'équipements deviennent des modèles réutilisables."
+        "title": "Décrire une fois, reproduire",
+        "description": "Les équipements sont modélisés en objets. Les classes d'appareils personnalisées deviennent des modèles, les groupes du synoptique se rattachent à d'autres appareils par masque de nom, et un projet peut être importé dans un projet existant."
       },
       {
         "title": "Conçu pour l'atelier",
@@ -84,6 +98,29 @@
         "description": "Rôles avec droits par section. Chaque action opérateur est journalisée : qui a modifié quoi, quand et depuis quelle adresse."
       }
     ]
+  },
+  "how": {
+    "kicker": "Fonctionnement",
+    "h2": "Une petite modification du procédé ne devrait pas prendre une semaine",
+    "intro": "Ajouter une étape d'attente, inverser deux vannes, changer un paramètre de recette. Dans un projet classique, chacune de ces tâches est une intervention de l'intégrateur. Dans OBJECTSCADA, c'est une modification dans le navigateur.",
+    "colUsual": "D'habitude",
+    "usualSteps": [
+      "Appeler l'intégrateur et attendre un ingénieur",
+      "Ouvrir le projet automate, modifier le code, le charger",
+      "Redessiner les écrans HMI et les textes d'alarme",
+      "Tester sur la ligne en marche ; la documentation reste périmée"
+    ],
+    "usualResult": "Des jours ou des semaines. La fois suivante, le même ingénieur.",
+    "colOurs": "Dans OBJECTSCADA",
+    "oursSteps": [
+      "Ouvrir le programme dans le navigateur",
+      "Insérer une étape et définir sa condition de transition",
+      "Enregistrer : synoptiques, journaux, tendances et alarmes suivent",
+      "La modification est journalisée ; les rôles décident qui peut la faire"
+    ],
+    "oursResult": "Quelques minutes, par ceux qui conduisent le procédé.",
+    "safetyTitle": "La sécurité reste dans l'automate",
+    "safetyBody": "Verrouillages, arrêts d'urgence et protections restent dans le contrôleur. Ce qui passe au niveau SCADA, c'est la logique que l'on modifie vraiment : ordre des étapes, temporisations, paramètres de recette et conditions de transition. Si besoin, la même logique est exportée vers un automate Siemens et s'y exécute."
   },
   "screens": {
     "kicker": "Interface",
@@ -126,6 +163,35 @@
         "id": "logs",
         "title": "Journal d'activité",
         "description": "Traçabilité des actions opérateur : connexions, marches et arrêts, changements de consigne et modifications du projet."
+      }
+    ]
+  },
+  "audience": {
+    "kicker": "Pour qui",
+    "h2": "Pour les petites équipes qui exploitent de vraies usines",
+    "intro": "Pas pour les systèmes à des milliers d'écrans sur mesure et une équipe de développeurs de scripts, mais pour l'usine à deux ingénieurs et l'intégrateur à dix projets par an.",
+    "painLabel": "Problème",
+    "getsLabel": "Ce que vous obtenez",
+    "items": [
+      {
+        "title": "Intégrateurs",
+        "pain": "À chaque projet, redessiner les mêmes synoptiques et réécrire la même logique ; les licences par client mangent la marge.",
+        "gets": "Classes d'appareils et groupes de synoptique réutilisés d'un projet à l'autre, code Siemens généré depuis le projet SCADA."
+      },
+      {
+        "title": "Constructeurs de machines (OEM)",
+        "pain": "Chaque machine a besoin d'un HMI, et les clients demandent un accès depuis le bureau.",
+        "gets": "Une machine décrite une fois en objets puis reproduite ; postes opérateur dans n'importe quel navigateur."
+      },
+      {
+        "title": "Usines sans service automatisme",
+        "pain": "Agroalimentaire, aliments pour animaux, chaufferies : chaque modification de recette ou de séquence passe par le prestataire.",
+        "gets": "Recettes et séquences modifiées dans l'interface, avec rôles et journal d'activité complet."
+      },
+      {
+        "title": "Services d'eau et de chauffage",
+        "pain": "Modernisation urgente, budget serré et exigences de transparence des bailleurs.",
+        "gets": "Démarrage rapide sur un site, accès par navigateur, trace de chaque action opérateur."
       }
     ]
   },
@@ -191,6 +257,32 @@
       }
     ]
   },
+  "partners": {
+    "kicker": "Programme partenaires",
+    "h2": "Pour les intégrateurs",
+    "intro": "Nous recherchons des sociétés d'automatisme du monde entier, lassées de refaire le même HMI à chaque projet.",
+    "benefits": [
+      {
+        "title": "Licence gratuite pour votre banc",
+        "desc": "OBJECTSCADA sur votre banc d'essai et pour former vos ingénieurs, sans frais."
+      },
+      {
+        "title": "Remise partenaire",
+        "desc": "Un prix partenaire sur chaque licence de projet livrée à vos clients."
+      },
+      {
+        "title": "Référencement sur ce site",
+        "desc": "Les intégrateurs certifiés sont listés ici et reçoivent les demandes de leur région."
+      },
+      {
+        "title": "Ligne directe avec le développeur",
+        "desc": "Les fonctions dont vos projets ont besoin se discutent directement avec ceux qui font le produit."
+      }
+    ],
+    "askKicker": "Ce que nous demandons",
+    "ask": "Essayez OBJECTSCADA sur un vrai projet et dites-nous franchement ce qui manque.",
+    "cta": "Devenir partenaire"
+  },
   "comparison": {
     "kicker": "Comparaison",
     "h2": "Ce qui le distingue d'un SCADA classique",
@@ -198,6 +290,16 @@
     "colClassic": "SCADA classique",
     "colOurs": "OBJECTSCADA",
     "rows": [
+      {
+        "aspect": "Modifier la logique du procédé",
+        "classic": "Le code automate et les écrans HMI sont modifiés par l'intégrateur.",
+        "ours": "Étapes, conditions et recettes se modifient dans le navigateur ; rôles et journal d'activité contrôlent qui change quoi."
+      },
+      {
+        "aspect": "Tendances",
+        "classic": "L'archivage se configure variable par variable à l'avance, sinon les données manquent au moment voulu.",
+        "ours": "Chaque signal est archivé dès le premier jour ; ouvrez un graphique et choisissez les variables."
+      },
       {
         "aspect": "Poste opérateur",
         "classic": "Une application cliente installée et sous licence sur chaque poste.",
@@ -236,7 +338,7 @@
       },
       {
         "title": "Projet pilote",
-        "desc": "Commencez sur une ligne ou une zone, puis étendez à toute l'usine."
+        "desc": "Nous sélectionnons des sites agroalimentaires, d'eau et de chauffage pour des projets pilotes à conditions préférentielles, en échange d'une étude de cas publiée."
       },
       {
         "title": "Conseil technique",
@@ -266,6 +368,24 @@
     "errorNetwork": "Pas de connexion au serveur. Veuillez réessayer plus tard.",
     "consent": "En envoyant ce formulaire, vous acceptez le traitement de vos données personnelles."
   },
+  "blog": {
+    "kicker": "Blog",
+    "h2": "Articles et nouveautés",
+    "latestH2": "Derniers articles et nouveautés",
+    "intro": "Notes de version, guides et retours de projets réels, par l'équipe qui développe OBJECTSCADA.",
+    "filterAll": "Tout",
+    "categories": {
+      "update": "Nouveautés",
+      "article": "Articles"
+    },
+    "enOnly": "EN",
+    "minRead": "min de lecture",
+    "allPosts": "Tous les articles",
+    "back": "Tous les articles",
+    "empty": "Aucun article pour l'instant.",
+    "ctaTitle": "Envie de le voir sur votre procédé ?",
+    "ctaBody": "Laissez une demande : nous vous montrerons OBJECTSCADA sur votre scénario."
+  },
   "footer": {
     "tagline": "Système SCADA web pour la supervision, le pilotage et l'automatisation des procédés industriels.",
     "columns": {
@@ -275,20 +395,60 @@
     },
     "links": {
       "product": [
-        { "label": "Fonctions", "href": "#features" },
-        { "label": "Interface", "href": "#interface" },
-        { "label": "Protocoles", "href": "#protocols" },
-        { "label": "Déploiement", "href": "#deployment" },
-        { "label": "Comparaison", "href": "#advantages" }
+        {
+          "label": "Fonctions",
+          "href": "#features"
+        },
+        {
+          "label": "Interface",
+          "href": "#interface"
+        },
+        {
+          "label": "Protocoles",
+          "href": "#protocols"
+        },
+        {
+          "label": "Déploiement",
+          "href": "#deployment"
+        },
+        {
+          "label": "Comparaison",
+          "href": "#advantages"
+        },
+        {
+          "label": "Partenaires",
+          "href": "#partners"
+        },
+        {
+          "label": "Blog",
+          "href": "blog"
+        }
       ],
       "docs": [
-        { "label": "Guide utilisateur", "href": "#", "id": "user-manual" },
-        { "label": "Référence API", "href": "#", "id": "api-reference" }
+        {
+          "label": "Guide utilisateur",
+          "href": "#",
+          "id": "user-manual"
+        },
+        {
+          "label": "Référence API",
+          "href": "#",
+          "id": "api-reference"
+        }
       ],
       "contact": [
-        { "label": "Demander une démo", "href": "#contact" },
-        { "label": "Support technique", "href": "#contact" },
-        { "label": "Partenariat", "href": "#contact" }
+        {
+          "label": "Demander une démo",
+          "href": "#contact"
+        },
+        {
+          "label": "Support technique",
+          "href": "#contact"
+        },
+        {
+          "label": "Partenariat",
+          "href": "#contact"
+        }
       ]
     },
     "copyright": "Tous droits réservés.",

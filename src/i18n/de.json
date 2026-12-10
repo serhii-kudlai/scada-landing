@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "OBJECTSCADA — Web-SCADA zum Überwachen und Steuern industrieller Prozesse",
-    "description": "OBJECTSCADA ist ein Web-SCADA-System: Prozessbilder, Alarme, Trends, Rezepte und Chargen im Browser. Anbindung an Siemens S7, Modbus TCP, OPC UA, MQTT und EtherNet/IP. Installation vor Ort, Betrieb ohne Internet."
+    "title": "OBJECTSCADA — No-Code-Web-SCADA: Prozesslogik konfigurieren statt programmieren",
+    "description": "Web-SCADA, in dem Schrittketten, Rezepte und Alarme im Browser konfiguriert werden – mit Prozessbildern, Trends und Ereignisprotokollen ab Werk. Siemens S7, Modbus TCP, OPC UA, MQTT, EtherNet/IP. On-Premise, offline."
   },
   "header": {
     "nav": {
@@ -9,6 +9,8 @@
       "interface": "Oberfläche",
       "protocols": "Protokolle",
       "deployment": "Einführung",
+      "partners": "Partner",
+      "blog": "Blog",
       "contacts": "Kontakt"
     },
     "requestDemo": "Demo anfragen",
@@ -27,19 +29,31 @@
     "label": "Sprache"
   },
   "hero": {
-    "kicker": "Web-SCADA · Industrielle Steuerung",
-    "h1": "Prozesse aus jedem Browser überwachen und steuern",
-    "sub": "OBJECTSCADA bindet Ihre SPS an, zeigt die Anlage in Live-Prozessbildern und vereint Alarme, Trends, Rezepte und Chargen in einem System. Es läuft auf Ihrem eigenen Server und braucht kein Internet.",
+    "kicker": "No-Code-Web-SCADA",
+    "h1": "SCADA, in dem Prozesslogik konfiguriert statt programmiert wird",
+    "sub": "Schrittketten, Rezepte, Alarme und Weiterschaltbedingungen sind Objekte, die Sie im Browser einrichten. Prozessbilder, Trends, Ereignisprotokolle und Bedienelemente kommen gleich mit. Das Werk ändert seine Logik selbst – ohne SPS-Programmierer und ohne neu gezeichnete HMI-Bilder.",
     "ctaDemo": "Demo anfragen",
     "ctaScreens": "Oberfläche ansehen",
     "shotCaption": "Pasteurisierer · Prozessbild",
     "shotStatus": "Online",
     "shotAlt": "OBJECTSCADA-Prozessbild einer Pasteurisierungslinie",
     "facts": [
-      { "label": "Bedienstation", "value": "Jeder Browser" },
-      { "label": "SPS-Treiber", "value": "5 Protokolle" },
-      { "label": "Oberfläche", "value": "11 Sprachen" },
-      { "label": "Installation", "value": "Vor Ort, offline" }
+      {
+        "label": "Bedienstation",
+        "value": "Jeder Browser"
+      },
+      {
+        "label": "SPS-Treiber",
+        "value": "5 Protokolle"
+      },
+      {
+        "label": "Oberfläche",
+        "value": "11 Sprachen"
+      },
+      {
+        "label": "Installation",
+        "value": "Vor Ort, offline"
+      }
     ]
   },
   "features": {
@@ -61,19 +75,19 @@
       },
       {
         "title": "Schrittketten, Rezepte, Chargen",
-        "description": "Schrittprogramme mit Weiterschaltbedingungen, Rezepte mit Variablen und Chargen, die Produktionslinien mit vollständiger Stufenhistorie durchlaufen."
+        "description": "Schrittprogramme mit Weiterschaltbedingungen, Startverriegelung und Alarmhysterese. Ein Schritt kann während eines Alarms einfrieren und dort weiterlaufen, wo er stand. Rezepte mit Variablen, Chargen mit vollständiger Stufenhistorie."
       },
       {
-        "title": "Trends und Archiv",
-        "description": "Jedes Signal wird archiviert. Parameter in einem Diagramm vergleichen, in eine Schicht zoomen, Sensorgruppen speichern und nach Excel exportieren."
+        "title": "Trends für jedes Signal",
+        "description": "Jedes Signal wird ab dem ersten Tag archiviert – nichts muss vorab eingerichtet werden. Parameter in einem Diagramm vergleichen, zur Charge der letzten Nacht zurückscrollen, Schritte und Ventilzustände als Zeitleiste, Export nach Excel."
       },
       {
         "title": "Von SCADA zum SPS-Code",
         "description": "Siemens-SCL-Programm und TIA-Portal-Variablentabellen aus dem konfigurierten Projekt erzeugen, statt dieselben Daten doppelt einzugeben."
       },
       {
-        "title": "Projekt in Minuten",
-        "description": "Ein Einrichtungsassistent legt SPS, Geräte, Bereiche, Programme und Prozessbilder in einem Durchgang an. Eigene Geräteklassen werden zu wiederverwendbaren Vorlagen."
+        "title": "Einmal beschreiben, vervielfältigen",
+        "description": "Anlagen werden als Objekte modelliert. Eigene Geräteklassen werden zu Vorlagen, Gruppen im Prozessbild lassen sich per Namensmaske an andere Geräte binden, ein Projekt kann in ein bestehendes importiert werden."
       },
       {
         "title": "Für die Produktion gemacht",
@@ -84,6 +98,29 @@
         "description": "Rollen mit Rechten pro Bereich. Jede Bedieneraktion wird protokolliert: wer was wann und von welcher Adresse geändert hat."
       }
     ]
+  },
+  "how": {
+    "kicker": "So funktioniert es",
+    "h2": "Eine kleine Prozessänderung sollte keine Woche dauern",
+    "intro": "Einen Halteschritt einfügen, zwei Ventile tauschen, einen Rezeptparameter ändern. In einem klassischen Projekt ist jedes davon ein Auftrag für den Integrator. In OBJECTSCADA ist es eine Änderung im Browser.",
+    "colUsual": "Üblicherweise",
+    "usualSteps": [
+      "Integrator anrufen und auf einen Techniker warten",
+      "SPS-Projekt öffnen, Code ändern, laden",
+      "HMI-Bilder und Alarmtexte neu zeichnen",
+      "An der laufenden Linie testen – die Dokumentation bleibt veraltet"
+    ],
+    "usualResult": "Tage oder Wochen. Beim nächsten Mal – wieder derselbe Techniker.",
+    "colOurs": "In OBJECTSCADA",
+    "oursSteps": [
+      "Programm im Browser öffnen",
+      "Schritt einfügen und Weiterschaltbedingung setzen",
+      "Speichern – Bilder, Protokolle, Trends und Alarme ziehen mit",
+      "Die Änderung wird protokolliert; Rollen legen fest, wer sie vornehmen darf"
+    ],
+    "oursResult": "Minuten – durch die Leute, die den Prozess fahren.",
+    "safetyTitle": "Sicherheit bleibt in der SPS",
+    "safetyBody": "Verriegelungen, Not-Halt und Schutzfunktionen bleiben im Controller. In die SCADA-Ebene wandert die Logik, die tatsächlich geändert wird: Schrittfolge, Zeiten, Rezeptparameter und Weiterschaltbedingungen. Bei Bedarf wird dieselbe Logik in eine Siemens-SPS exportiert und läuft dort."
   },
   "screens": {
     "kicker": "Oberfläche",
@@ -126,6 +163,35 @@
         "id": "logs",
         "title": "Aktivitätsprotokoll",
         "description": "Audit-Trail der Bedieneraktionen: Anmeldungen, Starts und Stopps, Sollwertänderungen und Projektänderungen."
+      }
+    ]
+  },
+  "audience": {
+    "kicker": "Für wen",
+    "h2": "Für kleine Teams, die echte Anlagen betreiben",
+    "intro": "Nicht für Systeme mit Tausenden individueller Bilder und einem Team von Skriptentwicklern – sondern für das Werk mit zwei Ingenieuren und den Integrator mit zehn Projekten im Jahr.",
+    "painLabel": "Problem",
+    "getsLabel": "Was Sie bekommen",
+    "items": [
+      {
+        "title": "Systemintegratoren",
+        "pain": "In jedem Projekt dieselben Prozessbilder zeichnen und dieselbe Logik schreiben; Lizenzen pro Kunde fressen die Marge.",
+        "gets": "Geräteklassen und Bildgruppen wandern von Projekt zu Projekt, Siemens-Code wird aus dem SCADA-Projekt erzeugt."
+      },
+      {
+        "title": "Maschinenbauer (OEM)",
+        "pain": "Jede Maschine braucht ein HMI, und Kunden wollen Zugriff aus dem Büro.",
+        "gets": "Eine Maschine einmal als Objekte beschreiben und vervielfältigen; Bedienplätze in jedem Browser."
+      },
+      {
+        "title": "Werke ohne eigene Automatisierungsabteilung",
+        "pain": "Lebensmittel, Futtermittel, Kesselhäuser: jede Rezept- oder Ablaufänderung bedeutet einen Anruf beim Dienstleister.",
+        "gets": "Rezepte und Schrittketten werden in der Oberfläche geändert, mit Rollen und vollständigem Aktivitätsprotokoll."
+      },
+      {
+        "title": "Wasser- und Wärmeversorger",
+        "pain": "Dringende Modernisierung, knappes Budget und Transparenzanforderungen der Geldgeber.",
+        "gets": "Schneller Start an einem Standort, Zugriff per Browser, Protokoll jeder Bedieneraktion."
       }
     ]
   },
@@ -191,6 +257,32 @@
       }
     ]
   },
+  "partners": {
+    "kicker": "Partnerprogramm",
+    "h2": "Für Systemintegratoren",
+    "intro": "Wir suchen Automatisierungsunternehmen weltweit, die nicht mehr in jedem Projekt dasselbe HMI bauen wollen.",
+    "benefits": [
+      {
+        "title": "Kostenlose Lizenz für Ihren Teststand",
+        "desc": "OBJECTSCADA auf Ihrem Teststand und für die Schulung Ihrer Ingenieure – kostenlos."
+      },
+      {
+        "title": "Partnerrabatt",
+        "desc": "Ein Partnerpreis auf jede Projektlizenz, die Sie an Ihre Kunden liefern."
+      },
+      {
+        "title": "Eintrag auf dieser Website",
+        "desc": "Zertifizierte Integratoren werden hier gelistet und erhalten Anfragen aus ihrer Region."
+      },
+      {
+        "title": "Direkter Draht zum Entwickler",
+        "desc": "Funktionen, die Ihre Projekte brauchen, besprechen Sie direkt mit den Leuten, die das Produkt bauen."
+      }
+    ],
+    "askKicker": "Was wir erwarten",
+    "ask": "Testen Sie OBJECTSCADA in einem echten Projekt und sagen Sie uns ehrlich, was fehlt.",
+    "cta": "Partner werden"
+  },
   "comparison": {
     "kicker": "Vergleich",
     "h2": "Der Unterschied zu klassischer SCADA",
@@ -198,6 +290,16 @@
     "colClassic": "Klassische SCADA",
     "colOurs": "OBJECTSCADA",
     "rows": [
+      {
+        "aspect": "Prozesslogik ändern",
+        "classic": "SPS-Code und HMI-Bilder ändert der Integrator.",
+        "ours": "Schritte, Bedingungen und Rezepte werden im Browser geändert; Rollen und ein Aktivitätsprotokoll regeln, wer was ändert."
+      },
+      {
+        "aspect": "Trends",
+        "classic": "Archivierung wird pro Tag vorab eingerichtet – sonst fehlen die Daten, wenn man sie braucht.",
+        "ours": "Jedes Signal wird ab dem ersten Tag archiviert; Diagramm öffnen, Tags wählen."
+      },
       {
         "aspect": "Bedienstation",
         "classic": "Eine Client-Anwendung, auf jedem Arbeitsplatz installiert und lizenziert.",
@@ -236,7 +338,7 @@
       },
       {
         "title": "Pilotprojekt",
-        "desc": "Mit einer Linie oder einem Bereich starten und auf das ganze Werk ausweiten."
+        "desc": "Wir wählen Lebensmittelbetriebe, Wasser- und Wärmeversorger für Pilotprojekte zu Vorzugskonditionen aus – im Gegenzug für eine veröffentlichte Fallstudie."
       },
       {
         "title": "Technische Beratung",
@@ -266,6 +368,24 @@
     "errorNetwork": "Keine Verbindung zum Server. Bitte versuchen Sie es später erneut.",
     "consent": "Mit dem Absenden des Formulars stimmen Sie der Verarbeitung Ihrer personenbezogenen Daten zu."
   },
+  "blog": {
+    "kicker": "Blog",
+    "h2": "Artikel und Updates",
+    "latestH2": "Neueste Artikel und Updates",
+    "intro": "Release Notes, Anleitungen und Notizen aus echten Projekten – vom Team, das OBJECTSCADA entwickelt.",
+    "filterAll": "Alle",
+    "categories": {
+      "update": "Updates",
+      "article": "Artikel"
+    },
+    "enOnly": "EN",
+    "minRead": "Min. Lesezeit",
+    "allPosts": "Alle Beiträge",
+    "back": "Alle Beiträge",
+    "empty": "Noch keine Beiträge.",
+    "ctaTitle": "Möchten Sie das an Ihrem Prozess sehen?",
+    "ctaBody": "Senden Sie eine Anfrage – wir zeigen OBJECTSCADA an Ihrem Szenario."
+  },
   "footer": {
     "tagline": "Web-SCADA-System zur Überwachung, Steuerung und Automatisierung industrieller Prozesse.",
     "columns": {
@@ -275,20 +395,60 @@
     },
     "links": {
       "product": [
-        { "label": "Funktionen", "href": "#features" },
-        { "label": "Oberfläche", "href": "#interface" },
-        { "label": "Protokolle", "href": "#protocols" },
-        { "label": "Einführung", "href": "#deployment" },
-        { "label": "Vergleich", "href": "#advantages" }
+        {
+          "label": "Funktionen",
+          "href": "#features"
+        },
+        {
+          "label": "Oberfläche",
+          "href": "#interface"
+        },
+        {
+          "label": "Protokolle",
+          "href": "#protocols"
+        },
+        {
+          "label": "Einführung",
+          "href": "#deployment"
+        },
+        {
+          "label": "Vergleich",
+          "href": "#advantages"
+        },
+        {
+          "label": "Partner",
+          "href": "#partners"
+        },
+        {
+          "label": "Blog",
+          "href": "blog"
+        }
       ],
       "docs": [
-        { "label": "Benutzerhandbuch", "href": "#", "id": "user-manual" },
-        { "label": "API-Referenz", "href": "#", "id": "api-reference" }
+        {
+          "label": "Benutzerhandbuch",
+          "href": "#",
+          "id": "user-manual"
+        },
+        {
+          "label": "API-Referenz",
+          "href": "#",
+          "id": "api-reference"
+        }
       ],
       "contact": [
-        { "label": "Demo anfragen", "href": "#contact" },
-        { "label": "Technischer Support", "href": "#contact" },
-        { "label": "Partnerschaft", "href": "#contact" }
+        {
+          "label": "Demo anfragen",
+          "href": "#contact"
+        },
+        {
+          "label": "Technischer Support",
+          "href": "#contact"
+        },
+        {
+          "label": "Partnerschaft",
+          "href": "#contact"
+        }
       ]
     },
     "copyright": "Alle Rechte vorbehalten.",

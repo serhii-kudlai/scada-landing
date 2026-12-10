@@ -1,0 +1,31 @@
+---
+import type { Messages } from '../i18n/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  m: Messages;
+}
+
+const { m } = Astro.props;
+const a = m.audience;
+---
+
+<section id="audience" class="scroll-mt-16 border-b border-line bg-sunken py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <SectionHead kicker={a.kicker} title={a.h2} intro={a.intro} />
+
+    <div class="grid gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      {
+        a.items.map((item) => (
+          <article class="flex flex-col bg-paper p-6">
+            <h3 class="text-lg font-bold leading-snug text-ink">{item.title}</h3>
+            <p class="kicker mt-5">{a.painLabel}</p>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">{item.pain}</p>
+            <p class="kicker mt-5">{a.getsLabel}</p>
+            <p class="mt-2 text-[15px] leading-relaxed text-ink">{item.gets}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

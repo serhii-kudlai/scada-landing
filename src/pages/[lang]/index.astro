@@ -1,11 +1,15 @@
 ---
+import Audience from '../../components/Audience.astro';
+import BlogTeaser from '../../components/BlogTeaser.astro';
 import CTA from '../../components/CTA.astro';
 import Deployment from '../../components/Deployment.astro';
 import Features from '../../components/Features.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
 import Integrations from '../../components/Integrations.astro';
+import Partners from '../../components/Partners.astro';
 import ProjectScreens from '../../components/ProjectScreens.astro';
 import ar from '../../i18n/ar.json';
 import de from '../../i18n/de.json';
@@ -52,10 +56,14 @@ const locale = lang as Locale;
   <Header lang={locale} m={m} />
   <main>
     <Hero lang={locale} m={m} />
+    <HowItWorks m={m} />
     <Features m={m} />
     <ProjectScreens m={m} lang={locale} />
+    <Audience m={m} />
     <Integrations m={m} />
     <Deployment m={m} />
+    <Partners lang={locale} m={m} />
+    <BlogTeaser lang={locale} m={m} />
     <CTA m={m} />
   </main>
   <Footer lang={locale} m={m} />

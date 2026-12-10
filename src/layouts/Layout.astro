@@ -6,12 +6,19 @@ interface Props {
   title?: string;
   description?: string;
   lang?: Locale;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  /** Advertise the English blog RSS feed. */
+  rss?: boolean;
 }
 
 const {
   title = 'OBJECTSCADA — web SCADA for industrial process control',
   description = 'OBJECTSCADA is a web SCADA system for monitoring and control of industrial processes. Works in the browser, connects to Siemens S7, Modbus, OPC UA, MQTT and EtherNet/IP.',
   lang = 'en',
+  ogType = 'website',
+  ogImage,
+  rss = false,
 } = Astro.props;
 
 const htmlLang = localeHtmlLang[lang];
@@ -27,8 +34,9 @@ const base = import.meta.env.BASE_URL;
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content={`${base}screens/shema_en_light.png`} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={ogImage ?? `${base}screens/shema_en_light.png`} />
+    {rss && <link rel="alternate" type="application/rss+xml" title="OBJECTSCADA Blog" href={`${base}blog/rss.xml`} />}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

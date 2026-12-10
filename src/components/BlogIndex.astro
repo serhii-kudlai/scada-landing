@@ -1,0 +1,91 @@
+---
+import type { Locale, Messages } from '../i18n/types';
+import { blogHref } from '../i18n/utils';
+import { getBlogItems } from '../lib/blog';
+import Layout from '../layouts/Layout.astro';
+import BlogCard from './BlogCard.astro';
+import CTA from './CTA.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+
+interface Props {
+  lang: Locale;
+  m: Messages;
+}
+
+const { lang, m } = Astro.props;
+const b = m.blog;
+const items = await getBlogItems(lang);
+const filters = [
+  { id: 'all', label: b.filterAll },
+  { id: 'update', label: b.categories.update },
+  { id: 'article', label: b.categories.article },
+] as const;
+---
+
+<Layout lang={lang} title={`${b.h2} — OBJECTSCADA`} description={b.intro} rss={lang === 'en' || undefined}>
+  <Header lang={lang} m={m} section="blog" />
+  <main>
+    <section class="border-b border-line pb-20 pt-28 sm:pt-32 lg:pb-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <p class="kicker mb-4">{b.kicker}</p>
+            <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">{b.h2}</h1>
+          </div>
+          <p class="text-base leading-relaxed text-muted lg:col-span-5 lg:text-lg">{b.intro}</p>
+        </div>
+
+        <div class="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label={b.kicker} data-blog-filters>
+          {
+            filters.map((f, i) => (
+              <button
+                type="button"
+                data-filter={f.id}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                class="h-9 rounded border border-line bg-paper px-4 text-sm font-medium text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink"
+              >
+                {f.label}
+              </button>
+            ))
+          }
+          {
+            lang === 'en' && (
+              <a href={`${blogHref('en')}rss.xml`} class="ms-auto font-mono text-xs text-muted hover:text-ink">
+                RSS
+              </a>
+            )
+          }
+        </div>
+
+        {
+          items.length > 0 ? (
+            <div class="grid gap-px overflow-hidden rounded border border-line bg-line md:grid-cols-2 lg:grid-cols-3" data-blog-grid>
+              {items.map((item) => (
+                <BlogCard item={item} lang={lang} m={m} />
+              ))}
+            </div>
+          ) : (
+            <p class="rounded border border-line bg-paper p-8 text-muted">{b.empty}</p>
+          )
+        }
+      </div>
+    </section>
+    <CTA m={m} />
+  </main>
+  <Footer lang={lang} m={m} />
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-blog-filters] [data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-blog-grid] [data-category]');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((card) => {
+        card.hidden = f !== 'all' && card.dataset.category !== f;
+      });
+    }),
+  );
+</script>

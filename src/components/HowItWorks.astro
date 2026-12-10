@@ -1,0 +1,62 @@
+---
+import type { Messages } from '../i18n/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  m: Messages;
+}
+
+const { m } = Astro.props;
+const h = m.how;
+
+const columns = [
+  { title: h.colUsual, steps: h.usualSteps, result: h.usualResult, ours: false },
+  { title: h.colOurs, steps: h.oursSteps, result: h.oursResult, ours: true },
+];
+---
+
+<section id="how" class="scroll-mt-16 border-b border-line py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <SectionHead kicker={h.kicker} title={h.h2} intro={h.intro} />
+
+    <div class="grid gap-px overflow-hidden rounded border border-line bg-line lg:grid-cols-2">
+      {
+        columns.map((col) => (
+          <div class:list={['flex flex-col p-6 sm:p-8', col.ours ? 'bg-paper' : 'bg-sunken']}>
+            <p class:list={['font-mono text-xs uppercase tracking-[0.16em]', col.ours ? 'text-accent' : 'text-muted']}>
+              {col.title}
+            </p>
+            <ol class="mb-8 mt-6 space-y-4">
+              {col.steps.map((step, i) => (
+                <li class="flex gap-4">
+                  <span
+                    class:list={[
+                      'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs',
+                      col.ours ? 'border-accent text-accent' : 'border-line-strong text-muted',
+                    ]}
+                  >
+                    {i + 1}
+                  </span>
+                  <span class:list={['pt-0.5 text-[15px] leading-relaxed', col.ours ? 'text-ink' : 'text-muted']}>{step}</span>
+                </li>
+              ))}
+            </ol>
+            <p
+              class:list={[
+                'mt-auto border-t pt-5 text-base font-bold',
+                col.ours ? 'border-line text-ink' : 'border-line-strong text-muted',
+              ]}
+            >
+              {col.result}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <aside class="card-strip mt-8 grid gap-4 rounded border border-line bg-paper p-6 sm:p-8 lg:grid-cols-12 lg:items-start">
+      <h3 class="text-xl font-extrabold leading-tight text-ink lg:col-span-4">{h.safetyTitle}</h3>
+      <p class="text-[15px] leading-relaxed text-muted lg:col-span-8">{h.safetyBody}</p>
+    </aside>
+  </div>
+</section>

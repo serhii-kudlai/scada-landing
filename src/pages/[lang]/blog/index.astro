@@ -1,0 +1,13 @@
+---
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { bundles, type BundleLang } from '../../../i18n/bundles';
+import { locales } from '../../../i18n/types';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as BundleLang;
+---
+
+<BlogIndex lang={lang} m={bundles[lang]} />

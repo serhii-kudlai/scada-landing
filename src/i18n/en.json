@@ -1,7 +1,7 @@
-﻿{
+{
   "meta": {
-    "title": "OBJECTSCADA — web SCADA for monitoring and control of industrial processes",
-    "description": "OBJECTSCADA is a web SCADA system: mimic diagrams, alarms, trends, recipes and batches in the browser. Connects to Siemens S7, Modbus TCP, OPC UA, MQTT and EtherNet/IP. Installs on-premise and works offline."
+    "title": "OBJECTSCADA — no-code web SCADA: process logic configured, not programmed",
+    "description": "Web SCADA where sequences, recipes and alarms are configured in the browser, with mimic diagrams, trends and event logs out of the box. Siemens S7, Modbus TCP, OPC UA, MQTT, EtherNet/IP. Runs on-premise, works offline."
   },
   "header": {
     "nav": {
@@ -9,6 +9,8 @@
       "interface": "Interface",
       "protocols": "Protocols",
       "deployment": "Deployment",
+      "partners": "Partners",
+      "blog": "Blog",
       "contacts": "Contact"
     },
     "requestDemo": "Request a demo",
@@ -27,19 +29,31 @@
     "label": "Language"
   },
   "hero": {
-    "kicker": "Web SCADA · Industrial control",
-    "h1": "Monitor and control your process from any browser",
-    "sub": "OBJECTSCADA connects to your PLCs, shows the plant on live mimic diagrams and keeps alarms, trends, recipes and batches in one system. It runs on your own server and needs no internet.",
+    "kicker": "No-code web SCADA",
+    "h1": "SCADA where process logic is configured, not programmed",
+    "sub": "Sequences, recipes, alarms and transition conditions are objects you set up in the browser. Mimic diagrams, trends, event logs and operator controls come with them. The plant changes its own logic — without a PLC programmer and without redrawing HMI screens.",
     "ctaDemo": "Request a demo",
     "ctaScreens": "See the interface",
     "shotCaption": "Pasteurizer · mimic diagram",
     "shotStatus": "Online",
     "shotAlt": "OBJECTSCADA mimic diagram of a pasteurization line",
     "facts": [
-      { "label": "Operator station", "value": "Any browser" },
-      { "label": "PLC drivers", "value": "5 protocols" },
-      { "label": "Interface", "value": "11 languages" },
-      { "label": "Installation", "value": "On-premise, offline" }
+      {
+        "label": "Operator station",
+        "value": "Any browser"
+      },
+      {
+        "label": "PLC drivers",
+        "value": "5 protocols"
+      },
+      {
+        "label": "Interface",
+        "value": "11 languages"
+      },
+      {
+        "label": "Installation",
+        "value": "On-premise, offline"
+      }
     ]
   },
   "features": {
@@ -61,19 +75,19 @@
       },
       {
         "title": "Sequences, recipes, batches",
-        "description": "Step programs with transition conditions, recipes with variables, and batches that move through production lines with a full stage history."
+        "description": "Step programs with transition conditions, start interlocks and alarm hysteresis. A step can freeze while an alarm is active and resume where it stopped. Recipes with variables, batches with a full stage history."
       },
       {
-        "title": "Trends and history",
-        "description": "Every signal is archived. Compare parameters on one chart, zoom into a shift, save sensor groups and export to Excel."
+        "title": "Trends for every signal",
+        "description": "Every signal is archived from day one — nothing to set up in advance. Compare parameters on one chart, scroll back to last night's batch, see steps and valve states as a timeline, export to Excel."
       },
       {
         "title": "From SCADA to PLC code",
         "description": "Generate a Siemens SCL program and TIA Portal tag tables from the configured project instead of entering the same data twice."
       },
       {
-        "title": "Project in minutes",
-        "description": "A setup wizard creates PLCs, devices, areas, programs and diagrams in one pass. Custom device classes become reusable templates."
+        "title": "Describe once, replicate",
+        "description": "Equipment is modelled as objects. Custom device classes become templates, diagram groups re-bind to other devices by name mask, and a project can be imported into an existing one."
       },
       {
         "title": "Made for the shop floor",
@@ -84,6 +98,29 @@
         "description": "Roles with per-section permissions. Every operator action is logged: who changed what, when and from which address."
       }
     ]
+  },
+  "how": {
+    "kicker": "How it works",
+    "h2": "A small process change shouldn't take a week",
+    "intro": "Add a hold step, swap two valves, change a recipe parameter. In a classic project each of these is a job for the integrator. In OBJECTSCADA it is an edit in the browser.",
+    "colUsual": "Usually",
+    "usualSteps": [
+      "Call the integrator and wait for an engineer",
+      "Open the PLC project, edit the code, download it",
+      "Redraw the HMI screens and alarm texts",
+      "Test on the running line — the documentation stays outdated"
+    ],
+    "usualResult": "Days or weeks. Next time — the same engineer again.",
+    "colOurs": "In OBJECTSCADA",
+    "oursSteps": [
+      "Open the program in the browser",
+      "Insert a step and set its transition condition",
+      "Save — diagrams, logs, trends and alarms follow",
+      "The change is logged; roles decide who may make it"
+    ],
+    "oursResult": "Minutes, by the people who run the process.",
+    "safetyTitle": "Safety stays in the PLC",
+    "safetyBody": "Interlocks, emergency stops and protections remain in the controller. What moves to the SCADA layer is the logic people actually change: step order, timings, recipe parameters and transition conditions. When needed, the same logic is exported to a Siemens PLC and runs there."
   },
   "screens": {
     "kicker": "Interface",
@@ -126,6 +163,35 @@
         "id": "logs",
         "title": "Activity log",
         "description": "Audit trail of operator actions: logins, starts and stops, setpoint changes and project edits."
+      }
+    ]
+  },
+  "audience": {
+    "kicker": "Who it's for",
+    "h2": "Built for small teams that run real plants",
+    "intro": "Not for systems with thousands of custom screens and a team of script developers — for the plant with two engineers and the integrator with ten projects a year.",
+    "painLabel": "Pain",
+    "getsLabel": "What you get",
+    "items": [
+      {
+        "title": "System integrators",
+        "pain": "Every project means drawing the same mimics and writing the same logic again; per-client licences eat the margin.",
+        "gets": "Device classes and diagram groups reused from project to project, Siemens code generated from the SCADA project."
+      },
+      {
+        "title": "Machine builders (OEM)",
+        "pain": "Every machine needs an HMI, and customers ask for access from the office.",
+        "gets": "A machine described once as objects and replicated; operator stations in any browser."
+      },
+      {
+        "title": "Plants without an automation team",
+        "pain": "Food, feed and boiler plants: every recipe or sequence change means calling the contractor.",
+        "gets": "Recipes and sequences edited in the interface, with roles and a full activity log."
+      },
+      {
+        "title": "Water and heating utilities",
+        "pain": "Urgent modernisation, a tight budget and transparency requirements from funders.",
+        "gets": "Fast start on one site, browser access, an audit trail of every operator action."
       }
     ]
   },
@@ -191,6 +257,32 @@
       }
     ]
   },
+  "partners": {
+    "kicker": "Partner programme",
+    "h2": "For system integrators",
+    "intro": "We are looking for automation companies around the world that are tired of rebuilding the same HMI for every project.",
+    "benefits": [
+      {
+        "title": "Free licence for your bench",
+        "desc": "Use OBJECTSCADA on your test bench and for training your engineers at no cost."
+      },
+      {
+        "title": "Partner discount",
+        "desc": "A partner price on every project licence you deliver to your customers."
+      },
+      {
+        "title": "Listed on this site",
+        "desc": "Certified integrators are listed here and receive requests from their region."
+      },
+      {
+        "title": "Direct line to the developer",
+        "desc": "Features your projects need are discussed directly with the people who build the product."
+      }
+    ],
+    "askKicker": "What we ask",
+    "ask": "Try OBJECTSCADA on one real project and tell us honestly what is missing.",
+    "cta": "Become a partner"
+  },
   "comparison": {
     "kicker": "Comparison",
     "h2": "How it differs from a classic SCADA",
@@ -198,6 +290,16 @@
     "colClassic": "Classic SCADA",
     "colOurs": "OBJECTSCADA",
     "rows": [
+      {
+        "aspect": "Changing process logic",
+        "classic": "PLC code and HMI screens are edited by the integrator.",
+        "ours": "Steps, conditions and recipes are edited in the browser; roles and an activity log control who changes what."
+      },
+      {
+        "aspect": "Trends",
+        "classic": "Logging is configured per tag in advance — or the data isn't there when you need it.",
+        "ours": "Every signal is archived from day one; open a chart and pick the tags."
+      },
       {
         "aspect": "Operator station",
         "classic": "A client application installed and licensed on every workstation.",
@@ -236,7 +338,7 @@
       },
       {
         "title": "Pilot project",
-        "desc": "Start on one line or area and scale to the whole plant."
+        "desc": "We are selecting plants in food, water and heating for pilot projects on preferential terms, in exchange for a published case study."
       },
       {
         "title": "Technical consultation",
@@ -266,6 +368,24 @@
     "errorNetwork": "No connection to the server. Please try again later.",
     "consent": "By sending the form you agree to the processing of your personal data."
   },
+  "blog": {
+    "kicker": "Blog",
+    "h2": "Articles and updates",
+    "latestH2": "Latest articles and updates",
+    "intro": "Release notes, how-tos and notes from real projects — from the people who build OBJECTSCADA.",
+    "filterAll": "All",
+    "categories": {
+      "update": "Updates",
+      "article": "Articles"
+    },
+    "enOnly": "EN",
+    "minRead": "min read",
+    "allPosts": "All posts",
+    "back": "All posts",
+    "empty": "No posts yet.",
+    "ctaTitle": "Want to see this on your process?",
+    "ctaBody": "Leave a request and we will show OBJECTSCADA on your scenario."
+  },
   "footer": {
     "tagline": "Web SCADA system for monitoring, control and automation of industrial processes.",
     "columns": {
@@ -275,20 +395,60 @@
     },
     "links": {
       "product": [
-        { "label": "Features", "href": "#features" },
-        { "label": "Interface", "href": "#interface" },
-        { "label": "Protocols", "href": "#protocols" },
-        { "label": "Deployment", "href": "#deployment" },
-        { "label": "Comparison", "href": "#advantages" }
+        {
+          "label": "Features",
+          "href": "#features"
+        },
+        {
+          "label": "Interface",
+          "href": "#interface"
+        },
+        {
+          "label": "Protocols",
+          "href": "#protocols"
+        },
+        {
+          "label": "Deployment",
+          "href": "#deployment"
+        },
+        {
+          "label": "Comparison",
+          "href": "#advantages"
+        },
+        {
+          "label": "Partners",
+          "href": "#partners"
+        },
+        {
+          "label": "Blog",
+          "href": "blog"
+        }
       ],
       "docs": [
-        { "label": "User Guide", "href": "#", "id": "user-manual" },
-        { "label": "API Reference", "href": "#", "id": "api-reference" }
+        {
+          "label": "User Guide",
+          "href": "#",
+          "id": "user-manual"
+        },
+        {
+          "label": "API Reference",
+          "href": "#",
+          "id": "api-reference"
+        }
       ],
       "contact": [
-        { "label": "Request a demo", "href": "#contact" },
-        { "label": "Technical support", "href": "#contact" },
-        { "label": "Partnership", "href": "#contact" }
+        {
+          "label": "Request a demo",
+          "href": "#contact"
+        },
+        {
+          "label": "Technical support",
+          "href": "#contact"
+        },
+        {
+          "label": "Partnership",
+          "href": "#contact"
+        }
       ]
     },
     "copyright": "All rights reserved.",

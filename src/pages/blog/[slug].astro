@@ -1,0 +1,14 @@
+---
+import BlogPost from '../../components/BlogPost.astro';
+import en from '../../i18n/en.json';
+import { getEntriesIn, splitId, type BlogEntry } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const entries = await getEntriesIn('en');
+  return entries.map((entry) => ({ params: { slug: splitId(entry.id).slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: BlogEntry };
+---
+
+<BlogPost lang="en" m={en} entry={entry} />

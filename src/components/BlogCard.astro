@@ -1,0 +1,29 @@
+---
+import type { Locale, Messages } from '../i18n/types';
+import { formatDate, type BlogItem } from '../lib/blog';
+
+interface Props {
+  item: BlogItem;
+  lang: Locale;
+  m: Messages;
+}
+
+const { item, lang, m } = Astro.props;
+const { data } = item.entry;
+---
+
+<article class="group relative flex flex-col bg-paper p-6 sm:p-7" data-category={data.category}>
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted">
+    <span class="text-accent">{m.blog.categories[data.category]}</span>
+    <span aria-hidden="true">·</span>
+    <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
+    {item.fallback && <span class="rounded border border-line px-1.5 py-0.5 text-[10px] uppercase">{m.blog.enOnly}</span>}
+  </div>
+  <h3 class="mt-4 text-lg font-bold leading-snug text-ink" lang={item.fallback ? 'en' : undefined}>
+    <a href={item.href} class="after:absolute after:inset-0 group-hover:underline group-hover:decoration-accent group-hover:underline-offset-4">
+      {data.title}
+    </a>
+  </h3>
+  <p class="mt-2 text-[15px] leading-relaxed text-muted" lang={item.fallback ? 'en' : undefined}>{data.description}</p>
+  <p class="mt-auto pt-6 font-mono text-xs text-muted">{item.minutes} {m.blog.minRead}</p>
+</article>

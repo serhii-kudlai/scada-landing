@@ -3,21 +3,24 @@ import type { Locale, Messages } from '../i18n/types';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ObjectScadaLogo from './ObjectScadaLogo.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { anchorHref, homeHref } from '../i18n/utils';
+import { anchorHref, blogHref, homeHref } from '../i18n/utils';
 
 interface Props {
   lang: Locale;
   m: Messages;
+  /** Which page the header is on; the language switcher keeps the reader on the same section. */
+  section?: 'home' | 'blog';
 }
 
-const { lang, m } = Astro.props;
+const { lang, m, section = 'home' } = Astro.props;
 
 const navLinks = [
-  { label: m.header.nav.features, id: 'features' },
-  { label: m.header.nav.interface, id: 'interface' },
-  { label: m.header.nav.protocols, id: 'protocols' },
-  { label: m.header.nav.deployment, id: 'deployment' },
-  { label: m.header.nav.contacts, id: 'contact' },
+  { label: m.header.nav.features, href: anchorHref(lang, '#features') },
+  { label: m.header.nav.interface, href: anchorHref(lang, '#interface') },
+  { label: m.header.nav.protocols, href: anchorHref(lang, '#protocols') },
+  { label: m.header.nav.partners, href: anchorHref(lang, '#partners') },
+  { label: m.header.nav.blog, href: blogHref(lang), current: section === 'blog' },
+  { label: m.header.nav.contacts, href: anchorHref(lang, '#contact') },
 ];
 ---
 
@@ -30,7 +33,11 @@ const navLinks = [
     <nav class="hidden items-center gap-7 lg:flex" aria-label="Main">
       {
         navLinks.map((link) => (
-          <a href={anchorHref(lang, `#${link.id}`)} class="text-sm font-medium text-muted transition-colors hover:text-ink">
+          <a
+            href={link.href}
+            aria-current={link.current ? 'page' : undefined}
+            class="text-sm font-medium text-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
+          >
             {link.label}
           </a>
         ))
@@ -38,7 +45,7 @@ const navLinks = [
     </nav>
 
     <div class="flex shrink-0 items-center gap-2">
-      <LanguageSwitcher lang={lang} m={m} id="lang-header" />
+      <LanguageSwitcher lang={lang} m={m} id="lang-header" section={section} />
       <ThemeToggle m={m} />
       <a
         href={anchorHref(lang, '#contact')}
@@ -66,7 +73,8 @@ const navLinks = [
       {
         navLinks.map((link) => (
           <a
-            href={anchorHref(lang, `#${link.id}`)}
+            href={link.href}
+            aria-current={link.current ? 'page' : undefined}
             class="mobile-nav-link border-b border-line py-3 text-sm font-medium text-ink last:border-0"
           >
             {link.label}

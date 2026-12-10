@@ -1,7 +1,7 @@
-﻿{
+{
   "meta": {
-    "title": "OBJECTSCADA — SCADA web para supervisión y control de procesos industriales",
-    "description": "OBJECTSCADA es un sistema SCADA web: sinópticos, alarmas, tendencias, recetas y lotes en el navegador. Se conecta a Siemens S7, Modbus TCP, OPC UA, MQTT y EtherNet/IP. Se instala en sus servidores y funciona sin internet."
+    "title": "OBJECTSCADA — SCADA web sin código: la lógica del proceso se configura, no se programa",
+    "description": "SCADA web en el que secuencias, recetas y alarmas se configuran en el navegador, con sinópticos, tendencias y registros de eventos incluidos. Siemens S7, Modbus TCP, OPC UA, MQTT, EtherNet/IP. En sus propios servidores, sin internet."
   },
   "header": {
     "nav": {
@@ -9,6 +9,8 @@
       "interface": "Interfaz",
       "protocols": "Protocolos",
       "deployment": "Implantación",
+      "partners": "Socios",
+      "blog": "Blog",
       "contacts": "Contacto"
     },
     "requestDemo": "Solicitar demo",
@@ -27,19 +29,31 @@
     "label": "Idioma"
   },
   "hero": {
-    "kicker": "SCADA web · Control industrial",
-    "h1": "Supervise y controle su proceso desde cualquier navegador",
-    "sub": "OBJECTSCADA se conecta a sus PLC, muestra la planta en sinópticos en tiempo real y reúne alarmas, tendencias, recetas y lotes en un solo sistema. Funciona en su propio servidor y no necesita internet.",
+    "kicker": "SCADA web sin código",
+    "h1": "Un SCADA donde la lógica del proceso se configura, no se programa",
+    "sub": "Secuencias, recetas, alarmas y condiciones de transición son objetos que se configuran en el navegador. Los sinópticos, las tendencias, los registros de eventos y los mandos del operador vienen con ellos. La planta cambia su propia lógica, sin programador de PLC y sin redibujar pantallas HMI.",
     "ctaDemo": "Solicitar demo",
     "ctaScreens": "Ver la interfaz",
     "shotCaption": "Pasteurizador · sinóptico",
     "shotStatus": "En línea",
     "shotAlt": "Sinóptico de OBJECTSCADA de una línea de pasteurización",
     "facts": [
-      { "label": "Puesto de operador", "value": "Cualquier navegador" },
-      { "label": "Drivers de PLC", "value": "5 protocolos" },
-      { "label": "Interfaz", "value": "11 idiomas" },
-      { "label": "Instalación", "value": "Local, sin internet" }
+      {
+        "label": "Puesto de operador",
+        "value": "Cualquier navegador"
+      },
+      {
+        "label": "Drivers de PLC",
+        "value": "5 protocolos"
+      },
+      {
+        "label": "Interfaz",
+        "value": "11 idiomas"
+      },
+      {
+        "label": "Instalación",
+        "value": "Local, sin internet"
+      }
     ]
   },
   "features": {
@@ -61,19 +75,19 @@
       },
       {
         "title": "Secuencias, recetas, lotes",
-        "description": "Programas por pasos con condiciones de transición, recetas con variables y lotes que avanzan por las líneas de producción con historial completo de etapas."
+        "description": "Programas por pasos con condiciones de transición, enclavamiento de arranque e histéresis de alarmas. Un paso puede congelarse mientras hay una alarma y continuar donde se detuvo. Recetas con variables y lotes con historial completo de etapas."
       },
       {
-        "title": "Tendencias e históricos",
-        "description": "Todas las señales se archivan. Compare parámetros en un mismo gráfico, amplíe un turno, guarde grupos de sensores y exporte a Excel."
+        "title": "Tendencias de cada señal",
+        "description": "Cada señal se archiva desde el primer día: no hay nada que configurar de antemano. Compare parámetros en un gráfico, vuelva al lote de anoche, vea pasos y estados de válvulas como línea de tiempo y exporte a Excel."
       },
       {
         "title": "Del SCADA al código del PLC",
         "description": "Genere un programa Siemens SCL y tablas de variables de TIA Portal a partir del proyecto configurado, sin introducir los mismos datos dos veces."
       },
       {
-        "title": "Proyecto en minutos",
-        "description": "Un asistente crea PLC, equipos, áreas, programas y sinópticos de una sola vez. Las clases de equipo propias se convierten en plantillas reutilizables."
+        "title": "Describir una vez, replicar",
+        "description": "Los equipos se modelan como objetos. Las clases de dispositivos propias se convierten en plantillas, los grupos del sinóptico se reasignan a otros dispositivos por máscara de nombre y un proyecto puede importarse en otro existente."
       },
       {
         "title": "Pensado para la planta",
@@ -84,6 +98,29 @@
         "description": "Roles con permisos por sección. Cada acción del operador queda registrada: quién cambió qué, cuándo y desde qué dirección."
       }
     ]
+  },
+  "how": {
+    "kicker": "Cómo funciona",
+    "h2": "Un pequeño cambio en el proceso no debería tardar una semana",
+    "intro": "Añadir un paso de espera, intercambiar dos válvulas, cambiar un parámetro de receta. En un proyecto clásico cada una de estas tareas es un encargo para el integrador. En OBJECTSCADA es una edición en el navegador.",
+    "colUsual": "Normalmente",
+    "usualSteps": [
+      "Llamar al integrador y esperar a un ingeniero",
+      "Abrir el proyecto del PLC, editar el código, cargarlo",
+      "Redibujar las pantallas HMI y los textos de alarma",
+      "Probar en la línea en marcha; la documentación queda desactualizada"
+    ],
+    "usualResult": "Días o semanas. La próxima vez, otra vez el mismo ingeniero.",
+    "colOurs": "En OBJECTSCADA",
+    "oursSteps": [
+      "Abrir el programa en el navegador",
+      "Insertar un paso y fijar su condición de transición",
+      "Guardar: sinópticos, registros, tendencias y alarmas se ajustan",
+      "El cambio queda registrado; los roles deciden quién puede hacerlo"
+    ],
+    "oursResult": "Minutos, a cargo de quienes operan el proceso.",
+    "safetyTitle": "La seguridad se queda en el PLC",
+    "safetyBody": "Enclavamientos, paradas de emergencia y protecciones permanecen en el controlador. A la capa SCADA pasa la lógica que de verdad se cambia: orden de pasos, tiempos, parámetros de receta y condiciones de transición. Si hace falta, la misma lógica se exporta a un PLC Siemens y se ejecuta allí."
   },
   "screens": {
     "kicker": "Interfaz",
@@ -126,6 +163,35 @@
         "id": "logs",
         "title": "Registro de actividad",
         "description": "Trazabilidad de las acciones del operador: accesos, marchas y paros, cambios de consigna y modificaciones del proyecto."
+      }
+    ]
+  },
+  "audience": {
+    "kicker": "Para quién",
+    "h2": "Para equipos pequeños que operan plantas reales",
+    "intro": "No para sistemas con miles de pantallas a medida y un equipo de programadores de scripts, sino para la planta con dos ingenieros y el integrador con diez proyectos al año.",
+    "painLabel": "Problema",
+    "getsLabel": "Qué obtiene",
+    "items": [
+      {
+        "title": "Integradores de sistemas",
+        "pain": "En cada proyecto se dibujan los mismos sinópticos y se escribe la misma lógica; las licencias por cliente se comen el margen.",
+        "gets": "Clases de dispositivos y grupos de sinóptico reutilizables entre proyectos, código Siemens generado desde el proyecto SCADA."
+      },
+      {
+        "title": "Fabricantes de maquinaria (OEM)",
+        "pain": "Cada máquina necesita un HMI y los clientes piden acceso desde la oficina.",
+        "gets": "Una máquina descrita una vez como objetos y replicada; puestos de operador en cualquier navegador."
+      },
+      {
+        "title": "Plantas sin departamento de automatización",
+        "pain": "Alimentación, piensos, calderas: cada cambio de receta o secuencia significa llamar al contratista.",
+        "gets": "Recetas y secuencias editadas en la interfaz, con roles y un registro completo de actividad."
+      },
+      {
+        "title": "Servicios de agua y calefacción",
+        "pain": "Modernización urgente, presupuesto ajustado y requisitos de transparencia de los financiadores.",
+        "gets": "Arranque rápido en un emplazamiento, acceso por navegador y registro de cada acción del operador."
       }
     ]
   },
@@ -191,6 +257,32 @@
       }
     ]
   },
+  "partners": {
+    "kicker": "Programa de socios",
+    "h2": "Para integradores de sistemas",
+    "intro": "Buscamos empresas de automatización de todo el mundo cansadas de rehacer el mismo HMI en cada proyecto.",
+    "benefits": [
+      {
+        "title": "Licencia gratuita para su banco de pruebas",
+        "desc": "OBJECTSCADA en su banco de pruebas y para formar a sus ingenieros, sin coste."
+      },
+      {
+        "title": "Descuento de socio",
+        "desc": "Precio de socio en cada licencia de proyecto que entregue a sus clientes."
+      },
+      {
+        "title": "Presencia en este sitio",
+        "desc": "Los integradores certificados aparecen aquí y reciben solicitudes de su región."
+      },
+      {
+        "title": "Línea directa con el desarrollador",
+        "desc": "Las funciones que necesitan sus proyectos se tratan directamente con quienes hacen el producto."
+      }
+    ],
+    "askKicker": "Qué pedimos",
+    "ask": "Pruebe OBJECTSCADA en un proyecto real y díganos con franqueza qué falta.",
+    "cta": "Hacerse socio"
+  },
   "comparison": {
     "kicker": "Comparativa",
     "h2": "En qué se diferencia de un SCADA clásico",
@@ -198,6 +290,16 @@
     "colClassic": "SCADA clásico",
     "colOurs": "OBJECTSCADA",
     "rows": [
+      {
+        "aspect": "Cambiar la lógica del proceso",
+        "classic": "El código del PLC y las pantallas HMI los edita el integrador.",
+        "ours": "Pasos, condiciones y recetas se editan en el navegador; los roles y un registro de actividad controlan quién cambia qué."
+      },
+      {
+        "aspect": "Tendencias",
+        "classic": "El archivado se configura etiqueta por etiqueta de antemano, o los datos no están cuando se necesitan.",
+        "ours": "Cada señal se archiva desde el primer día; abra un gráfico y elija las etiquetas."
+      },
       {
         "aspect": "Puesto de operador",
         "classic": "Una aplicación cliente instalada y con licencia en cada puesto.",
@@ -236,7 +338,7 @@
       },
       {
         "title": "Proyecto piloto",
-        "desc": "Empiece con una línea o un área y amplíe a toda la planta."
+        "desc": "Seleccionamos plantas de alimentación, agua y calefacción para proyectos piloto en condiciones preferentes a cambio de publicar un caso de estudio."
       },
       {
         "title": "Consulta técnica",
@@ -266,6 +368,24 @@
     "errorNetwork": "Sin conexión con el servidor. Inténtelo de nuevo más tarde.",
     "consent": "Al enviar el formulario acepta el tratamiento de sus datos personales."
   },
+  "blog": {
+    "kicker": "Blog",
+    "h2": "Artículos y novedades",
+    "latestH2": "Últimos artículos y novedades",
+    "intro": "Notas de versión, guías y apuntes de proyectos reales, del equipo que desarrolla OBJECTSCADA.",
+    "filterAll": "Todo",
+    "categories": {
+      "update": "Novedades",
+      "article": "Artículos"
+    },
+    "enOnly": "EN",
+    "minRead": "min de lectura",
+    "allPosts": "Todas las entradas",
+    "back": "Todas las entradas",
+    "empty": "Aún no hay entradas.",
+    "ctaTitle": "¿Quiere verlo en su proceso?",
+    "ctaBody": "Envíe una solicitud y le mostraremos OBJECTSCADA en su escenario."
+  },
   "footer": {
     "tagline": "Sistema SCADA web para supervisión, control y automatización de procesos industriales.",
     "columns": {
@@ -275,20 +395,60 @@
     },
     "links": {
       "product": [
-        { "label": "Funciones", "href": "#features" },
-        { "label": "Interfaz", "href": "#interface" },
-        { "label": "Protocolos", "href": "#protocols" },
-        { "label": "Implantación", "href": "#deployment" },
-        { "label": "Comparativa", "href": "#advantages" }
+        {
+          "label": "Funciones",
+          "href": "#features"
+        },
+        {
+          "label": "Interfaz",
+          "href": "#interface"
+        },
+        {
+          "label": "Protocolos",
+          "href": "#protocols"
+        },
+        {
+          "label": "Implantación",
+          "href": "#deployment"
+        },
+        {
+          "label": "Comparativa",
+          "href": "#advantages"
+        },
+        {
+          "label": "Socios",
+          "href": "#partners"
+        },
+        {
+          "label": "Blog",
+          "href": "blog"
+        }
       ],
       "docs": [
-        { "label": "Manual de usuario", "href": "#", "id": "user-manual" },
-        { "label": "Referencia de la API", "href": "#", "id": "api-reference" }
+        {
+          "label": "Manual de usuario",
+          "href": "#",
+          "id": "user-manual"
+        },
+        {
+          "label": "Referencia de la API",
+          "href": "#",
+          "id": "api-reference"
+        }
       ],
       "contact": [
-        { "label": "Solicitar demo", "href": "#contact" },
-        { "label": "Soporte técnico", "href": "#contact" },
-        { "label": "Colaboración", "href": "#contact" }
+        {
+          "label": "Solicitar demo",
+          "href": "#contact"
+        },
+        {
+          "label": "Soporte técnico",
+          "href": "#contact"
+        },
+        {
+          "label": "Colaboración",
+          "href": "#contact"
+        }
       ]
     },
     "copyright": "Todos los derechos reservados.",

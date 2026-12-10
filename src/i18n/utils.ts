@@ -38,3 +38,13 @@ export function screenSrc(id: string, lang: Locale): { light: string; dark: stri
   const base = `${import.meta.env.BASE_URL}screens/${id}_${screenLang(lang)}`;
   return { light: `${base}_light.png`, dark: `${base}_dark.png` };
 }
+
+/** Blog index for the language route: `/blog/`, `/ru/blog/`, … */
+export function blogHref(lang: Locale): string {
+  return withBase(lang === 'en' ? '/blog/' : `/${lang}/blog/`);
+}
+
+/** One blog post in the language it is written in. */
+export function blogPostHref(lang: Locale, slug: string): string {
+  return withBase(lang === 'en' ? `/blog/${slug}/` : `/${lang}/blog/${slug}/`);
+}

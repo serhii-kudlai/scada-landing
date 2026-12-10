@@ -2,7 +2,7 @@
 import type { Locale } from '../i18n/types';
 import type { Messages } from '../i18n/types';
 import ObjectScadaLogo from './ObjectScadaLogo.astro';
-import { anchorHref, homeHref } from '../i18n/utils';
+import { anchorHref, blogHref, homeHref } from '../i18n/utils';
 
 interface Props {
   lang: Locale;
@@ -70,7 +70,10 @@ const tech = [
           {
             f.links.product.map((link) => (
               <li>
-                <a href={anchorHref(lang, link.href)} class="text-sm text-muted transition-colors hover:text-ink">
+                <a
+                  href={link.href === 'blog' ? blogHref(lang) : anchorHref(lang, link.href)}
+                  class="text-sm text-muted transition-colors hover:text-ink"
+                >
                   {link.label}
                 </a>
               </li>
@@ -115,7 +118,6 @@ const tech = [
             ))
           }
         </ul>
-        <p class="mt-6 font-mono text-xs text-muted">info@scada.example.com</p>
       </div>
     </div>
 

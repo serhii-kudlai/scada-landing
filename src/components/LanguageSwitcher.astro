@@ -1,15 +1,17 @@
 ---
 import type { Locale, Messages } from '../i18n/types';
-import { homeHref } from '../i18n/utils';
+import { blogHref, homeHref } from '../i18n/utils';
 
 interface Props {
   lang: Locale;
   m: Messages;
   /** Уникальный префикс для id (в хедере два экземпляра) */
   id: string;
+  /** On blog pages a language switch leads to that language's blog index. */
+  section?: 'home' | 'blog';
 }
 
-const { lang, m, id } = Astro.props;
+const { lang, m, id, section = 'home' } = Astro.props;
 
 const entries: { code: Locale; label: string }[] = [
   { code: 'ru', label: m.lang.ru },
@@ -66,7 +68,7 @@ const current = entries.find((e) => e.code === lang) ?? entries[0]!;
       <ul class="flex w-full flex-col gap-px px-px">
         {
           entries.map(({ code, label }) => {
-            const href = homeHref(code);
+            const href = section === 'blog' ? blogHref(code) : homeHref(code);
             const active = lang === code;
             return (
               <li>
