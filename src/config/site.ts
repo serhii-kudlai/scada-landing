@@ -35,9 +35,16 @@ export const operator = {
  * (https://script.google.com/macros/s/…/exec). See google-apps-script/README.md.
  * If empty, the form falls back to the PUBLIC_CONTACT_API build variable, then to /api/contact/send/.
  */
-export const contactEndpoint = 'https://script.google.com/macros/s/AKfycbzPpUw15PXqFVSm0DdhPtsGCLR1zKMyj_DEqv3jH5XuzUhXbKblfl0Lw0kI86NSq1Zvhg/exec';
+export const contactEndpoint = 'https://script.google.com/macros/s/AKfycbxgurjgdCb0kBHskb8ON-Tgq0OIqjZ7tQ-LN7IfxnOBHCbPcXQXOuIdlqF3II1ewdNehw/exec';
 
 export const legalUpdated = '2026-12-10';
+
+if (contactEndpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(contactEndpoint)) {
+  console.warn(
+    '[site] contactEndpoint does not look like an Apps Script web app URL (https://script.google.com/macros/s/…/exec). ' +
+      'Deploy the script as "Web app", not "Library" — see google-apps-script/README.md.',
+  );
+}
 
 const required = ['name', 'address', 'email', 'governingLaw'] as const;
 const missing = required.filter((k) => !operator[k]);

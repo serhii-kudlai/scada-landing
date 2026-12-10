@@ -125,3 +125,24 @@ function safeCell_(value) {
 function reply_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
+
+/**
+ * Manual test from the Apps Script editor: choose "testDoPost" and press Run.
+ * Adds a test row to the sheet and sends the email, exactly as a real request would.
+ */
+function testDoPost() {
+  var result = doPost({
+    postData: {
+      contents: JSON.stringify({
+        name: 'Test request',
+        company: 'Test company',
+        email: Session.getActiveUser().getEmail() || 'test@example.com',
+        source: 'other',
+        lang: 'en',
+        page: '/test',
+        message: 'Test from the Apps Script editor',
+      }),
+    },
+  });
+  console.log(result.getContent());
+}

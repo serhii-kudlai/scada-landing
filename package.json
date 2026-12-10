@@ -7,7 +7,8 @@
     "dev:clean": "node scripts/clear-dev-cache.mjs && astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "i18n:sync": "py -3 scripts/sync_landing_i18n.py"
+    "i18n:sync": "py -3 scripts/sync_landing_i18n.py",
+    "test:form-script": "node google-apps-script/test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
