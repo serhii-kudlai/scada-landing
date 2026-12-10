@@ -72,6 +72,7 @@ const dateLocales: Record<Locale, string> = {
   fr: 'fr-FR',
   ar: 'ar',
   zh: 'zh-CN',
+  pl: 'pl-PL',
 };
 
 export function formatDate(date: Date, lang: Locale): string {

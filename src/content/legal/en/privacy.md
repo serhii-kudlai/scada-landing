@@ -15,7 +15,7 @@ We use this data only to answer your request: to contact you, prepare a demo, ch
 
 Legal basis: steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR) and our legitimate interest in answering business enquiries (Art. 6(1)(f) GDPR).
 
-The form is sent to our server, which forwards it by email to our mailbox. Our email provider processes the message on our behalf.
+The form is sent to our server, which forwards it by email to our mailbox. Our email provider processes the message on our behalf. To make sure no request is lost, the server also keeps a copy of each request.
 
 ### Technical access data
 

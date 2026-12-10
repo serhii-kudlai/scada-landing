@@ -30,7 +30,10 @@ export function homeHref(lang: Locale): string {
 
 /** Language code used in `public/screens/{id}_{code}_{theme}.png` file names. */
 export function screenLang(lang: Locale): string {
-  return lang === 'uk' ? 'ua' : lang;
+  if (lang === 'uk') return 'ua';
+  // The app has no Polish interface yet: Polish pages show the English screenshots.
+  if (lang === 'pl') return 'en';
+  return lang;
 }
 
 /** Light/dark screenshot URLs for one screen of the app in the page language. */
@@ -54,4 +57,9 @@ export type LegalDoc = 'privacy' | 'terms';
 /** Privacy Policy / Terms of Use / Impressum for the language route: `/privacy/`, `/ru/terms/`, `/de/impressum/`, … */
 export function legalHref(lang: Locale, doc: LegalDoc | 'impressum'): string {
   return withBase(lang === 'en' ? `/${doc}/` : `/${lang}/${doc}/`);
+}
+
+/** Comparison pages exist in English only. */
+export function compareHref(slug?: string): string {
+  return withBase(slug ? `/compare/${slug}/` : '/compare/');
 }

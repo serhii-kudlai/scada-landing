@@ -22,6 +22,7 @@
     "en": "EN",
     "de": "DE",
     "uk": "UA",
+    "pl": "PL",
     "es": "ES",
     "fr": "FR",
     "ar": "العربية",
@@ -326,7 +327,8 @@
         "classic": "Reinstalación manual por un integrador.",
         "ours": "Actualización en línea o sin conexión con copia de seguridad y reversión automáticas."
       }
-    ]
+    ],
+    "more": "Comparativas detalladas con Ignition, WinCC Unified y FUXA (en inglés)"
   },
   "faq": {
     "kicker": "Preguntas frecuentes",
@@ -462,6 +464,10 @@
         {
           "label": "Comparativa",
           "href": "#advantages"
+        },
+        {
+          "label": "Comparativas",
+          "href": "compare"
         },
         {
           "label": "Socios",

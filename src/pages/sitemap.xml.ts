@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { localeHtmlLang } from '../i18n/types';
+import { compareHref } from '../i18n/utils';
 import { splitId } from '../lib/blog';
 import { blogAlternates, homeAlternates, impressumAlternates, legalAlternates, postAlternates, type Alternate } from '../lib/seo';
 
@@ -16,6 +17,8 @@ export const GET: APIRoute = async ({ site }) => {
   for (const slug of new Set(posts.map((p) => splitId(p.id).slug))) groups.push(await postAlternates(slug));
   for (const doc of ['privacy', 'terms'] as const) groups.push(await legalAlternates(doc));
   groups.push(impressumAlternates());
+  groups.push([{ lang: 'en', href: compareHref() }]);
+  for (const c of await getCollection('compare')) groups.push([{ lang: 'en', href: compareHref(c.id) }]);
 
   const urls = groups.flatMap((group) =>
     group.map(

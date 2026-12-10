@@ -1,0 +1,538 @@
+{
+  "meta": {
+    "title": "OBJECTSCADA — webowy SCADA no-code: logikę procesu się konfiguruje, a nie programuje",
+    "description": "Webowy SCADA, w którym sekwencje, receptury i alarmy konfiguruje się w przeglądarce, a ekrany synoptyczne, trendy i dzienniki zdarzeń są dostępne od razu. Siemens S7, Modbus TCP, OPC UA, MQTT, EtherNet/IP. Działa lokalnie, bez dostępu do internetu."
+  },
+  "header": {
+    "nav": {
+      "features": "Funkcje",
+      "interface": "Interfejs",
+      "protocols": "Protokoły",
+      "deployment": "Wdrożenie",
+      "partners": "Partnerzy",
+      "blog": "Blog",
+      "contacts": "Kontakt"
+    },
+    "requestDemo": "Poproś o demo",
+    "openMenu": "Otwórz menu",
+    "themeToggle": "Jasny lub ciemny motyw"
+  },
+  "lang": {
+    "ru": "RU",
+    "en": "EN",
+    "de": "DE",
+    "uk": "UA",
+    "pl": "PL",
+    "es": "ES",
+    "fr": "FR",
+    "ar": "العربية",
+    "zh": "中文",
+    "label": "Język"
+  },
+  "hero": {
+    "kicker": "Webowy SCADA no-code",
+    "h1": "SCADA, w którym logikę procesu się konfiguruje, a nie programuje",
+    "sub": "Sekwencje, receptury, alarmy i warunki przejścia to obiekty, które ustawiasz w przeglądarce. Ekrany synoptyczne, trendy, dzienniki zdarzeń i elementy sterowania dla operatora dostajesz razem z nimi. Zakład sam zmienia swoją logikę — bez programisty PLC i bez przerysowywania ekranów HMI.",
+    "ctaDemo": "Poproś o demo",
+    "ctaScreens": "Zobacz interfejs",
+    "shotCaption": "Pasteryzator · ekran synoptyczny",
+    "shotStatus": "Online",
+    "shotAlt": "Ekran synoptyczny OBJECTSCADA linii pasteryzacji",
+    "facts": [
+      {
+        "label": "Stanowisko operatorskie",
+        "value": "Dowolna przeglądarka"
+      },
+      {
+        "label": "Sterowniki PLC",
+        "value": "5 protokołów"
+      },
+      {
+        "label": "Interfejs",
+        "value": "11 języków"
+      },
+      {
+        "label": "Instalacja",
+        "value": "Lokalnie, offline"
+      }
+    ],
+    "badgeNew": "Nowość"
+  },
+  "features": {
+    "kicker": "Funkcje",
+    "h2": "Jeden system od sterownika PLC do operatora",
+    "intro": "Wszystko, czego potrzebuje operator, technolog i automatyk — bez dodatkowych modułów i osobnych licencji.",
+    "items": [
+      {
+        "title": "Działa w przeglądarce",
+        "description": "Stanowiska operatorskie na dowolnym komputerze, panelu lub tablecie w sieci zakładu. Na stanowiskach nic nie trzeba instalować — jeden serwer obsługuje cały obiekt."
+      },
+      {
+        "title": "Edytor ekranów synoptycznych",
+        "description": "Przeciągasz na obszar roboczy urządzenia, rurociągi, zbiorniki i linie produkcyjne. Okna podręczne, przyciski, obrazy i wartości bieżące konfiguruje się bez kodu."
+      },
+      {
+        "title": "Alarmy, które docierają do ludzi",
+        "description": "Cztery poziomy ważności, potwierdzanie, syrena, która brzmi, dopóki ktoś nie zareaguje, oraz powiadomienia e-mail lub SMS filtrowane według ważności."
+      },
+      {
+        "title": "Sekwencje, receptury, partie",
+        "description": "Programy krokowe z warunkami przejścia, blokadami startu i histerezą alarmów. Krok może się zatrzymać na czas aktywnego alarmu i wznowić od miejsca, w którym stanął. Receptury ze zmiennymi, partie z pełną historią etapów."
+      },
+      {
+        "title": "Trendy dla każdego sygnału",
+        "description": "Każdy sygnał jest archiwizowany od pierwszego dnia — niczego nie trzeba ustawiać z wyprzedzeniem. Porównuj parametry na jednym wykresie, cofnij się do wczorajszej nocnej partii, zobacz kroki i stany zaworów na osi czasu, eksportuj do Excela."
+      },
+      {
+        "title": "Od SCADA do kodu PLC",
+        "description": "Generuj program Siemens SCL i tablice tagów TIA Portal ze skonfigurowanego projektu zamiast wprowadzać te same dane dwa razy."
+      },
+      {
+        "title": "Opisz raz, powielaj",
+        "description": "Urządzenia są modelowane jako obiekty. Własne klasy urządzeń stają się szablonami, grupy na ekranach podpinają się do innych urządzeń według maski nazwy, a projekt można zaimportować do już istniejącego."
+      },
+      {
+        "title": "Stworzony dla hali produkcyjnej",
+        "description": "Tryb kiosku dla paneli operatorskich, klawiatura ekranowa z 10 układami, 11 języków interfejsu, w tym arabski, oraz wbudowane samouczki."
+      },
+      {
+        "title": "Kontrola dostępu i audyt",
+        "description": "Role z uprawnieniami do poszczególnych sekcji. Każde działanie operatora jest rejestrowane: kto co zmienił, kiedy i z jakiego adresu."
+      }
+    ]
+  },
+  "how": {
+    "kicker": "Jak to działa",
+    "h2": "Drobna zmiana procesu nie powinna trwać tygodnia",
+    "intro": "Dodać krok przetrzymania, zamienić dwa zawory, zmienić parametr receptury. W klasycznym projekcie każda z tych rzeczy to zlecenie dla integratora. W OBJECTSCADA to edycja w przeglądarce.",
+    "colUsual": "Zwykle",
+    "usualSteps": [
+      "Zadzwonić do integratora i czekać na inżyniera",
+      "Otworzyć projekt PLC, poprawić kod, wgrać go",
+      "Przerysować ekrany HMI i teksty alarmów",
+      "Testować na pracującej linii — dokumentacja pozostaje nieaktualna"
+    ],
+    "usualResult": "Dni lub tygodnie. Następnym razem — znowu ten sam inżynier.",
+    "colOurs": "W OBJECTSCADA",
+    "oursSteps": [
+      "Otwierasz program w przeglądarce",
+      "Wstawiasz krok i ustawiasz jego warunek przejścia",
+      "Zapisujesz — ekrany, dzienniki, trendy i alarmy aktualizują się same",
+      "Zmiana trafia do dziennika; role decydują, kto może ją wprowadzić"
+    ],
+    "oursResult": "Minuty, a robią to ludzie, którzy prowadzą proces.",
+    "safetyTitle": "Bezpieczeństwo zostaje w sterowniku PLC",
+    "safetyBody": "Blokady, zatrzymania awaryjne i zabezpieczenia pozostają w sterowniku. Do warstwy SCADA przenosi się logika, którą ludzie faktycznie zmieniają: kolejność kroków, czasy, parametry receptur i warunki przejścia. W razie potrzeby tę samą logikę eksportuje się do sterownika Siemens i tam jest wykonywana."
+  },
+  "screens": {
+    "kicker": "Interfejs",
+    "h2": "Z czym pracuje operator",
+    "intro": "Prawdziwe ekrany OBJECTSCADA 5.0 z demonstracyjnym projektem pasteryzacji. Interfejs przełącza się między jasnym a ciemnym motywem razem z tą stroną.",
+    "open": "Otwórz zrzut ekranu w pełnym rozmiarze",
+    "note": "OBJECTSCADA 5.0 · projekt demonstracyjny · kliknij obraz, aby otworzyć go w pełnym rozmiarze",
+    "items": [
+      {
+        "id": "dashboard",
+        "title": "Pulpit",
+        "description": "Stan systemu, obszary produkcyjne z przyciskami start/stop, ostatnie alarmy, trendy na żywo i stan każdego urządzenia na jednym ekranie."
+      },
+      {
+        "id": "shema",
+        "title": "Ekran synoptyczny",
+        "description": "Proces tak, jak widzi go operator: pompy, zawory, rurociągi i wartości bieżące. Urządzeniami steruje się bezpośrednio z ekranu."
+      },
+      {
+        "id": "editor",
+        "title": "Edytor ekranów",
+        "description": "Ten sam ekran w trybie edycji: przybornik z urządzeniami, rurociągami, liniami produkcyjnymi, zmiennymi receptur, obrazami i wykresami."
+      },
+      {
+        "id": "alarms",
+        "title": "Alarmy i zdarzenia",
+        "description": "Dziennik alarmów z ważnością, statusem i potwierdzeniem. Filtrowanie według priorytetu, urządzenia i czasu; zamykanie alarmów hurtowo."
+      },
+      {
+        "id": "trends",
+        "title": "Trendy",
+        "description": "Historia temperatury z kilku czujników na jednym wykresie w wybranym okresie, z powiększaniem, grupami czujników i eksportem."
+      },
+      {
+        "id": "devices",
+        "title": "Urządzenia",
+        "description": "Wszystkie urządzenia zakładu z typem, stanem połączenia oraz programami i warunkami, w których każde z nich jest używane."
+      },
+      {
+        "id": "logs",
+        "title": "Dziennik działań",
+        "description": "Ślad audytowy działań operatorów: logowania, uruchomienia i zatrzymania, zmiany wartości zadanych i edycje projektu."
+      }
+    ]
+  },
+  "audience": {
+    "kicker": "Dla kogo",
+    "h2": "Dla małych zespołów, które prowadzą prawdziwe zakłady",
+    "intro": "Nie dla systemów z tysiącami niestandardowych ekranów i zespołem programistów skryptów — dla zakładu z dwoma inżynierami i integratora z dziesięcioma projektami rocznie.",
+    "painLabel": "Problem",
+    "getsLabel": "Co zyskujesz",
+    "items": [
+      {
+        "title": "Integratorzy systemów",
+        "pain": "Każdy projekt to znowu rysowanie tych samych ekranów synoptycznych i pisanie tej samej logiki; licencje na każdego klienta zjadają marżę.",
+        "gets": "Klasy urządzeń i grupy na ekranach wykorzystywane ponownie z projektu na projekt, kod Siemens generowany z projektu SCADA."
+      },
+      {
+        "title": "Producenci maszyn (OEM)",
+        "pain": "Każda maszyna potrzebuje HMI, a klienci chcą dostępu z biura.",
+        "gets": "Maszyna opisana raz jako obiekty i powielana; stanowiska operatorskie w dowolnej przeglądarce."
+      },
+      {
+        "title": "Zakłady bez działu automatyki",
+        "pain": "Zakłady spożywcze, paszowe i kotłownie: każda zmiana receptury lub sekwencji oznacza telefon do wykonawcy.",
+        "gets": "Receptury i sekwencje edytowane w interfejsie, z rolami i pełnym dziennikiem działań."
+      },
+      {
+        "title": "Wodociągi i ciepłownie",
+        "pain": "Pilna modernizacja, napięty budżet i wymogi przejrzystości ze strony instytucji finansujących.",
+        "gets": "Szybki start na jednym obiekcie, dostęp z przeglądarki, ślad audytowy każdego działania operatora."
+      }
+    ]
+  },
+  "protocols": {
+    "kicker": "Komunikacja",
+    "h2": "Współpracuje ze sterownikami, które już masz",
+    "intro": "Drivery głównych protokołów przemysłowych są w zestawie. Podłączasz istniejące urządzenia bez zmiany programu w sterowniku PLC.",
+    "items": [
+      {
+        "name": "Siemens S7",
+        "detail": "S7-300, S7-400, S7-1200 i S7-1500 przez Ethernet: bloki danych, markery, wejścia i wyjścia."
+      },
+      {
+        "name": "Modbus TCP",
+        "detail": "Rejestry holding i input, cewki (coils) i wejścia dyskretne. Urządzenia Modbus RTU przez bramkę TCP."
+      },
+      {
+        "name": "OPC UA",
+        "detail": "Połączenie klienckie z dowolnym serwerem OPC UA."
+      },
+      {
+        "name": "MQTT",
+        "detail": "Publikacja i subskrypcja dla urządzeń IoT, czujników i bramek."
+      },
+      {
+        "name": "EtherNet/IP",
+        "detail": "Allen-Bradley ControlLogix, CompactLogix i Micro800."
+      }
+    ],
+    "plc": {
+      "kicker": "Inżynieria Siemens",
+      "title": "Kod PLC generowany z projektu SCADA",
+      "body": "Urządzenia, blokady, sekwencje, receptury i alarmy skonfigurowane w OBJECTSCADA stają się gotowym do importu programem Siemens. SCADA i sterownik powstają z jednego źródła.",
+      "points": [
+        "Źródła SCL i tablice tagów TIA Portal dla S7-1200 i S7-1500",
+        "Logika na poziomie urządzeń dla S7-300 i S7-400 (STEP 7 Classic)",
+        "Konfigurator kasety i PROFINET z importem GSD i tablicą adresów",
+        "Logika działa na serwerze albo jest przekazywana do sterownika PLC"
+      ]
+    }
+  },
+  "deployment": {
+    "kicker": "Wdrożenie",
+    "h2": "Od projektu pilotażowego do pracującego zakładu",
+    "intro": "OBJECTSCADA działa na Twoim sprzęcie w sieci zakładu. Nic nie zależy od usługi w chmurze ani od połączenia z internetem.",
+    "stepLabel": "Krok",
+    "steps": [
+      {
+        "title": "Konsultacja",
+        "description": "Analizujemy Twoje urządzenia, sterowniki PLC i protokoły oraz uzgadniamy zakres projektu pilotażowego."
+      },
+      {
+        "title": "Instalacja",
+        "description": "Bootowalny instalator zamienia komputer przemysłowy w serwer SCADA i panel operatorski — całkowicie offline."
+      },
+      {
+        "title": "Konfiguracja projektu",
+        "description": "Kreator tworzy sterowniki PLC, urządzenia, obszary i ekrany; następnie zespół dopracowuje ekrany synoptyczne w edytorze."
+      },
+      {
+        "title": "Eksploatacja",
+        "description": "Aktualizacje online lub z pliku z automatyczną kopią zapasową i możliwością wycofania. Kilkoma serwerami zakładowymi zarządza się z jednego serwera nadrzędnego."
+      }
+    ]
+  },
+  "partners": {
+    "kicker": "Program partnerski",
+    "h2": "Dla integratorów systemów",
+    "intro": "Szukamy firm automatyki na całym świecie, które mają dość budowania od nowa tego samego HMI w każdym projekcie.",
+    "benefits": [
+      {
+        "title": "Bezpłatna licencja na Twoje stanowisko testowe",
+        "desc": "Używaj OBJECTSCADA na stanowisku testowym i do szkolenia swoich inżynierów bez opłat."
+      },
+      {
+        "title": "Rabat partnerski",
+        "desc": "Cena partnerska na każdą licencję projektową, którą dostarczasz klientom."
+      },
+      {
+        "title": "Wpis na tej stronie",
+        "desc": "Certyfikowani integratorzy są wymienieni na tej stronie i otrzymują zapytania ze swojego regionu."
+      },
+      {
+        "title": "Bezpośredni kontakt z twórcami",
+        "desc": "Funkcje potrzebne w Twoich projektach omawiasz bezpośrednio z ludźmi, którzy tworzą produkt."
+      }
+    ],
+    "askKicker": "O co prosimy",
+    "ask": "Wypróbuj OBJECTSCADA w jednym prawdziwym projekcie i powiedz nam szczerze, czego brakuje.",
+    "cta": "Zostań partnerem"
+  },
+  "comparison": {
+    "kicker": "Porównanie",
+    "h2": "Czym różni się od klasycznego systemu SCADA",
+    "intro": "Praktyczne różnice, które mają znaczenie w codziennej eksploatacji i w koszcie projektu.",
+    "colClassic": "Klasyczny SCADA",
+    "colOurs": "OBJECTSCADA",
+    "rows": [
+      {
+        "aspect": "Zmiana logiki procesu",
+        "classic": "Kod PLC i ekrany HMI edytuje integrator.",
+        "ours": "Kroki, warunki i receptury edytuje się w przeglądarce; role i dziennik działań kontrolują, kto co zmienia."
+      },
+      {
+        "aspect": "Trendy",
+        "classic": "Rejestrowanie konfiguruje się z góry dla każdego tagu — inaczej danych nie ma, gdy są potrzebne.",
+        "ours": "Każdy sygnał jest archiwizowany od pierwszego dnia; otwierasz wykres i wybierasz tagi."
+      },
+      {
+        "aspect": "Stanowisko operatorskie",
+        "classic": "Aplikacja kliencka instalowana i licencjonowana na każdym stanowisku.",
+        "ours": "Przeglądarka na dowolnym komputerze, panelu lub tablecie w sieci."
+      },
+      {
+        "aspect": "Licencjonowanie",
+        "classic": "Cena rośnie wraz z liczbą tagów i klientów.",
+        "ours": "Bez limitów tagów i klientów. Licencja czasowa lub wieczysta, bezpłatna wersja próbna."
+      },
+      {
+        "aspect": "Inżynieria PLC",
+        "classic": "Tagi SCADA i kod PLC są utrzymywane osobno.",
+        "ours": "Kod Siemens i tablice tagów są generowane z projektu SCADA."
+      },
+      {
+        "aspect": "Instalacja",
+        "classic": "System operacyjny, baza danych i środowisko uruchomieniowe instalowane po kolei.",
+        "ours": "Jeden instalator offline: serwer i kiosk operatorski na tym samym komputerze."
+      },
+      {
+        "aspect": "Aktualizacje",
+        "classic": "Ręczna reinstalacja przez integratora.",
+        "ours": "Aktualizacja online lub offline z automatyczną kopią zapasową i możliwością wycofania."
+      }
+    ],
+    "more": "Szczegółowe porównania z Ignition, WinCC Unified i FUXA (po angielsku)"
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "h2": "Pytania, które inżynierowie zadają najpierw",
+    "intro": "Krótkie odpowiedzi na to, co zwykle pojawia się przed projektem pilotażowym. Jeśli Twojego pytania tu nie ma, zadaj je w formularzu zgłoszeniowym.",
+    "items": [
+      {
+        "q": "Czy logika sterowania nie powinna być w sterowniku PLC?",
+        "a": "Logika bezpieczeństwa — tak, i tam pozostaje: blokady, zatrzymania awaryjne i zabezpieczenia nigdy nie są przenoszone do warstwy SCADA. W przeglądarce edytujesz logikę procesu, którą ludzie faktycznie zmieniają: kolejność kroków, czasy, parametry receptur i warunki przejścia. Dla Siemens S7-1200 i S7-1500 te same programy można wygenerować jako kod PLC i wykonywać w sterowniku."
+      },
+      {
+        "q": "Co się stanie, jeśli serwer SCADA przestanie działać?",
+        "a": "Zależy to od tego, gdzie wykonywana jest logika. W trybie wykonywania w PLC programy działają w samym sterowniku. Gdy programy wykonuje serwer, sterownik utrzymuje warstwę urządzeń z blokadami i kontrolą sygnałów zwrotnych, a dla każdego kroku decydujesz, czy sterownik utrzymuje stany urządzeń danego kroku, czy bezpiecznie zatrzymuje program do czasu powrotu serwera. W S7-300/400 każde wyjście można ustawić w skonfigurowany stan po utracie połączenia ze SCADA."
+      },
+      {
+        "q": "Czy potrzebny jest internet lub usługa w chmurze?",
+        "a": "Nie. OBJECTSCADA działa na Twoim własnym serwerze w sieci zakładu. Instalator działa offline, a aktualizacje można instalować z pliku, z automatyczną kopią zapasową i możliwością wycofania."
+      },
+      {
+        "q": "Jakie sterowniki i protokoły są obsługiwane?",
+        "a": "Siemens S7-300, S7-400, S7-1200 i S7-1500, Modbus TCP (Modbus RTU przez bramkę), OPC UA, MQTT oraz EtherNet/IP dla Allen-Bradley ControlLogix, CompactLogix i Micro800. Istniejące urządzenia podłącza się bez zmiany programu w sterowniku PLC."
+      },
+      {
+        "q": "Jakiego serwera potrzebujemy?",
+        "a": "Minimum: 4 rdzenie CPU, 8 GB RAM i dysk SSD 20 GB. Zalecane: 8+ rdzeni, 16 GB RAM i SSD 100 GB+ na historię trendów. Linux (Ubuntu 22.04+) lub Windows Server 2019+. Operatorzy pracują w dowolnej nowoczesnej przeglądarce: Chrome, Firefox, Edge lub Safari."
+      },
+      {
+        "q": "Czy operator może przypadkiem zepsuć proces?",
+        "a": "Role określają dla każdej sekcji, kto może tylko obserwować, kto może sterować, a kto zmieniać logikę. Każde działanie jest rejestrowane — kto co zmienił, kiedy i z jakiego adresu — więc każdą zmianę można prześledzić."
+      },
+      {
+        "q": "Jak możemy to wypróbować?",
+        "a": "Zostaw zgłoszenie: damy Ci dostęp do systemu testowego z projektem demonstracyjnym, sprawdzimy kompatybilność z Twoimi urządzeniami i uzgodnimy projekt pilotażowy na jednej linii lub jednym obszarze."
+      }
+    ]
+  },
+  "cta": {
+    "kicker": "Kontakt",
+    "h2": "Porozmawiajmy o Twoim projekcie",
+    "intro": "Opowiedz nam o swoim zakładzie. Pokażemy OBJECTSCADA na Twoim scenariuszu i oszacujemy projekt pilotażowy.",
+    "benefits": [
+      {
+        "title": "Dostęp demonstracyjny",
+        "desc": "System testowy z projektem demonstracyjnym do oceny interfejsu i funkcji."
+      },
+      {
+        "title": "Projekt pilotażowy",
+        "desc": "Wybieramy zakłady z branży spożywczej, wodociągowej i ciepłowniczej do projektów pilotażowych na preferencyjnych warunkach, w zamian za opublikowane studium przypadku."
+      },
+      {
+        "title": "Konsultacja techniczna",
+        "desc": "Sprawdzenie kompatybilności Twoich urządzeń, sterowników PLC i protokołów."
+      }
+    ],
+    "formTitle": "Zostaw zgłoszenie",
+    "fields": {
+      "name": "Imię i nazwisko",
+      "company": "Firma",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "message": "Opisz zadanie",
+      "source": "Skąd się o nas dowiedziałeś?"
+    },
+    "placeholders": {
+      "name": "Jan Kowalski",
+      "company": "Nazwa firmy",
+      "email": "nazwa@firma.pl",
+      "phone": "+48 500 000 000",
+      "message": "Urządzenia, protokoły, liczba linii lub obiektów…",
+      "source": "Wybierz opcję"
+    },
+    "required": "*",
+    "submit": "Wyślij zgłoszenie",
+    "sending": "Wysyłanie…",
+    "success": "Zgłoszenie wysłane. Wkrótce się z Tobą skontaktujemy.",
+    "errorSend": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie później.",
+    "errorNetwork": "Brak połączenia z serwerem. Spróbuj ponownie później.",
+    "consent": "Wysyłając formularz, wyrażasz zgodę na przetwarzanie swoich danych osobowych.",
+    "sourceOptions": {
+      "linkedin": "LinkedIn",
+      "youtube": "YouTube",
+      "search": "Wyszukiwarka",
+      "community": "Forum lub społeczność inżynierska",
+      "event": "Targi lub wydarzenie",
+      "referral": "Polecenie od kolegi",
+      "blog": "Nasz blog",
+      "other": "Inne"
+    }
+  },
+  "blog": {
+    "kicker": "Blog",
+    "h2": "Artykuły i aktualności",
+    "latestH2": "Najnowsze artykuły i aktualności",
+    "intro": "Informacje o wydaniach, poradniki i notatki z prawdziwych projektów — od ludzi, którzy tworzą OBJECTSCADA.",
+    "filterAll": "Wszystkie",
+    "categories": {
+      "update": "Aktualizacje",
+      "article": "Artykuły"
+    },
+    "enOnly": "EN",
+    "minRead": "min czytania",
+    "allPosts": "Wszystkie wpisy",
+    "back": "Wszystkie wpisy",
+    "empty": "Brak wpisów.",
+    "ctaTitle": "Chcesz zobaczyć to na swoim procesie?",
+    "ctaBody": "Zostaw zgłoszenie, a pokażemy OBJECTSCADA na Twoim scenariuszu."
+  },
+  "footer": {
+    "tagline": "Webowy system SCADA do monitorowania, sterowania i automatyzacji procesów przemysłowych.",
+    "columns": {
+      "product": "Produkt",
+      "docs": "Dokumentacja",
+      "contact": "Kontakt"
+    },
+    "links": {
+      "product": [
+        {
+          "label": "Funkcje",
+          "href": "#features"
+        },
+        {
+          "label": "Interfejs",
+          "href": "#interface"
+        },
+        {
+          "label": "Protokoły",
+          "href": "#protocols"
+        },
+        {
+          "label": "Wdrożenie",
+          "href": "#deployment"
+        },
+        {
+          "label": "Porównanie",
+          "href": "#advantages"
+        },
+        {
+          "label": "Porównania",
+          "href": "compare"
+        },
+        {
+          "label": "Partnerzy",
+          "href": "#partners"
+        },
+        {
+          "label": "FAQ",
+          "href": "#faq"
+        },
+        {
+          "label": "Blog",
+          "href": "blog"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Podręcznik użytkownika",
+          "href": "#",
+          "id": "user-manual"
+        },
+        {
+          "label": "Dokumentacja API",
+          "href": "#",
+          "id": "api-reference"
+        }
+      ],
+      "contact": [
+        {
+          "label": "Poproś o demo",
+          "href": "#contact"
+        },
+        {
+          "label": "Wsparcie techniczne",
+          "href": "#contact"
+        },
+        {
+          "label": "Partnerstwo",
+          "href": "#contact"
+        }
+      ]
+    },
+    "copyright": "Wszelkie prawa zastrzeżone.",
+    "privacy": "Polityka prywatności",
+    "terms": "Warunki korzystania"
+  },
+  "legal": {
+    "updated": "Ostatnia aktualizacja",
+    "operator": "Operator strony",
+    "enOnly": "Ten dokument jest dostępny w języku angielskim.",
+    "contact": "Kontakt",
+    "impressum": {
+      "title": "Nota prawna (Impressum)",
+      "footer": "Nota prawna",
+      "intro": "Informacje zgodnie z § 5 niemieckiej ustawy o usługach cyfrowych (DDG).",
+      "representative": "Osoba reprezentująca",
+      "address": "Adres",
+      "contact": "Kontakt",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "form": "Formularz kontaktowy",
+      "formText": "Wyślij zgłoszenie",
+      "register": "Wpis do rejestru",
+      "vat": "Numer VAT",
+      "responsible": "Odpowiedzialny za treści redakcyjne zgodnie z § 18 ust. 2 MStV",
+      "description": "Nota prawna strony OBJECTSCADA: operator, adres i dane kontaktowe."
+    }
+  }
+}

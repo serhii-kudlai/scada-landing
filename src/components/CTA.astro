@@ -92,6 +92,11 @@ const labelClass = 'mb-1.5 block text-sm font-semibold text-ink';
             </svg>
           </div>
         </div>
+        <!-- Honeypot for bots: hidden from people and screen readers, must stay empty. -->
+        <div class="absolute -start-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
         <div>
           <label for="message" class={labelClass}>{c.fields.message}</label>
           <textarea id="message" name="message" rows="4" placeholder={c.placeholders.message} class:list={[inputClass, 'resize-none']}></textarea>
@@ -149,6 +154,7 @@ function initContactForm() {
         phone: field('phone'),
         message: field('message'),
       source: field('source'),
+      website: field('website'),
       };
 
       try {

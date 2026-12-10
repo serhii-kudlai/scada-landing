@@ -1,10 +1,10 @@
 import type en from './en.json';
 
-export type Locale = 'ru' | 'en' | 'de' | 'uk' | 'es' | 'fr' | 'ar' | 'zh';
+export type Locale = 'ru' | 'en' | 'de' | 'pl' | 'uk' | 'es' | 'fr' | 'ar' | 'zh';
 
 export type Messages = typeof en;
 
-export const locales: Exclude<Locale, 'en'>[] = ['ru', 'de', 'uk', 'es', 'fr', 'ar', 'zh'];
+export const locales: Exclude<Locale, 'en'>[] = ['ru', 'de', 'pl', 'uk', 'es', 'fr', 'ar', 'zh'];
 
 export const localeHtmlLang: Record<Locale, string> = {
   ru: 'ru-RU',
@@ -15,4 +15,5 @@ export const localeHtmlLang: Record<Locale, string> = {
   fr: 'fr',
   ar: 'ar',
   zh: 'zh-Hans',
+  pl: 'pl',
 };

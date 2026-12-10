@@ -13,43 +13,16 @@ import Integrations from '../../components/Integrations.astro';
 import Marquee from '../../components/Marquee.astro';
 import Partners from '../../components/Partners.astro';
 import ProjectScreens from '../../components/ProjectScreens.astro';
-import ar from '../../i18n/ar.json';
-import de from '../../i18n/de.json';
-import es from '../../i18n/es.json';
-import fr from '../../i18n/fr.json';
-import type { Locale } from '../../i18n/types';
-import ru from '../../i18n/ru.json';
-import uk from '../../i18n/uk.json';
-import zh from '../../i18n/zh.json';
+import { bundles, type BundleLang } from '../../i18n/bundles';
+import { locales, type Locale } from '../../i18n/types';
 import Layout from '../../layouts/Layout.astro';
 import { homeAlternates, productJsonLd } from '../../lib/seo';
 
 export function getStaticPaths() {
-  return [
-    { params: { lang: 'ru' } },
-    { params: { lang: 'de' } },
-    { params: { lang: 'uk' } },
-    { params: { lang: 'es' } },
-    { params: { lang: 'fr' } },
-    { params: { lang: 'ar' } },
-    { params: { lang: 'zh' } },
-  ];
+  return locales.map((lang) => ({ params: { lang } }));
 }
 
-const { lang: langParam } = Astro.params;
-
-const bundles = {
-  ru,
-  de,
-  uk,
-  es,
-  fr,
-  ar,
-  zh,
-} as const;
-
-type L = keyof typeof bundles;
-const lang = langParam as L;
+const lang = Astro.params.lang as BundleLang;
 const m = bundles[lang];
 
 const locale = lang as Locale;

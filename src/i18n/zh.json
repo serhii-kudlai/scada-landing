@@ -22,6 +22,7 @@
     "en": "EN",
     "de": "DE",
     "uk": "UA",
+    "pl": "PL",
     "es": "ES",
     "fr": "FR",
     "ar": "العربية",
@@ -326,7 +327,8 @@
         "classic": "由集成商手动重新安装。",
         "ours": "在线或离线更新，自动备份并可回滚。"
       }
-    ]
+    ],
+    "more": "与 Ignition、WinCC Unified 和 FUXA 的详细对比（英文）"
   },
   "faq": {
     "kicker": "常见问题",
@@ -462,6 +464,10 @@
         {
           "label": "对比",
           "href": "#advantages"
+        },
+        {
+          "label": "对比",
+          "href": "compare"
         },
         {
           "label": "合作伙伴",

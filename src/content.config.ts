@@ -29,4 +29,18 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { blog, legal };
+/** Comparison pages: `src/content/compare/{slug}.md` (English, for search queries like "alternative to Ignition"). */
+const compare = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/compare' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    competitor: z.string(),
+    vendor: z.string(),
+    /** One-line summary for the overview page. */
+    summary: z.string(),
+    order: z.number(),
+  }),
+});
+
+export const collections = { blog, legal, compare };
