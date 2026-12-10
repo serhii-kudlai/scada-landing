@@ -12,6 +12,7 @@ export const allLocales: Locale[] = ['en', ...locales];
 
 export const homeAlternates = (): Alternate[] => allLocales.map((lang) => ({ lang, href: homeHref(lang) }));
 export const blogAlternates = (): Alternate[] => allLocales.map((lang) => ({ lang, href: blogHref(lang) }));
+export const impressumAlternates = (): Alternate[] => allLocales.map((lang) => ({ lang, href: legalHref(lang, 'impressum') }));
 
 /** Only languages with their own translation of the document. */
 export async function legalAlternates(doc: LegalDoc): Promise<Alternate[]> {

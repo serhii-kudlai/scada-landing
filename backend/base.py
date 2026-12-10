@@ -11,7 +11,7 @@ EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 
 # Address that will receive every contact-form submission
-CONTACT_FORM_EMAIL = os.environ.get('CONTACT_FORM_EMAIL', 'tsokurdanil@gmail.com')
+CONTACT_FORM_EMAIL = os.environ.get('CONTACT_FORM_EMAIL', 'serhii.kudlai@gmail.com')
 
 # Flask secret key (used for session signing; not critical for this service)
 SECRET_KEY = os.environ.get('SECRET_KEY', 'landing-contact-secret')

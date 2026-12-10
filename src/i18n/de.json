@@ -511,6 +511,22 @@
     "updated": "Zuletzt aktualisiert",
     "operator": "Betreiber der Website",
     "enOnly": "Dieses Dokument ist auf Englisch verfügbar.",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "impressum": {
+      "title": "Impressum",
+      "footer": "Impressum",
+      "intro": "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).",
+      "representative": "Vertreten durch",
+      "address": "Anschrift",
+      "contact": "Kontakt",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "form": "Kontaktformular",
+      "formText": "Anfrage senden",
+      "register": "Registereintrag",
+      "vat": "Umsatzsteuer-ID",
+      "responsible": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+      "description": "Impressum der Website OBJECTSCADA: Betreiber, Anschrift und Kontakt."
+    }
   }
 }

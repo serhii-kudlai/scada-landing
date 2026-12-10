@@ -1,23 +1,39 @@
 /**
- * Site operator details shown on the Privacy Policy and Terms of Use pages.
+ * Site operator details shown on the Impressum, Privacy Policy and Terms of Use pages.
  * Fill these in before publishing: the GDPR requires the data controller's
- * identity and a contact address. Empty values are shown as "[…]" and the
- * build prints a warning.
+ * identity and contact, and the German Digital Services Act (§ 5 DDG) requires
+ * an Impressum for commercial sites aimed at Germany.
+ * Empty required values are shown as "[…]" and the build prints a warning;
+ * empty optional values are simply not shown.
  */
 export const operator = {
-  /** Legal name of the person or company that runs the site (e.g. "FOP Ivan Petrenko" or "OBJECTSCADA LLC"). */
+  /** Required. Legal name with legal form (e.g. "FOP Ivan Petrenko" or "OBJECTSCADA LLC"). */
   name: '',
-  /** Registered address. */
+  /** Required. Full postal address where documents can be served (street, postcode, city, country). */
   address: '',
-  /** Email for privacy requests. */
+  /** Required. Email for enquiries and privacy requests. */
   email: '',
-  /** Law that governs the Terms of Use (e.g. "the laws of Ukraine"). */
+  /** Optional. Phone number, e.g. "+380 44 000 00 00". */
+  phone: '',
+  /** Optional. Company representative (e.g. "Director: Ivan Petrenko"), for companies only. */
+  representative: '',
+  /** Optional. Register entry (e.g. "Unified State Register of Ukraine, EDRPOU 12345678"). */
+  register: '',
+  /** Optional. VAT ID, if the business has one. */
+  vatId: '',
+  /**
+   * Optional. Person responsible for editorial content (the blog) under § 18 (2) MStV:
+   * name and address. Leave empty to use the operator's name and address.
+   */
+  responsibleForContent: '',
+  /** Required for the Terms of Use. Governing law (e.g. "the laws of Ukraine"). */
   governingLaw: '',
 };
 
 export const legalUpdated = '2026-12-10';
 
-const missing = Object.entries(operator).filter(([, v]) => !v).map(([k]) => k);
+const required = ['name', 'address', 'email', 'governingLaw'] as const;
+const missing = required.filter((k) => !operator[k]);
 if (missing.length) {
   console.warn(`[site] Fill in src/config/site.ts → operator: ${missing.join(', ')} (shown on the legal pages).`);
 }

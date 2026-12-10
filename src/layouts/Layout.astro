@@ -77,7 +77,8 @@ const xDefault = alternates.find((a) => a.lang === 'en');
           try {
             t = localStorage.getItem('theme');
           } catch (e) {}
-          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          // Light by default; dark only after the visitor picks it with the toggle.
+          var dark = t === 'dark';
           root.classList.toggle('dark', dark);
           root.classList.add('js');
         }

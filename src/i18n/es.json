@@ -511,6 +511,22 @@
     "updated": "Última actualización",
     "operator": "Operador del sitio",
     "enOnly": "Este documento está disponible en inglés.",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "impressum": {
+      "title": "Aviso legal (Impressum)",
+      "footer": "Aviso legal",
+      "intro": "Información conforme al § 5 de la Ley alemana de servicios digitales (DDG).",
+      "representative": "Representado por",
+      "address": "Dirección",
+      "contact": "Contacto",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "form": "Formulario de contacto",
+      "formText": "Enviar una solicitud",
+      "register": "Inscripción registral",
+      "vat": "NIF-IVA",
+      "responsible": "Responsable del contenido editorial según el § 18 (2) MStV",
+      "description": "Aviso legal del sitio OBJECTSCADA: operador, dirección y datos de contacto."
+    }
   }
 }

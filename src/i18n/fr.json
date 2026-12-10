@@ -511,6 +511,22 @@
     "updated": "Dernière mise à jour",
     "operator": "Exploitant du site",
     "enOnly": "Ce document est disponible en anglais.",
-    "contact": "Contact"
+    "contact": "Contact",
+    "impressum": {
+      "title": "Mentions légales (Impressum)",
+      "footer": "Mentions légales",
+      "intro": "Informations conformément au § 5 de la loi allemande sur les services numériques (DDG).",
+      "representative": "Représenté par",
+      "address": "Adresse",
+      "contact": "Contact",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "form": "Formulaire de contact",
+      "formText": "Envoyer une demande",
+      "register": "Immatriculation",
+      "vat": "N° de TVA",
+      "responsible": "Responsable du contenu éditorial selon le § 18 (2) MStV",
+      "description": "Mentions légales du site OBJECTSCADA : exploitant, adresse et coordonnées."
+    }
   }
 }

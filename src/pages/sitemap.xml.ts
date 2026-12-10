@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { localeHtmlLang } from '../i18n/types';
 import { splitId } from '../lib/blog';
-import { blogAlternates, homeAlternates, legalAlternates, postAlternates, type Alternate } from '../lib/seo';
+import { blogAlternates, homeAlternates, impressumAlternates, legalAlternates, postAlternates, type Alternate } from '../lib/seo';
 
 /**
  * Sitemap with hreflang alternates. Pages that only fall back to English
@@ -15,6 +15,7 @@ export const GET: APIRoute = async ({ site }) => {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   for (const slug of new Set(posts.map((p) => splitId(p.id).slug))) groups.push(await postAlternates(slug));
   for (const doc of ['privacy', 'terms'] as const) groups.push(await legalAlternates(doc));
+  groups.push(impressumAlternates());
 
   const urls = groups.flatMap((group) =>
     group.map(

@@ -511,6 +511,22 @@
     "updated": "Last updated",
     "operator": "Site operator",
     "enOnly": "This document is available in English.",
-    "contact": "Contact"
+    "contact": "Contact",
+    "impressum": {
+      "title": "Legal notice (Impressum)",
+      "footer": "Legal notice",
+      "intro": "Information pursuant to § 5 of the German Digital Services Act (DDG).",
+      "representative": "Represented by",
+      "address": "Address",
+      "contact": "Contact",
+      "email": "Email",
+      "phone": "Phone",
+      "form": "Contact form",
+      "formText": "Send a request",
+      "register": "Register entry",
+      "vat": "VAT ID",
+      "responsible": "Responsible for editorial content under § 18 (2) MStV",
+      "description": "Legal notice of the OBJECTSCADA website: operator, address and contact details."
+    }
   }
 }

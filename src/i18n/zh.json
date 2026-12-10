@@ -511,6 +511,22 @@
     "updated": "最后更新",
     "operator": "网站运营方",
     "enOnly": "本文件提供英文版本。",
-    "contact": "联系方式"
+    "contact": "联系方式",
+    "impressum": {
+      "title": "法律声明（Impressum）",
+      "footer": "法律声明",
+      "intro": "根据德国《数字服务法》（DDG）第 5 条提供的信息。",
+      "representative": "代表人",
+      "address": "地址",
+      "contact": "联系方式",
+      "email": "电子邮件",
+      "phone": "电话",
+      "form": "联系表单",
+      "formText": "提交需求",
+      "register": "注册信息",
+      "vat": "增值税号",
+      "responsible": "依据 MStV 第 18 条第 2 款对编辑内容负责的人",
+      "description": "OBJECTSCADA 网站法律声明：运营方、地址和联系方式。"
+    }
   }
 }

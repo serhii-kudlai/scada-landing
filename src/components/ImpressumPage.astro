@@ -1,0 +1,71 @@
+---
+import { legalUpdated, operator } from '../config/site';
+import type { Locale, Messages } from '../i18n/types';
+import { anchorHref } from '../i18n/utils';
+import { formatDate } from '../lib/blog';
+import { impressumAlternates } from '../lib/seo';
+import Layout from '../layouts/Layout.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+
+interface Props {
+  lang: Locale;
+  m: Messages;
+}
+
+const { lang, m } = Astro.props;
+const t = m.legal.impressum;
+const blank = '[…]';
+const nameAndAddress = [operator.name || blank, operator.address || blank].join(', ');
+
+/** Required rows always show (as "[…]" until filled); optional rows only when set. */
+const rows: { label: string; value: string; href?: string; lines?: boolean }[] = [
+  { label: m.legal.operator, value: operator.name || blank },
+  ...(operator.representative ? [{ label: t.representative, value: operator.representative }] : []),
+  { label: t.address, value: operator.address || blank, lines: true },
+  { label: t.email, value: operator.email || blank, href: operator.email ? `mailto:${operator.email}` : undefined },
+  ...(operator.phone ? [{ label: t.phone, value: operator.phone, href: `tel:${operator.phone.replace(/[^+\d]/g, '')}` }] : []),
+  { label: t.form, value: t.formText, href: anchorHref(lang, '#contact') },
+  ...(operator.register ? [{ label: t.register, value: operator.register }] : []),
+  ...(operator.vatId ? [{ label: t.vat, value: operator.vatId }] : []),
+  { label: t.responsible, value: operator.responsibleForContent || nameAndAddress },
+];
+---
+
+<Layout lang={lang} title={`${t.title} — OBJECTSCADA`} description={t.description} alternates={impressumAlternates()}>
+  <Header lang={lang} m={m} />
+  <main>
+    <article class="relative overflow-hidden pb-24 pt-36 sm:pt-44 lg:pb-32">
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem]" aria-hidden="true">
+        <div class="bg-grid absolute inset-0"></div>
+        <div class="orb -top-40 start-1/3 h-[24rem] w-[24rem] bg-[var(--c-glow)]"></div>
+      </div>
+
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <p class="kicker kicker-dot mb-5">{m.legal.updated} · {formatDate(new Date(legalUpdated), lang)}</p>
+        <h1 class="text-balance text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-5xl">{t.title}</h1>
+        <p class="mt-5 text-lg leading-relaxed text-muted">{t.intro}</p>
+
+        <dl class="card mt-10 divide-y divide-line p-0">
+          {
+            rows.map((row) => (
+              <div class="grid gap-1 px-6 py-5 sm:grid-cols-[14rem_1fr] sm:gap-8">
+                <dt class="kicker pt-0.5 leading-relaxed">{row.label}</dt>
+                <dd class:list={['text-[15px] leading-relaxed text-ink', row.lines && 'whitespace-pre-line']}>
+                  {row.href ? (
+                    <a href={row.href} class="text-accent underline underline-offset-4">
+                      {row.value}
+                    </a>
+                  ) : (
+                    row.value
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </article>
+  </main>
+  <Footer lang={lang} m={m} />
+</Layout>

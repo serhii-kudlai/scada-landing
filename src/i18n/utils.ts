@@ -51,7 +51,7 @@ export function blogPostHref(lang: Locale, slug: string): string {
 
 export type LegalDoc = 'privacy' | 'terms';
 
-/** Privacy Policy / Terms of Use for the language route: `/privacy/`, `/ru/terms/`, … */
-export function legalHref(lang: Locale, doc: LegalDoc): string {
+/** Privacy Policy / Terms of Use / Impressum for the language route: `/privacy/`, `/ru/terms/`, `/de/impressum/`, … */
+export function legalHref(lang: Locale, doc: LegalDoc | 'impressum'): string {
   return withBase(lang === 'en' ? `/${doc}/` : `/${lang}/${doc}/`);
 }
