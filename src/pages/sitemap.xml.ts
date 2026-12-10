@@ -2,8 +2,9 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { localeHtmlLang } from '../i18n/types';
 import { compareHref } from '../i18n/utils';
+import { compareAlternates } from '../lib/compare';
 import { splitId } from '../lib/blog';
-import { blogAlternates, homeAlternates, impressumAlternates, legalAlternates, postAlternates, type Alternate } from '../lib/seo';
+import { allLocales, blogAlternates, homeAlternates, impressumAlternates, legalAlternates, postAlternates, type Alternate } from '../lib/seo';
 
 /**
  * Sitemap with hreflang alternates. Pages that only fall back to English
@@ -17,8 +18,9 @@ export const GET: APIRoute = async ({ site }) => {
   for (const slug of new Set(posts.map((p) => splitId(p.id).slug))) groups.push(await postAlternates(slug));
   for (const doc of ['privacy', 'terms'] as const) groups.push(await legalAlternates(doc));
   groups.push(impressumAlternates());
-  groups.push([{ lang: 'en', href: compareHref() }]);
-  for (const c of await getCollection('compare')) groups.push([{ lang: 'en', href: compareHref(c.id) }]);
+  groups.push(allLocales.map((lang) => ({ lang, href: compareHref(lang) })));
+  const compareSlugs = new Set((await getCollection('compare')).map((c) => splitId(c.id).slug));
+  for (const slug of compareSlugs) groups.push(await compareAlternates(slug));
 
   const urls = groups.flatMap((group) =>
     group.map(

@@ -513,6 +513,14 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Use"
   },
+  "compare": {
+    "kicker": "Comparisons",
+    "title": "OBJECTSCADA compared with other SCADA systems",
+    "intro": "Honest, side-by-side comparisons with the systems engineers most often consider — including when the other system is the better choice.",
+    "read": "Read the comparison",
+    "all": "All comparisons",
+    "others": "Other comparisons"
+  },
   "legal": {
     "updated": "Last updated",
     "operator": "Site operator",

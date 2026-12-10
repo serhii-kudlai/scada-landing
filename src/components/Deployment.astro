@@ -1,14 +1,15 @@
 ---
-import type { Messages } from '../i18n/types';
+import type { Locale, Messages } from '../i18n/types';
 import { compareHref } from '../i18n/utils';
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
 
 interface Props {
   m: Messages;
+  lang: Locale;
 }
 
-const { m } = Astro.props;
+const { m, lang } = Astro.props;
 const d = m.deployment;
 const c = m.comparison;
 const stepIcons = ['handshake', 'server', 'rocket', 'chart'] as const;
@@ -76,7 +77,7 @@ const stepIcons = ['handshake', 'server', 'rocket', 'chart'] as const;
           </table>
         </div>
       </div>
-      <a href={compareHref()} class="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent" data-reveal>
+      <a href={compareHref(lang)} class="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent" data-reveal>
         {c.more}
         <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
       </a>

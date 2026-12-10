@@ -9,7 +9,7 @@ interface Props {
   lang: Locale;
   m: Messages;
   /** Which page the header is on; the language switcher keeps the reader on the same section. */
-  section?: 'home' | 'blog';
+  section?: 'home' | 'blog' | 'compare';
 }
 
 const { lang, m, section = 'home' } = Astro.props;

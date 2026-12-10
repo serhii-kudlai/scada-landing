@@ -328,7 +328,7 @@
         "ours": "Online- oder Offline-Update mit automatischer Sicherung und Rollback."
       }
     ],
-    "more": "Ausführliche Vergleiche mit Ignition, WinCC Unified und FUXA (auf Englisch)"
+    "more": "Ausführliche Vergleiche mit Ignition, WinCC Unified und FUXA"
   },
   "faq": {
     "kicker": "FAQ",
@@ -512,6 +512,14 @@
     "copyright": "Alle Rechte vorbehalten.",
     "privacy": "Datenschutzerklärung",
     "terms": "Nutzungsbedingungen"
+  },
+  "compare": {
+    "kicker": "Vergleiche",
+    "title": "OBJECTSCADA im Vergleich mit anderen SCADA-Systemen",
+    "intro": "Ehrliche Gegenüberstellungen mit den Systemen, die Ingenieure am häufigsten in Betracht ziehen – einschließlich der Fälle, in denen das andere System die bessere Wahl ist.",
+    "read": "Zum Vergleich",
+    "all": "Alle Vergleiche",
+    "others": "Weitere Vergleiche"
   },
   "legal": {
     "updated": "Zuletzt aktualisiert",

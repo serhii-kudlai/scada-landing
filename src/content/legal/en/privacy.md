@@ -15,7 +15,7 @@ We use this data only to answer your request: to contact you, prepare a demo, ch
 
 Legal basis: steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR) and our legitimate interest in answering business enquiries (Art. 6(1)(f) GDPR).
 
-The form is sent to our server, which forwards it by email to our mailbox. Our email provider processes the message on our behalf. To make sure no request is lost, the server also keeps a copy of each request.
+The form is sent to a Google Apps Script in our Google account, which saves the request in a Google Sheet and notifies us by email (Gmail). Along with it we receive the language and address of the page the form was sent from. Google processes this data on our behalf and may process it outside the European Economic Area; see [Google's privacy policy](https://policies.google.com/privacy).
 
 ### Technical access data
 
@@ -25,7 +25,7 @@ Legal basis: our legitimate interest in operating a secure website (Art. 6(1)(f)
 
 ## Cookies and tracking
 
-The site sets **no cookies** and uses **no analytics or advertising trackers**. Your browser's local storage keeps only your choice of light or dark theme; it never leaves your device. Fonts, styles and scripts are served by this site itself, so your browser makes no requests to third-party services.
+The site sets **no cookies** and uses **no analytics or advertising trackers**. Your browser's local storage keeps only your choice of light or dark theme; it never leaves your device. Fonts, styles and scripts are served by this site itself, so your browser makes no requests to third-party services. The only exception is sending the form, which goes to Google as described above.
 
 ## How long we keep data
 

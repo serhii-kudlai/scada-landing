@@ -34,7 +34,7 @@ const currentYear = new Date().getFullYear();
             f.links.product.map((link) => (
               <li>
                 <a
-                  href={link.href === 'blog' ? blogHref(lang) : link.href === 'compare' ? compareHref() : anchorHref(lang, link.href)}
+                  href={link.href === 'blog' ? blogHref(lang) : link.href === 'compare' ? compareHref(lang) : anchorHref(lang, link.href)}
                   class="text-sm text-muted transition-colors duration-300 hover:text-ink"
                 >
                   {link.label}

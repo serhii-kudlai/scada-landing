@@ -1,0 +1,23 @@
+---
+import CompareArticle from '../../../components/CompareArticle.astro';
+import { bundles, type BundleLang } from '../../../i18n/bundles';
+import { locales } from '../../../i18n/types';
+import { splitId } from '../../../lib/blog';
+import { getCompareEntriesIn, type CompareEntry } from '../../../lib/compare';
+
+/** Only translated comparisons get a page here; the rest link to the English page. */
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of locales) {
+    for (const entry of await getCompareEntriesIn(lang)) {
+      paths.push({ params: { lang, slug: splitId(entry.id).slug }, props: { entry } });
+    }
+  }
+  return paths;
+}
+
+const lang = Astro.params.lang as BundleLang;
+const { entry } = Astro.props as { entry: CompareEntry };
+---
+
+<CompareArticle lang={lang} m={bundles[lang]} entry={entry} />

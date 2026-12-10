@@ -328,7 +328,7 @@
         "ours": "在线或离线更新，自动备份并可回滚。"
       }
     ],
-    "more": "与 Ignition、WinCC Unified 和 FUXA 的详细对比（英文）"
+    "more": "与 Ignition、WinCC Unified 和 FUXA 的详细对比"
   },
   "faq": {
     "kicker": "常见问题",
@@ -512,6 +512,14 @@
     "copyright": "版权所有。",
     "privacy": "隐私政策",
     "terms": "使用条款"
+  },
+  "compare": {
+    "kicker": "对比",
+    "title": "OBJECTSCADA 与其他 SCADA 系统对比",
+    "intro": "与工程师最常考虑的系统进行坦诚的逐项对比——包括另一系统更合适的情况。",
+    "read": "阅读对比",
+    "all": "全部对比",
+    "others": "其他对比"
   },
   "legal": {
     "updated": "最后更新",

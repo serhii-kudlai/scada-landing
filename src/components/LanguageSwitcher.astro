@@ -1,6 +1,6 @@
 ---
 import type { Locale, Messages } from '../i18n/types';
-import { blogHref, homeHref } from '../i18n/utils';
+import { blogHref, compareHref, homeHref } from '../i18n/utils';
 
 interface Props {
   lang: Locale;
@@ -8,7 +8,7 @@ interface Props {
   /** Уникальный префикс для id (в хедере два экземпляра) */
   id: string;
   /** On blog pages a language switch leads to that language's blog index. */
-  section?: 'home' | 'blog';
+  section?: 'home' | 'blog' | 'compare';
 }
 
 const { lang, m, id, section = 'home' } = Astro.props;
@@ -69,7 +69,7 @@ const current = entries.find((e) => e.code === lang) ?? entries[0]!;
       <ul class="flex w-full flex-col gap-px px-px">
         {
           entries.map(({ code, label }) => {
-            const href = section === 'blog' ? blogHref(code) : homeHref(code);
+            const href = section === 'blog' ? blogHref(code) : section === 'compare' ? compareHref(code) : homeHref(code);
             const active = lang === code;
             return (
               <li>

@@ -15,7 +15,7 @@ Wir nutzen diese Daten ausschließlich zur Bearbeitung Ihrer Anfrage: um Sie zu 
 
 Rechtsgrundlage: vorvertragliche Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse an der Beantwortung geschäftlicher Anfragen (Art. 6 Abs. 1 lit. f DSGVO).
 
-Das Formular wird an unseren Server übermittelt, der es per E-Mail an unser Postfach weiterleitet. Unser E-Mail-Anbieter verarbeitet die Nachricht in unserem Auftrag. Zur Absicherung gegen Datenverlust speichert der Server eine Kopie jeder Anfrage.
+Das Formular wird an ein Google Apps Script in unserem Google-Konto übermittelt, das die Anfrage in einer Google-Tabelle speichert und uns per E-Mail (Gmail) benachrichtigt. Zusammen mit der Anfrage erhalten wir die Sprache und die Adresse der Seite, von der das Formular gesendet wurde. Google verarbeitet diese Daten in unserem Auftrag und kann sie auch außerhalb des Europäischen Wirtschaftsraums verarbeiten; siehe die [Datenschutzerklärung von Google](https://policies.google.com/privacy).
 
 ### Technische Zugriffsdaten
 
@@ -25,7 +25,7 @@ Rechtsgrundlage: unser berechtigtes Interesse an einem sicheren Betrieb der Webs
 
 ## Cookies und Tracking
 
-Die Website setzt **keine Cookies** und verwendet **keine Analyse- oder Werbe-Tracker**. Im lokalen Speicher Ihres Browsers wird nur Ihre Wahl zwischen hellem und dunklem Design gespeichert; diese Information verlässt Ihr Gerät nicht. Schriften, Stylesheets und Skripte werden von dieser Website selbst ausgeliefert, Ihr Browser stellt also keine Anfragen an Dienste Dritter.
+Die Website setzt **keine Cookies** und verwendet **keine Analyse- oder Werbe-Tracker**. Im lokalen Speicher Ihres Browsers wird nur Ihre Wahl zwischen hellem und dunklem Design gespeichert; diese Information verlässt Ihr Gerät nicht. Schriften, Stylesheets und Skripte werden von dieser Website selbst ausgeliefert, Ihr Browser stellt also keine Anfragen an Dienste Dritter. Einzige Ausnahme ist das Absenden des Formulars, das wie oben beschrieben an Google übermittelt wird.
 
 ## Speicherdauer
 

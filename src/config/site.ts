@@ -30,6 +30,13 @@ export const operator = {
   governingLaw: '',
 };
 
+/**
+ * Where the "Request a demo" form is sent: the URL of the Google Apps Script web app
+ * (https://script.google.com/macros/s/…/exec). See google-apps-script/README.md.
+ * If empty, the form falls back to the PUBLIC_CONTACT_API build variable, then to /api/contact/send/.
+ */
+export const contactEndpoint = 'https://script.google.com/macros/s/AKfycbzPpUw15PXqFVSm0DdhPtsGCLR1zKMyj_DEqv3jH5XuzUhXbKblfl0Lw0kI86NSq1Zvhg/exec';
+
 export const legalUpdated = '2026-12-10';
 
 const required = ['name', 'address', 'email', 'governingLaw'] as const;

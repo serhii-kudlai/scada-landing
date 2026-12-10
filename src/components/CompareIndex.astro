@@ -1,0 +1,62 @@
+---
+import type { Locale, Messages } from '../i18n/types';
+import { compareHref } from '../i18n/utils';
+import { getCompareItems } from '../lib/compare';
+import { allLocales } from '../lib/seo';
+import Layout from '../layouts/Layout.astro';
+import CTA from './CTA.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Locale;
+  m: Messages;
+}
+
+const { lang, m } = Astro.props;
+const t = m.compare;
+const items = await getCompareItems(lang);
+const alternates = allLocales.map((l) => ({ lang: l, href: compareHref(l) }));
+---
+
+<Layout lang={lang} title={`${t.title} — OBJECTSCADA`} description={t.intro} alternates={alternates}>
+  <Header lang={lang} m={m} section="compare" />
+  <main>
+    <section class="relative overflow-hidden pb-24 pt-36 sm:pt-44 lg:pb-32">
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="bg-grid absolute inset-0"></div>
+        <div class="orb -top-40 start-1/4 h-[28rem] w-[28rem] bg-[var(--c-glow)]"></div>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-14 max-w-3xl" data-reveal>
+          <p class="kicker kicker-dot mb-5">{t.kicker}</p>
+          <h1 class="text-balance text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-6xl">{t.title}</h1>
+          <p class="mt-6 text-lg leading-relaxed text-muted">{t.intro}</p>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3" data-stagger="100">
+          {
+            items.map(({ entry, href, fallback }) => (
+              <a href={href} class="card card-hover spotlight group flex flex-col p-7" data-reveal>
+                <span class="flex items-center justify-between gap-3">
+                  <span class="kicker">{entry.data.vendor}</span>
+                  {fallback && <span class="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] uppercase text-muted">{m.blog.enOnly}</span>}
+                </span>
+                <h2 class="mt-4 text-2xl font-extrabold text-ink" dir="ltr">
+                  vs <span class="text-gradient">{entry.data.competitor}</span>
+                </h2>
+                <p class="mt-3 text-[15px] leading-relaxed text-muted" lang={fallback ? 'en' : undefined}>{entry.data.summary}</p>
+                <span class="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-accent">
+                  {t.read}
+                  <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+    <CTA m={m} lang={lang} />
+  </main>
+  <Footer lang={lang} m={m} />
+</Layout>

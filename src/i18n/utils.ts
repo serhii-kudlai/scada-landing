@@ -59,7 +59,8 @@ export function legalHref(lang: Locale, doc: LegalDoc | 'impressum'): string {
   return withBase(lang === 'en' ? `/${doc}/` : `/${lang}/${doc}/`);
 }
 
-/** Comparison pages exist in English only. */
-export function compareHref(slug?: string): string {
-  return withBase(slug ? `/compare/${slug}/` : '/compare/');
+/** Comparison overview or one comparison for the language route: `/compare/`, `/de/compare/ignition/`, … */
+export function compareHref(lang: Locale, slug?: string): string {
+  const prefix = lang === 'en' ? '' : `/${lang}`;
+  return withBase(slug ? `${prefix}/compare/${slug}/` : `${prefix}/compare/`);
 }

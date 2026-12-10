@@ -29,9 +29,9 @@ const legal = defineCollection({
   }),
 });
 
-/** Comparison pages: `src/content/compare/{slug}.md` (English, for search queries like "alternative to Ignition"). */
+/** Comparison pages: `src/content/compare/{lang}/{slug}.md`; a language without its own copy falls back to English. */
 const compare = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/compare' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/compare' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
