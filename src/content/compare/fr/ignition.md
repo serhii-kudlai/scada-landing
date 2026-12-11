@@ -1,13 +1,13 @@
 ---
 title: "OBJECTSCADA ou Ignition"
-description: "Comment OBJECTSCADA se compare à Ignition d'Inductive Automation : approche, logique de procédé, licences, ingénierie automate — et quand Ignition est le meilleur choix."
+description: "Comment OBJECTSCADA se compare à Ignition d'Inductive Automation : approche, logique de procédé, licences, ingénierie automate — et quand Ignition est le meilleur choix."
 competitor: "Ignition"
 vendor: "Inductive Automation"
 summary: "Une plateforme universelle sur laquelle on construit, face à des objets de procédé prêts que l'on configure."
 order: 1
 ---
 
-Ignition est l'une des plateformes SCADA modernes les plus populaires, et à juste titre : elle est web, licenciée par serveur avec un nombre illimité de variables (tags) et de clients, et dispose d'un large écosystème de modules et d'intégrateurs. Si vous comparez OBJECTSCADA à Ignition, vous avez affaire à deux SCADA web qui résolvent le même problème par des bouts opposés.
+Ignition est l'une des plateformes SCADA modernes les plus populaires, et à juste titre : elle est web, licenciée par serveur avec un nombre illimité de variables (tags) et de clients, et dispose d'un large écosystème de modules et d'intégrateurs. Si vous comparez OBJECTSCADA à Ignition, vous avez affaire à deux SCADA web qui résolvent le même problème par des bouts opposés.
 
 ## En bref
 
@@ -19,13 +19,13 @@ Ignition est l'une des plateformes SCADA modernes les plus populaires, et à jus
 
 | | Ignition | OBJECTSCADA |
 |---|---|---|
-| Approche | Plateforme : vous concevez écrans et logique dans le Designer | Objets de procédé prêts, configurés dans le navigateur |
-| Séquences de procédé | Construites en tant que projet : scripting ou module SFC optionnel | Programmes à étapes, recettes et lots intégrés, modifiés par les technologues |
+| Approche | Plateforme : vous concevez écrans et logique dans le Designer | Objets de procédé prêts, configurés dans le navigateur |
+| Séquences de procédé | Construites en tant que projet : scripting ou module SFC optionnel | Programmes à étapes, recettes et lots intégrés, modifiés par les technologues |
 | Logique spécifique | Scripting Python (Jython) | Configuration et fonctions mathématiques, sans scripting |
-| Licence | Par serveur, variables et clients illimités | Aucune limite de variables ni de clients ; licence à durée limitée ou perpétuelle |
-| Clients opérateur | Vision (poste de travail) et Perspective (web/mobile) | N'importe quel navigateur ; mode kiosque pour les pupitres opérateur |
+| Licence | Par serveur, variables et clients illimités | Aucune limite de variables ni de clients ; licence à durée limitée ou perpétuelle |
+| Clients opérateur | Vision (poste de travail) et Perspective (web/mobile) | N'importe quel navigateur ; mode kiosque pour les pupitres opérateur |
 | Ingénierie automate | Projets SCADA et automate maintenus séparément | Programme Siemens SCL et tables de variables TIA Portal générés à partir du projet SCADA |
-| Écosystème | Large : modules, marketplace, intégrateurs certifiés dans le monde entier | Produit ciblé, ligne directe avec l'éditeur |
+| Écosystème | Large : modules, marketplace, intégrateurs certifiés dans le monde entier | Produit ciblé, ligne directe avec l'éditeur |
 
 ## Quand Ignition est le meilleur choix
 
@@ -36,8 +36,8 @@ Ignition est l'une des plateformes SCADA modernes les plus populaires, et à jus
 ## Quand OBJECTSCADA convient mieux
 
 - **L'usine modifie souvent son procédé** — ordre des étapes, temporisations, paramètres de recette — et veut le faire sans programmeur.
-- **Petite équipe, vraie usine :** deux ingénieurs, ou un intégrateur avec dix projets par an, qui préfèrent configurer plutôt que construire.
-- **Automates Siemens :** le programme de l'automate est généré à partir de la même configuration que le SCADA, si bien que les deux ne peuvent pas diverger.
+- **Petite équipe, vraie usine :** deux ingénieurs, ou un intégrateur avec dix projets par an, qui préfèrent configurer plutôt que construire.
+- **Automates Siemens :** le programme de l'automate est généré à partir de la même configuration que le SCADA, si bien que les deux ne peuvent pas diverger.
 
 ## En conclusion
 
@@ -45,4 +45,4 @@ Si vous avez besoin d'une boîte à outils universelle et des personnes pour con
 
 ---
 
-*Ignition est une marque d'Inductive Automation. Les informations à son sujet reposent sur des sources publiques en date de décembre 2026 ; vérifiez auprès de l'éditeur pour obtenir les informations à jour.*
+*Ignition est une marque d'Inductive Automation. Les informations à son sujet reposent sur des sources publiques en date de décembre 2026 ; vérifiez auprès de l'éditeur pour obtenir les informations à jour.*
