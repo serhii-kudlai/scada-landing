@@ -20,12 +20,6 @@ export default defineConfig({
       watch: {
         usePolling: process.platform === 'win32',
       },
-      proxy: {
-        '/api/contact': {
-          target: 'http://localhost:5000',
-          changeOrigin: true,
-        },
-      },
     },
     preview: {
       host: true,

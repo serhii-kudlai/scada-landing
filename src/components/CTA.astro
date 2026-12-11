@@ -11,9 +11,8 @@ interface Props {
 
 const { m, lang } = Astro.props;
 const c = m.cta;
-/** Form endpoint: the Google Apps Script web app from src/config/site.ts, else the PUBLIC_CONTACT_API
- *  build variable, else the nginx-proxied /api/contact/send/ (Docker backend). */
-const contactApiUrl = contactEndpoint || import.meta.env.PUBLIC_CONTACT_API || '/api/contact/send/';
+/** Form endpoint: the Google Apps Script web app set in src/config/site.ts. */
+const contactApiUrl = contactEndpoint;
 
 const inputClass =
   'w-full rounded-xl border border-line bg-bg/70 px-4 py-3 text-[15px] text-ink outline-none transition-all duration-300 placeholder:text-muted/60 focus:border-accent focus:bg-paper focus:shadow-[0_0_0_4px_var(--c-glow)]';
@@ -160,12 +159,10 @@ function initContactForm() {
       };
 
       try {
-        const api = d.api || '/api/contact/send/';
         // Google Apps Script only accepts "simple" requests (no CORS preflight), so the JSON goes as text/plain.
-        const isAppsScript = api.includes('script.google.com');
-        const res = await fetch(api, {
+        const res = await fetch(d.api || '', {
           method: 'POST',
-          headers: { 'Content-Type': isAppsScript ? 'text/plain;charset=utf-8' : 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ ...data, lang: d.lang, page: location.pathname }),
         });
         // Apps Script always answers 200, so an error comes back in the body.

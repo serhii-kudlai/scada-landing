@@ -8,9 +8,6 @@ dist/
 # astro
 .astro/
 
-# contact-form requests (personal data)
-backend/data/
-
 # env
 .env
 .env.*

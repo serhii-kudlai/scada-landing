@@ -33,7 +33,6 @@ export const operator = {
 /**
  * Where the "Request a demo" form is sent: the URL of the Google Apps Script web app
  * (https://script.google.com/macros/s/…/exec). See google-apps-script/README.md.
- * If empty, the form falls back to the PUBLIC_CONTACT_API build variable, then to /api/contact/send/.
  */
 export const contactEndpoint = 'https://script.google.com/macros/s/AKfycbxgurjgdCb0kBHskb8ON-Tgq0OIqjZ7tQ-LN7IfxnOBHCbPcXQXOuIdlqF3II1ewdNehw/exec';
 
